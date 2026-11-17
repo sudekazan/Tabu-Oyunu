@@ -30,3 +30,5 @@ flutter gen-l10n   # ARB dosyası değişince
 - 2026-10-31: Oyun mantığı GameEngine'e ayrıldı; lokalizasyon altyapısı (gen-l10n) kuruldu.
 - 2026-11-05: Arayüz kil (clay) tasarım diline geçirildi (kalın kenarlık, düz ofset gölge, Fredoka/Nunito fontları), mevcut mor/turuncu marka renkleri korundu.
 - 2026-11-05: iOS minimum sürümü 15.0'a yükseltildi (Flutter'ın sahne tabanlı iOS altyapısı bunu gerektiriyor).
+- 2026-11-17: Mağaza adı "Kelimebaz: Tabu Oyunu"; telefonda ikon altındaki ad "Tabu" kalıyor.
+- 2026-11-17: Uygulama ikonu kil tarzı kart logosu oldu (mor-turuncu çapraz geçişli zemin). Giriş ekranında logonun zeminsiz hâli `assets/logo.png` kullanılıyor.
