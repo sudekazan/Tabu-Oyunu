@@ -132,7 +132,7 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
                       children: [
                         // Logo ve Başlık
                         Image.asset(
-                          'assets/icon.png',
+                          'assets/logo.png',
                           width: 100,
                           height: 100,
                           fit: BoxFit.contain,
