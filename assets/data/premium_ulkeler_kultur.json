@@ -462,7 +462,7 @@
  {
   "kelime": "Çince",
   "yasakliKelimeler": [
-   "Çin",
+   "Pekin",
    "Mandarin",
    "Dünya",
    "Konuşulan",
@@ -504,7 +504,7 @@
   "yasakliKelimeler": [
    "Afrika",
    "Büyük",
-   "Çöl",
+   "Deve",
    "Dünya",
    "Kum"
   ]
@@ -516,7 +516,7 @@
    "Yüksek",
    "Dünya",
    "Karlı",
-   "Dağ"
+   "Everest"
   ]
  },
  {
@@ -573,8 +573,8 @@
   "kelime": "Tokyo Üniversitesi",
   "yasakliKelimeler": [
    "Japonya",
-   "Üniversite",
-   "Tokyo",
+   "Kampüs",
+   "Öğrenci",
    "Prestij",
    "Akademik"
   ]
@@ -723,9 +723,9 @@
   "kelime": "Avrupa Birliği",
   "yasakliKelimeler": [
    "AB",
-   "Avrupa",
+   "Brüksel",
    "Euro",
-   "Birlik",
+   "Bayrak",
    "Ekonomi"
   ]
  },
@@ -1032,7 +1032,7 @@
  {
   "kelime": "Tunus",
   "yasakliKelimeler": [
-   "Tunus Şehri",
+   "Başkent",
    "Kartaca",
    "Kuzey Afrika",
    "Akdeniz",
@@ -1042,7 +1042,7 @@
  {
   "kelime": "Cezayir",
   "yasakliKelimeler": [
-   "Cezayir Şehri",
+   "Başkent",
    "Sahra",
    "Kuzey Afrika",
    "Fransızca",
@@ -1384,7 +1384,7 @@
   "yasakliKelimeler": [
    "Kanada",
    "ABD",
-   "Şelale",
+   "Akıntı",
    "Su",
    "Sınır"
   ]
@@ -1453,7 +1453,7 @@
   "kelime": "İtalyanca",
   "yasakliKelimeler": [
    "Dil",
-   "İtalya",
+   "Roma",
    "Opera",
    "Latin",
    "Avrupa"
@@ -1463,7 +1463,7 @@
   "kelime": "Portekizce",
   "yasakliKelimeler": [
    "Dil",
-   "Portekiz",
+   "Lizbon",
    "Brezilya",
    "Latin",
    "Avrupa"
@@ -1493,7 +1493,7 @@
   "kelime": "Korece",
   "yasakliKelimeler": [
    "Dil",
-   "Kore",
+   "Seul",
    "Hangul",
    "Asya",
    "Alfabe"
@@ -1546,7 +1546,7 @@
    "Aralık",
    "Hediye",
    "Ağaç",
-   "Noel Baba"
+   "Çam"
   ]
  },
  {
@@ -1572,7 +1572,7 @@
  {
   "kelime": "Çin Yeni Yılı",
   "yasakliKelimeler": [
-   "Çin",
+   "Havai Fişek",
    "Fener",
    "Ejderha",
    "Takvim",
@@ -1593,7 +1593,7 @@
   "kelime": "Dünya Sağlık Örgütü",
   "yasakliKelimeler": [
    "Uluslararası",
-   "Sağlık",
+   "Aşı",
    "Birleşmiş Milletler",
    "Pandemi",
    "Kuruluş"

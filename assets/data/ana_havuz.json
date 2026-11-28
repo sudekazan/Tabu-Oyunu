@@ -122,7 +122,7 @@
  {
   "kelime": "Diriliş Ertuğrul",
   "yasakliKelimeler": [
-   "Ertuğrul",
+   "Kayı",
    "Bey",
    "Osmanlı",
    "Tarih",
@@ -196,7 +196,7 @@
    "Dizi",
    "TV",
    "Aile",
-   "Kardeş"
+   "Abla"
   ]
  },
  {
@@ -322,7 +322,7 @@
  {
   "kelime": "Diş Hekimi",
   "yasakliKelimeler": [
-   "Diş",
+   "Dolgu",
    "Ağız",
    "Muayene",
    "Sağlık",
@@ -342,7 +342,7 @@
  {
   "kelime": "Grafik Tasarımcı",
   "yasakliKelimeler": [
-   "Tasarım",
+   "Logo",
    "Görsel",
    "Bilgisayar",
    "Yaratıcılık",
@@ -383,7 +383,7 @@
   "kelime": "Tamirci",
   "yasakliKelimeler": [
    "Onarım",
-   "Tamir",
+   "Usta",
    "Bozuk",
    "Düzeltme",
    "Alet"
@@ -392,7 +392,7 @@
  {
   "kelime": "Elektrikçi",
   "yasakliKelimeler": [
-   "Elektrik",
+   "Sigorta",
    "Kablo",
    "Onarım",
    "Işık",
@@ -406,13 +406,13 @@
    "Boru",
    "Onarım",
    "Sıhhi",
-   "Tesisat"
+   "Musluk"
   ]
  },
  {
   "kelime": "Boyacı",
   "yasakliKelimeler": [
-   "Boya",
+   "Badana",
    "Duvar",
    "Renk",
    "Fırça",
@@ -422,7 +422,7 @@
  {
   "kelime": "Temizlikçi",
   "yasakliKelimeler": [
-   "Temizlik",
+   "Toz",
    "Süpürme",
    "Silme",
    "Hijyen",
@@ -495,7 +495,7 @@
    "Bulgur",
    "Acı",
    "Baharat",
-   "Çiğ",
+   "Marul",
    "Lezzetli"
   ]
  },
@@ -996,7 +996,7 @@
    "Pong",
    "Küçük",
    "Top",
-   "Masa"
+   "Raket"
   ]
  },
  {
@@ -1104,7 +1104,7 @@
   "yasakliKelimeler": [
    "Ses",
    "Müzik",
-   "Kulak",
+   "Kablo",
    "Bluetooth",
    "Teknoloji"
   ]
@@ -1194,7 +1194,7 @@
   "yasakliKelimeler": [
    "Gözlük",
    "3D",
-   "Sanal",
+   "Oyun",
    "Dünya",
    "Teknoloji"
   ]
@@ -1872,7 +1872,7 @@
  {
   "kelime": "Kahverengi",
   "yasakliKelimeler": [
-   "Kahve",
+   "Kestane",
    "Çikolata",
    "Toprak",
    "Ağaç",
@@ -2202,9 +2202,9 @@
  {
   "kelime": "Sessiz Film",
   "yasakliKelimeler": [
-   "Ses",
+   "Konuşma",
    "Yok",
-   "Film",
+   "Siyah Beyaz",
    "Eski",
    "Sinema"
   ]
@@ -2222,8 +2222,8 @@
  {
   "kelime": "Film Makarası",
   "yasakliKelimeler": [
-   "Film",
-   "Makara",
+   "Projeksiyon",
+   "Şerit",
    "Eski",
    "Sinema",
    "Teknoloji"
@@ -2234,56 +2234,56 @@
   "yasakliKelimeler": [
    "Film",
    "Gösterim",
-   "Sinema",
-   "Perde",
+   "Salon",
+   "Ekran",
    "Beyaz"
   ]
  },
  {
   "kelime": "Film Stüdyosu",
   "yasakliKelimeler": [
-   "Film",
+   "Kamera",
    "Çekim",
    "Sinema",
-   "Stüdyo",
+   "Dekor",
    "Mekan"
   ]
  },
  {
   "kelime": "Film Seti",
   "yasakliKelimeler": [
-   "Film",
+   "Kamera",
    "Çekim",
    "Sinema",
-   "Set",
+   "Yönetmen",
    "Mekan"
   ]
  },
  {
   "kelime": "Film Yönetmeni",
   "yasakliKelimeler": [
-   "Film",
+   "Kamera",
    "Yönetim",
    "Sinema",
-   "Yönetmen",
+   "Oyuncu",
    "Sanat"
   ]
  },
  {
   "kelime": "Film Yapımcısı",
   "yasakliKelimeler": [
-   "Film",
-   "Yapım",
+   "Kamera",
+   "Bütçe",
    "Sinema",
-   "Yapımcı",
+   "Proje",
    "Para"
   ]
  },
  {
   "kelime": "Film Senaryosu",
   "yasakliKelimeler": [
-   "Film",
-   "Senaryo",
+   "Diyalog",
+   "Sahne",
    "Sinema",
    "Yazı",
    "Hikaye"
@@ -2292,8 +2292,8 @@
  {
   "kelime": "Film Müziği",
   "yasakliKelimeler": [
-   "Film",
-   "Müzik",
+   "Besteci",
+   "Nota",
    "Sinema",
    "Ses",
    "Melodi"
@@ -2302,7 +2302,7 @@
  {
   "kelime": "Film Jeneriği",
   "yasakliKelimeler": [
-   "Film",
+   "İsimler",
    "Başlangıç",
    "Sinema",
    "Yazı",
@@ -2312,8 +2312,8 @@
  {
   "kelime": "Film Afişi",
   "yasakliKelimeler": [
-   "Film",
-   "Afiş",
+   "Vizyon",
+   "Duvar",
    "Sinema",
    "Poster",
    "Reklam"
@@ -2322,8 +2322,8 @@
  {
   "kelime": "Film Eleştirmeni",
   "yasakliKelimeler": [
-   "Film",
-   "Eleştiri",
+   "Puan",
+   "Gazete",
    "Sinema",
    "Yorum",
    "Yazı"
@@ -2433,7 +2433,7 @@
   "kelime": "Büyüme Hormonu",
   "yasakliKelimeler": [
    "Boy",
-   "Hormon",
+   "Uzamak",
    "Beyin",
    "Gelişim",
    "Vücut"
@@ -2482,7 +2482,7 @@
  {
   "kelime": "Gözyaşı",
   "yasakliKelimeler": [
-   "Göz",
+   "Damla",
    "Sıvı",
    "Ağlama",
    "Üzüntü",
@@ -2603,7 +2603,7 @@
   "kelime": "Üst Geçit",
   "yasakliKelimeler": [
    "Yol",
-   "Geçit",
+   "Köprü",
    "Yüksek",
    "Yaya",
    "Mekan"
@@ -2613,7 +2613,7 @@
   "kelime": "Alt Geçit",
   "yasakliKelimeler": [
    "Yol",
-   "Geçit",
+   "Tünel",
    "Yeraltı",
    "Yaya",
    "Mekan"
@@ -2713,7 +2713,7 @@
   "kelime": "Pizza Hut",
   "yasakliKelimeler": [
    "Fast Food",
-   "Pizza",
+   "Dilim",
    "Amerikan",
    "Restoran",
    "Zincir"
@@ -2953,8 +2953,8 @@
   "kelime": "Beyaz Peynir",
   "yasakliKelimeler": [
    "Süt",
-   "Peynir",
-   "Beyaz",
+   "Tuzlu",
+   "Kahvaltı",
    "Besin",
    "Gıda"
   ]
@@ -3203,7 +3203,7 @@
   "kelime": "Fotoğrafçı",
   "yasakliKelimeler": [
    "Kamera",
-   "Fotoğraf",
+   "Poz",
    "Çekim",
    "Lens",
    "Stüdyo"
@@ -3352,7 +3352,7 @@
  {
   "kelime": "Kitaplık",
   "yasakliKelimeler": [
-   "Kitap",
+   "Roman",
    "Raf",
    "Okumak",
    "Mobilya",
@@ -3366,7 +3366,7 @@
    "Parlak",
    "Gökyüzü",
    "Yaz",
-   "Gün"
+   "Işık"
   ]
  },
  {
@@ -3455,15 +3455,15 @@
    "Ses",
    "Şimşek",
    "Fırtına",
-   "Gök",
-   "Gürültü"
+   "Yağmur",
+   "Bulut"
   ]
  },
  {
   "kelime": "Göz",
   "yasakliKelimeler": [
    "Görmek",
-   "Gözlük",
+   "Bakmak",
    "Kirpik",
    "Kaş",
    "Yüz"
@@ -3474,7 +3474,7 @@
   "yasakliKelimeler": [
    "Duymak",
    "Küpe",
-   "Kulaklık",
+   "Ses",
    "İşitmek",
    "Baş"
   ]
@@ -3515,7 +3515,7 @@
    "Parmak",
    "Yürümek",
    "Bacak",
-   "Ayakkabı",
+   "Topuk",
    "Uzuv"
   ]
  },
@@ -3652,7 +3652,7 @@
  {
   "kelime": "Çaydanlık",
   "yasakliKelimeler": [
-   "Çay",
+   "Demlik",
    "Su",
    "Kaynatmak",
    "Mutfak",
@@ -3822,7 +3822,7 @@
  {
   "kelime": "Meyve Suyu",
   "yasakliKelimeler": [
-   "Meyve",
+   "Portakal",
    "Tatlı",
    "Vitamin",
    "İçecek",
@@ -4015,7 +4015,7 @@
    "Atatürk",
    "Türkiye",
    "Bağımsızlık",
-   "Savaş",
+   "Cephe",
    "Milli"
   ]
  },
@@ -4183,7 +4183,7 @@
   "kelime": "Hastane",
   "yasakliKelimeler": [
    "Doktor",
-   "Hasta",
+   "Ambulans",
    "Yatak",
    "Tedavi",
    "Sağlık"
@@ -4342,11 +4342,11 @@
  {
   "kelime": "Kurban Bayramı",
   "yasakliKelimeler": [
-   "Kurban",
+   "Hac",
    "Kesmek",
    "Et",
    "İslam",
-   "Bayram"
+   "Koç"
   ]
  },
  {
@@ -4356,7 +4356,7 @@
    "Şeker",
    "İslam",
    "Ay",
-   "Bayram"
+   "El Öpmek"
   ]
  },
  {
@@ -4366,7 +4366,7 @@
    "Atatürk",
    "Türkiye",
    "Kutlama",
-   "Bayram"
+   "Bayrak"
   ]
  },
  {
@@ -4383,7 +4383,7 @@
   "kelime": "Atatürk'ü Anma",
   "yasakliKelimeler": [
    "10 Kasım",
-   "Atatürk",
+   "Siren",
    "Ölüm",
    "Türkiye",
    "Bayram"
@@ -4404,16 +4404,16 @@
   "yasakliKelimeler": [
    "30 Ağustos",
    "Savaş",
-   "Zafer",
+   "Dumlupınar",
    "Türkiye",
-   "Bayram"
+   "Kutlama"
   ]
  },
  {
   "kelime": "Yılbaşı",
   "yasakliKelimeler": [
    "31 Aralık",
-   "Yeni Yıl",
+   "Çam Ağacı",
    "Kutlama",
    "Noel",
    "Bayram"
@@ -4422,7 +4422,7 @@
  {
   "kelime": "Anneler Günü",
   "yasakliKelimeler": [
-   "Anne",
+   "Hediye",
    "Mayıs",
    "Çiçek",
    "Sevgi",
@@ -4432,7 +4432,7 @@
  {
   "kelime": "Babalar Günü",
   "yasakliKelimeler": [
-   "Baba",
+   "Kravat",
    "Haziran",
    "Hediye",
    "Sevgi",
@@ -4453,7 +4453,7 @@
   "kelime": "Öğretmenler Günü",
   "yasakliKelimeler": [
    "24 Kasım",
-   "Öğretmen",
+   "Okul",
    "Eğitim",
    "Saygı",
    "Bayram"
@@ -4463,7 +4463,7 @@
   "kelime": "Çocuklar Günü",
   "yasakliKelimeler": [
    "1 Haziran",
-   "Çocuk",
+   "Balon",
    "Oyun",
    "Sevgi",
    "Bayram"
@@ -4473,7 +4473,7 @@
   "kelime": "Kadınlar Günü",
   "yasakliKelimeler": [
    "8 Mart",
-   "Kadın",
+   "Çiçek",
    "Eşitlik",
    "Hak",
    "Bayram"
@@ -4483,10 +4483,10 @@
   "kelime": "İşçi Bayramı",
   "yasakliKelimeler": [
    "1 Mayıs",
-   "İşçi",
+   "Sendika",
    "Emek",
    "Hak",
-   "Bayram"
+   "Miting"
   ]
  },
  {
@@ -4652,8 +4652,8 @@
  {
   "kelime": "Baş Ağrısı",
   "yasakliKelimeler": [
-   "Baş",
-   "Ağrı",
+   "Şakak",
+   "Zonklamak",
    "Migren",
    "Hastalık",
    "Sağlık"
@@ -4662,8 +4662,8 @@
  {
   "kelime": "Mide Bulantısı",
   "yasakliKelimeler": [
-   "Mide",
-   "Bulantı",
+   "Karın",
+   "Baş Dönmesi",
    "Kusma",
    "Hastalık",
    "Sağlık"
@@ -4702,8 +4702,8 @@
  {
   "kelime": "Boğaz Ağrısı",
   "yasakliKelimeler": [
-   "Boğaz",
-   "Ağrı",
+   "Pastil",
+   "Yanma",
    "Yutma",
    "Hastalık",
    "Sağlık"
@@ -4712,8 +4712,8 @@
  {
   "kelime": "Kulak Ağrısı",
   "yasakliKelimeler": [
-   "Kulak",
-   "Ağrı",
+   "Damla",
+   "Zonklama",
    "İltihap",
    "Hastalık",
    "Sağlık"
@@ -4722,8 +4722,8 @@
  {
   "kelime": "Diş Ağrısı",
   "yasakliKelimeler": [
-   "Diş",
-   "Ağrı",
+   "Dolgu",
+   "Sızı",
    "Çürük",
    "Hastalık",
    "Sağlık"
@@ -4732,8 +4732,8 @@
  {
   "kelime": "Göz Ağrısı",
   "yasakliKelimeler": [
-   "Göz",
-   "Ağrı",
+   "Ekran",
+   "Yorgunluk",
    "Kızarıklık",
    "Hastalık",
    "Sağlık"
@@ -4742,8 +4742,8 @@
  {
   "kelime": "Sırt Ağrısı",
   "yasakliKelimeler": [
-   "Sırt",
-   "Ağrı",
+   "Bel",
+   "Masaj",
    "Kas",
    "Hastalık",
    "Sağlık"
@@ -4752,8 +4752,8 @@
  {
   "kelime": "Eklem Ağrısı",
   "yasakliKelimeler": [
-   "Eklem",
-   "Ağrı",
+   "Diz",
+   "Romatizma",
    "Hareket",
    "Hastalık",
    "Sağlık"
@@ -4762,7 +4762,7 @@
  {
   "kelime": "Uykusuzluk",
   "yasakliKelimeler": [
-   "Uyku",
+   "Uyanık",
    "Gece",
    "Yatak",
    "Hastalık",
@@ -5022,7 +5022,7 @@
  {
   "kelime": "Safra Kesesi",
   "yasakliKelimeler": [
-   "Safra",
+   "Taş",
    "Karın",
    "Küçük",
    "Organ",
@@ -5383,7 +5383,7 @@
   "kelime": "Sütlaç",
   "yasakliKelimeler": [
    "Tatlı",
-   "Süt",
+   "Tarçın",
    "Pirinç",
    "Fırın",
    "Yemek"
@@ -5472,7 +5472,7 @@
  {
   "kelime": "Uyku Tulumu",
   "yasakliKelimeler": [
-   "Uyku",
+   "Fermuar",
    "Sıcak",
    "Kamp",
    "Yatak",
@@ -5504,7 +5504,7 @@
   "yasakliKelimeler": [
    "Ateş",
    "Yemek",
-   "Kamp",
+   "Tüp",
    "Pişirme",
    "Eşya"
   ]
@@ -5532,7 +5532,7 @@
  {
   "kelime": "Su Matarası",
   "yasakliKelimeler": [
-   "Su",
+   "Şişe",
    "İçme",
    "Kamp",
    "Sıvı",
@@ -5543,9 +5543,9 @@
   "kelime": "Sırt Çantası",
   "yasakliKelimeler": [
    "Taşıma",
-   "Sırt",
+   "Okul",
    "Kamp",
-   "Çanta",
+   "Askı",
    "Eşya"
   ]
  },
@@ -5553,7 +5553,7 @@
   "kelime": "İlk Yardım Çantası",
   "yasakliKelimeler": [
    "Sağlık",
-   "Yardım",
+   "Sargı",
    "Kamp",
    "Güvenlik",
    "Eşya"
@@ -5623,7 +5623,7 @@
   "kelime": "Kamp Sandalyesi",
   "yasakliKelimeler": [
    "Oturma",
-   "Kamp",
+   "Katlanır",
    "Mobilya",
    "Dinlenme",
    "Eşya"
@@ -5633,7 +5633,7 @@
   "kelime": "Kamp Masası",
   "yasakliKelimeler": [
    "Yemek",
-   "Kamp",
+   "Katlanır",
    "Mobilya",
    "Üst",
    "Eşya"
@@ -5784,7 +5784,7 @@
   "yasakliKelimeler": [
    "Sağlık",
    "Gelişim",
-   "İyi",
+   "Tedavi",
    "Zaman",
    "Pozitif"
   ]
@@ -6333,7 +6333,7 @@
   "kelime": "Büyü",
   "yasakliKelimeler": [
    "Sihir",
-   "Büyücü",
+   "Muska",
    "İnanç",
    "Güç",
    "Sihirli"
@@ -6453,7 +6453,7 @@
   "kelime": "Dönme Dolap",
   "yasakliKelimeler": [
    "Yuvarlak",
-   "Dönme",
+   "Kabin",
    "Lunapark",
    "Yüksek",
    "Oyuncak"
@@ -6713,7 +6713,7 @@
   "kelime": "Sevgili",
   "yasakliKelimeler": [
    "Aşk",
-   "Sevgi",
+   "Flört",
    "Metres",
    "Aldatma",
    "İhanet"
@@ -6733,7 +6733,7 @@
   "kelime": "Sevgi",
   "yasakliKelimeler": [
    "Aşk",
-   "Sevgili",
+   "Kalp",
    "Metres",
    "Aldatma",
    "İhanet"
@@ -6772,7 +6772,7 @@
  {
   "kelime": "Akıllı Telefon",
   "yasakliKelimeler": [
-   "Telefon",
+   "Uygulama",
    "Dokunmatik",
    "İnternet",
    "Ofis",
@@ -6872,7 +6872,7 @@
  {
   "kelime": "Kahve Makinesi",
   "yasakliKelimeler": [
-   "Kahve",
+   "Filtre",
    "İçecek",
    "Ev",
    "Küçük",
@@ -6882,7 +6882,7 @@
  {
   "kelime": "Tost Makinesi",
   "yasakliKelimeler": [
-   "Tost",
+   "Kaşar",
    "Ekmek",
    "Ev",
    "Küçük",
@@ -6912,7 +6912,7 @@
  {
   "kelime": "Su Isıtıcısı",
   "yasakliKelimeler": [
-   "Su",
+   "Kaynamak",
    "Isıtma",
    "Ev",
    "Küçük",
@@ -6952,8 +6952,8 @@
  {
   "kelime": "Hava Temizleyici",
   "yasakliKelimeler": [
-   "Hava",
-   "Temizlik",
+   "Filtre",
+   "Toz",
    "Ev",
    "Küçük",
    "Eşya"
@@ -6962,7 +6962,7 @@
  {
   "kelime": "Nem Alma Cihazı",
   "yasakliKelimeler": [
-   "Nem",
+   "Rutubet",
    "Azaltma",
    "Ev",
    "Küçük",
@@ -7353,9 +7353,9 @@
   "kelime": "Açısal Momentum",
   "yasakliKelimeler": [
    "Dönme",
-   "Momentum",
+   "Buz Patencisi",
    "Fizik",
-   "Açısal",
+   "Topaç",
    "Hareket"
   ]
  },
@@ -7416,7 +7416,7 @@
    "Atom",
    "Fizik",
    "Parçacık",
-   "Nötr"
+   "Çekirdek"
   ]
  },
  {
@@ -7612,7 +7612,7 @@
  {
   "kelime": "Saç Bandı",
   "yasakliKelimeler": [
-   "Saç",
+   "Toka",
    "Takı",
    "Kumaş",
    "Baş",
@@ -8202,9 +8202,9 @@
  {
   "kelime": "Soru İşareti",
   "yasakliKelimeler": [
-   "Soru",
+   "Merak",
    "Yazım",
-   "İşaret",
+   "Noktalama",
    "Cümle",
    "Dil"
   ]
@@ -8214,7 +8214,7 @@
   "yasakliKelimeler": [
    "Hayret",
    "Yazım",
-   "İşaret",
+   "Noktalama",
    "Cümle",
    "Dil"
   ]
@@ -8224,7 +8224,7 @@
   "yasakliKelimeler": [
    "Alıntı",
    "Yazım",
-   "İşaret",
+   "Noktalama",
    "Cümle",
    "Dil"
   ]
@@ -8264,7 +8264,7 @@
   "yasakliKelimeler": [
    "Ayrılma",
    "Yazım",
-   "İşaret",
+   "Noktalama",
    "Cümle",
    "Dil"
   ]
@@ -8284,7 +8284,7 @@
   "yasakliKelimeler": [
    "Oran",
    "Yazım",
-   "İşaret",
+   "Sembol",
    "Cümle",
    "Dil"
   ]
@@ -8313,7 +8313,7 @@
   "kelime": "Birleşik Yazım",
   "yasakliKelimeler": [
    "Bitmiş",
-   "Yazım",
+   "İmla",
    "Kural",
    "Cümle",
    "Dil"
@@ -8322,8 +8322,8 @@
  {
   "kelime": "Ayrı Yazım",
   "yasakliKelimeler": [
-   "Ayrılmış",
-   "Yazım",
+   "Boşluk",
+   "İmla",
    "Kural",
    "Cümle",
    "Dil"
@@ -8332,7 +8332,7 @@
  {
   "kelime": "Kısaltma",
   "yasakliKelimeler": [
-   "Kısa",
+   "Harf",
    "Yazım",
    "Kural",
    "Cümle",
@@ -8382,7 +8382,7 @@
  {
   "kelime": "Kısaltma Noktası",
   "yasakliKelimeler": [
-   "Kısa",
+   "Harf",
    "Yazım",
    "Kural",
    "Cümle",
@@ -8442,8 +8442,8 @@
  {
   "kelime": "Koltuk Altı",
   "yasakliKelimeler": [
-   "Kol",
-   "Alt",
+   "Deodorant",
+   "Ter",
    "Kıl",
    "Tüy",
    "Vücut"
@@ -8573,7 +8573,7 @@
   "kelime": "Ön Kol",
   "yasakliKelimeler": [
    "Alt",
-   "Kol",
+   "Bilek",
    "Bölüm",
    "Uzuv",
    "Organ"
@@ -8582,8 +8582,8 @@
  {
   "kelime": "Üst Kol",
   "yasakliKelimeler": [
-   "Üst",
-   "Kol",
+   "Omuz",
+   "Pazı",
    "Bölüm",
    "Uzuv",
    "Organ"
@@ -8764,8 +8764,8 @@
   "yasakliKelimeler": [
    "Gül",
    "Lavanta",
-   "Koku",
-   "Çiçek",
+   "Parfüm",
+   "Bahar",
    "Not"
   ]
  },
@@ -8774,8 +8774,8 @@
   "yasakliKelimeler": [
    "Portakal",
    "Limon",
-   "Koku",
-   "Meyve",
+   "Parfüm",
+   "Taze",
    "Not"
   ]
  },
@@ -8784,8 +8784,8 @@
   "yasakliKelimeler": [
    "Tarçın",
    "Vanilya",
-   "Koku",
-   "Baharat",
+   "Parfüm",
+   "Mutfak",
    "Not"
   ]
  },
@@ -8794,7 +8794,7 @@
   "yasakliKelimeler": [
    "Sandal",
    "Çam",
-   "Koku",
+   "Parfüm",
    "Ağaç",
    "Not"
   ]
@@ -8804,8 +8804,8 @@
   "yasakliKelimeler": [
    "Hayvan",
    "Doğal",
-   "Koku",
-   "Misk",
+   "Parfüm",
+   "Ağır",
    "Not"
   ]
  },
@@ -8814,8 +8814,8 @@
   "yasakliKelimeler": [
    "Deniz",
    "Tuz",
-   "Koku",
-   "Okyanus",
+   "Parfüm",
+   "Ferah",
    "Not"
   ]
  },
@@ -8824,17 +8824,17 @@
   "yasakliKelimeler": [
    "Su",
    "Toprak",
-   "Koku",
-   "Yağmur",
+   "Islak",
+   "Bulut",
    "Not"
   ]
  },
  {
   "kelime": "Kahve Kokusu",
   "yasakliKelimeler": [
-   "Kahve",
+   "Sabah",
    "Çekirdek",
-   "Koku",
+   "Kavrulmuş",
    "İçecek",
    "Not"
   ]
@@ -8844,8 +8844,8 @@
   "yasakliKelimeler": [
    "Kakao",
    "Tatlı",
-   "Koku",
-   "Çikolata",
+   "Parfüm",
+   "Kek",
    "Not"
   ]
  },
@@ -8854,7 +8854,7 @@
   "yasakliKelimeler": [
    "Turunçgil",
    "Ekşi",
-   "Koku",
+   "Parfüm",
    "Meyve",
    "Not"
   ]
@@ -8864,8 +8864,8 @@
   "yasakliKelimeler": [
    "Mor",
    "Çiçek",
-   "Koku",
-   "Lavanta",
+   "Parfüm",
+   "Sabun",
    "Not"
   ]
  },
@@ -8874,8 +8874,8 @@
   "yasakliKelimeler": [
    "Kırmızı",
    "Çiçek",
-   "Koku",
-   "Gül",
+   "Parfüm",
+   "Isparta",
    "Not"
   ]
  },
@@ -8884,8 +8884,8 @@
   "yasakliKelimeler": [
    "Tatlı",
    "Baharat",
-   "Koku",
-   "Vanilya",
+   "Parfüm",
+   "Dondurma",
    "Not"
   ]
  },
@@ -8894,8 +8894,8 @@
   "yasakliKelimeler": [
    "Ağaç",
    "Odunsu",
-   "Koku",
-   "Sandal",
+   "Parfüm",
+   "Tütsü",
    "Not"
   ]
  },
@@ -8904,8 +8904,8 @@
   "yasakliKelimeler": [
    "Turunçgil",
    "Ekşi",
-   "Koku",
-   "Bergamot",
+   "Parfüm",
+   "Çay",
    "Not"
   ]
  },
@@ -9005,7 +9005,7 @@
    "Doğru",
    "Söyleyen",
    "Değil",
-   "Yalan",
+   "Pinokyo",
    "Nitelik"
   ]
  },
@@ -9013,7 +9013,7 @@
   "kelime": "Hırsız",
   "yasakliKelimeler": [
    "Çalma",
-   "Hırsızlık",
+   "Polis",
    "Suç",
    "Yapan",
    "Nitelik"
@@ -9042,7 +9042,7 @@
  {
   "kelime": "Sahtekar",
   "yasakliKelimeler": [
-   "Sahte",
+   "Taklit",
    "Yalan",
    "Dolandırma",
    "Suç",
@@ -9052,7 +9052,7 @@
  {
   "kelime": "Düzenbaz",
   "yasakliKelimeler": [
-   "Düzen",
+   "Hile",
    "Kurma",
    "Aldatma",
    "Suç",
@@ -9064,7 +9064,7 @@
   "yasakliKelimeler": [
    "Eşit",
    "Değil",
-   "Ayrım",
+   "Haksızlık",
    "Yapma",
    "Kavram"
   ]
@@ -9072,7 +9072,7 @@
  {
   "kelime": "Irkçılık",
   "yasakliKelimeler": [
-   "Irk",
+   "Ten Rengi",
    "Ayrımı",
    "Kötü",
    "Düşünce",
@@ -9082,7 +9082,7 @@
  {
   "kelime": "Cinsiyetçilik",
   "yasakliKelimeler": [
-   "Cinsiyet",
+   "Kadın",
    "Ayrımı",
    "Kötü",
    "Düşünce",
@@ -9174,7 +9174,7 @@
   "yasakliKelimeler": [
    "Fakir",
    "Para",
-   "Yok",
+   "Açlık",
    "Kötü",
    "Kavram"
   ]
@@ -9353,7 +9353,7 @@
   "kelime": "Lirik Şiir",
   "yasakliKelimeler": [
    "Duygu",
-   "Şiir",
+   "Şair",
    "Aşk",
    "Sanat",
    "Tür"
@@ -9363,7 +9363,7 @@
   "kelime": "Epik Şiir",
   "yasakliKelimeler": [
    "Kahraman",
-   "Şiir",
+   "Destan",
    "Savaş",
    "Sanat",
    "Tür"
@@ -9373,7 +9373,7 @@
   "kelime": "Didaktik Şiir",
   "yasakliKelimeler": [
    "Öğretici",
-   "Şiir",
+   "Şair",
    "Ders",
    "Sanat",
    "Tür"
@@ -9383,7 +9383,7 @@
   "kelime": "Pastoral Şiir",
   "yasakliKelimeler": [
    "Doğa",
-   "Şiir",
+   "Şair",
    "Kır",
    "Sanat",
    "Tür"
@@ -9393,7 +9393,7 @@
   "kelime": "Satirik Şiir",
   "yasakliKelimeler": [
    "Alay",
-   "Şiir",
+   "Şair",
    "Eleştiri",
    "Sanat",
    "Tür"
@@ -9403,7 +9403,7 @@
   "kelime": "Dramatik Şiir",
   "yasakliKelimeler": [
    "Tiyatro",
-   "Şiir",
+   "Şair",
    "Oyun",
    "Sanat",
    "Tür"
@@ -9454,7 +9454,7 @@
   "yasakliKelimeler": [
    "Divan",
    "Şiir",
-   "Bent",
+   "Kıta",
    "Sanat",
    "Tür"
   ]
@@ -9464,7 +9464,7 @@
   "yasakliKelimeler": [
    "Divan",
    "Şiir",
-   "Bent",
+   "Kıta",
    "Sanat",
    "Tür"
   ]
@@ -9642,7 +9642,7 @@
  {
   "kelime": "Metalik",
   "yasakliKelimeler": [
-   "Metal",
+   "Gümüş",
    "Parlak",
    "Renk",
    "Ton",
@@ -9976,7 +9976,7 @@
    "Gaz",
    "Isı",
    "Su",
-   "Buhar"
+   "Kaynamak"
   ]
  },
  {
@@ -10025,7 +10025,7 @@
    "Sıvı",
    "Küçük",
    "Akmak",
-   "Damla",
+   "Sızıntı",
    "Musluk"
   ]
  },
@@ -10155,7 +10155,7 @@
    "Hareket",
    "Basınç",
    "Küçültmek",
-   "Sıkı",
+   "Bastırmak",
    "Kompresör"
   ]
  },
@@ -10164,7 +10164,7 @@
   "yasakliKelimeler": [
    "Hareket",
    "Büyütmek",
-   "Geniş",
+   "Esnemek",
    "Hacim",
    "Dilatasyon"
   ]
@@ -10226,7 +10226,7 @@
    "Asit",
    "Sirke",
    "Limon",
-   "Ekşimek"
+   "Yoğurt"
   ]
  },
  {
@@ -10234,7 +10234,7 @@
   "yasakliKelimeler": [
    "Tat",
    "Biber",
-   "Acılık",
+   "Yanmak",
    "Yakıcı",
    "Keskin"
   ]
@@ -10243,7 +10243,7 @@
   "kelime": "Tuzlu",
   "yasakliKelimeler": [
    "Tat",
-   "Tuz",
+   "Deniz",
    "Sodyum",
    "Salty",
    "Mineral"
@@ -10295,7 +10295,7 @@
    "Demir",
    "Oksit",
    "Kırmızı",
-   "Pas",
+   "Eski",
    "Korozif"
   ]
  },
@@ -10303,7 +10303,7 @@
   "kelime": "Tozlu",
   "yasakliKelimeler": [
    "Kir",
-   "Toz",
+   "Silmek",
    "Temiz",
    "Kirli",
    "Kirlenmiş"
@@ -10313,7 +10313,7 @@
   "kelime": "Lekeli",
   "yasakliKelimeler": [
    "Kir",
-   "Leke",
+   "Çamaşır",
    "Temiz",
    "Kirli",
    "Kirlenmiş"
@@ -10335,7 +10335,7 @@
    "İyi",
    "Olumsuz",
    "Negatif",
-   "Kötülük",
+   "Fena",
    "Zarar"
   ]
  },
@@ -10346,14 +10346,14 @@
    "Kuvvetsiz",
    "Güç",
    "Kuvvet",
-   "Zayıflık"
+   "İnce"
   ]
  },
  {
   "kelime": "Hasta",
   "yasakliKelimeler": [
    "Sağlıksız",
-   "Hastalık",
+   "Doktor",
    "Sağlık",
    "İyileşmek",
    "Tedavi"
@@ -10363,7 +10363,7 @@
   "kelime": "Yorgun",
   "yasakliKelimeler": [
    "Bitkin",
-   "Yorgunluk",
+   "Uykusuz",
    "Dinlenmek",
    "Uyumak",
    "Tatil"
@@ -10383,7 +10383,7 @@
   "kelime": "Susuz",
   "yasakliKelimeler": [
    "Tok",
-   "Susuzluk",
+   "Çöl",
    "Su",
    "İçmek",
    "Sıvı"
@@ -10422,7 +10422,7 @@
  {
   "kelime": "Sessiz",
   "yasakliKelimeler": [
-   "Ses",
+   "Sus",
    "Gürültü",
    "Konuşmak",
    "Müzik",
@@ -10434,7 +10434,7 @@
   "yasakliKelimeler": [
    "Hızlı",
    "Sürat",
-   "Yavaşlık",
+   "Kaplumbağa",
    "Hız",
    "Ağır"
   ]
@@ -10444,7 +10444,7 @@
   "yasakliKelimeler": [
    "Büyük",
    "Boyut",
-   "Küçüklük",
+   "Minik",
    "Hacim",
    "Ölçü"
   ]
@@ -10454,7 +10454,7 @@
   "yasakliKelimeler": [
    "Kalın",
    "Boyut",
-   "İncelik",
+   "Zayıf",
    "Kalınlık",
    "Narin"
   ]
@@ -10464,7 +10464,7 @@
   "yasakliKelimeler": [
    "Uzun",
    "Boyut",
-   "Kısalık",
+   "Boy",
    "Uzunluk",
    "Mesafe"
   ]
@@ -10474,7 +10474,7 @@
   "yasakliKelimeler": [
    "Geniş",
    "Boyut",
-   "Darlık",
+   "Sıkışık",
    "Genişlik",
    "Alan"
   ]
@@ -10573,7 +10573,7 @@
   "kelime": "Kas",
   "yasakliKelimeler": [
    "Hareket",
-   "Kasılma",
+   "Pazı",
    "Doku",
    "Güç",
    "Spor"
@@ -10764,7 +10764,7 @@
   "yasakliKelimeler": [
    "Dans",
    "Hareket",
-   "Sallamak",
+   "El",
    "Kol",
    "Ritim"
   ]
@@ -10785,8 +10785,8 @@
    "Dans",
    "Bursa",
    "Savaş",
-   "Kılıç",
-   "Kalkan"
+   "Osmanlı",
+   "Halk Oyunu"
   ]
  },
  {
@@ -10902,7 +10902,7 @@
  {
   "kelime": "Yakan Top",
   "yasakliKelimeler": [
-   "Top",
+   "Takım",
    "Vurmak",
    "Çocuk",
    "Oyun",
@@ -10974,7 +10974,7 @@
   "yasakliKelimeler": [
    "Çocuk",
    "Oyun",
-   "Kapı",
+   "Bezirgan",
    "Şarkı",
    "Dans"
   ]
@@ -11024,8 +11024,8 @@
   "yasakliKelimeler": [
    "Çocuk",
    "Oyun",
-   "Köşe",
-   "Kapmak",
+   "Ebe",
+   "Koşmak",
    "Kaçmak"
   ]
  },
@@ -11223,7 +11223,7 @@
   "kelime": "Tedarik",
   "yasakliKelimeler": [
    "Ürün",
-   "Tedarikçi",
+   "Depo",
    "Market",
    "Stok",
    "Lojistik"
@@ -11233,7 +11233,7 @@
   "kelime": "Tedarikçi",
   "yasakliKelimeler": [
    "Ürün",
-   "Tedarik",
+   "Toptancı",
    "Market",
    "Firma",
    "Şirket"
@@ -11316,7 +11316,7 @@
    "Ürün",
    "Sabun",
    "Deterjan",
-   "Temiz"
+   "Hijyen"
   ]
  },
  {
@@ -11505,7 +11505,7 @@
    "Işık",
    "Renk",
    "Mesafe",
-   "Dalga",
+   "Frekans",
    "Fizik"
   ]
  },
@@ -11632,7 +11632,7 @@
  {
   "kelime": "Kurşun Kalem",
   "yasakliKelimeler": [
-   "Kalem",
+   "Açacak",
    "Grafit",
    "Silgi",
    "Kırtasiye",
@@ -11642,7 +11642,7 @@
  {
   "kelime": "Tükenmez Kalem",
   "yasakliKelimeler": [
-   "Kalem",
+   "Mavi",
    "Mürekkep",
    "Kırtasiye",
    "Yazmak",
@@ -11652,7 +11652,7 @@
  {
   "kelime": "Dolma Kalem",
   "yasakliKelimeler": [
-   "Kalem",
+   "Uç",
    "Mürekkep",
    "Şişe",
    "Kırtasiye",
@@ -11712,8 +11712,8 @@
  {
   "kelime": "Zımba Teli",
   "yasakliKelimeler": [
-   "Zımba",
-   "Tel",
+   "Ofis",
+   "Metal",
    "Kağıt",
    "Tutturmak",
    "Kırtasiye"
@@ -11752,7 +11752,7 @@
  {
   "kelime": "Günlük",
   "yasakliKelimeler": [
-   "Gün",
+   "Anı",
    "Yazmak",
    "Defter",
    "Kırtasiye",
@@ -11852,8 +11852,8 @@
  {
   "kelime": "Kalem Kutusu",
   "yasakliKelimeler": [
-   "Kalem",
-   "Kutu",
+   "Silgi",
+   "Okul",
    "Kırtasiye",
    "Organizasyon",
    "Taşımak"
@@ -11862,8 +11862,8 @@
  {
   "kelime": "Çekmeceli Kutu",
   "yasakliKelimeler": [
-   "Kutu",
-   "Çekmece",
+   "Düzen",
+   "Kulp",
    "Organizasyon",
    "Kırtasiye",
    "Saklamak"
@@ -11892,7 +11892,7 @@
  {
   "kelime": "Sihirbaz",
   "yasakliKelimeler": [
-   "Sihir",
+   "Şapka",
    "Güç",
    "Mucize",
    "Doğaüstü",
@@ -11982,7 +11982,7 @@
  {
   "kelime": "Görünmezlik",
   "yasakliKelimeler": [
-   "Görünmez",
+   "Pelerin",
    "Şeffaf",
    "Gizli",
    "Doğaüstü",
@@ -11994,7 +11994,7 @@
   "yasakliKelimeler": [
    "Geçmiş",
    "Gelecek",
-   "Zaman",
+   "Makine",
    "Doğaüstü",
    "Sihir"
   ]
@@ -12003,7 +12003,7 @@
   "kelime": "Şekil Değiştirme",
   "yasakliKelimeler": [
    "Başka",
-   "Şekil",
+   "Dönüşüm",
    "Form",
    "Doğaüstü",
    "Sihir"
@@ -12063,7 +12063,7 @@
   "kelime": "Yeniden Doğma",
   "yasakliKelimeler": [
    "Tekrar",
-   "Doğmak",
+   "Ölüm",
    "Hayat",
    "Doğaüstü",
    "Sihir"
@@ -12072,9 +12072,9 @@
  {
   "kelime": "Ruh Çıkarma",
   "yasakliKelimeler": [
-   "Ruh",
+   "Şeytan",
    "Vücut",
-   "Çıkarmak",
+   "Rahip",
    "Doğaüstü",
    "Sihir"
   ]
@@ -12082,8 +12082,8 @@
  {
   "kelime": "Ruh Çağırma",
   "yasakliKelimeler": [
-   "Ruh",
-   "Çağırmak",
+   "Hayalet",
+   "Medyum",
    "İletişim",
    "Doğaüstü",
    "Sihir"
@@ -12092,8 +12092,8 @@
  {
   "kelime": "Geleceği Görmek",
   "yasakliKelimeler": [
-   "Gelecek",
-   "Görmek",
+   "Kristal Küre",
+   "Falcı",
    "Kehanet",
    "Doğaüstü",
    "Sihir"
@@ -12102,8 +12102,8 @@
  {
   "kelime": "Geçmişi Görmek",
   "yasakliKelimeler": [
-   "Geçmiş",
-   "Görmek",
+   "Anı",
+   "Falcı",
    "Kehanet",
    "Doğaüstü",
    "Sihir"
@@ -12112,7 +12112,7 @@
  {
   "kelime": "Boyut Değiştirme",
   "yasakliKelimeler": [
-   "Boyut",
+   "Alice",
    "Küçültmek",
    "Büyütmek",
    "Doğaüstü",
@@ -12162,7 +12162,7 @@
  {
   "kelime": "Spor Salonu",
   "yasakliKelimeler": [
-   "Spor",
+   "Top",
    "Egzersiz",
    "Beden",
    "Eğitimi",
@@ -12172,7 +12172,7 @@
  {
   "kelime": "Müzik Odası",
   "yasakliKelimeler": [
-   "Müzik",
+   "Piyano",
    "Enstrüman",
    "Şarkı",
    "Okul",
@@ -12182,7 +12182,7 @@
  {
   "kelime": "Resim Atölyesi",
   "yasakliKelimeler": [
-   "Resim",
+   "Tuval",
    "Çizmek",
    "Boyamak",
    "Sanat",
@@ -12192,7 +12192,7 @@
  {
   "kelime": "Bilgisayar Odası",
   "yasakliKelimeler": [
-   "Bilgisayar",
+   "Klavye",
    "Teknoloji",
    "İnternet",
    "Okul",
@@ -12205,14 +12205,14 @@
    "Toplantı",
    "Sunum",
    "Büyük",
-   "Salon",
+   "Kürsü",
    "Okul"
   ]
  },
  {
   "kelime": "Oyun Alanı",
   "yasakliKelimeler": [
-   "Oyun",
+   "Teneffüs",
    "Çocuk",
    "Açık",
    "Hava",
@@ -12223,7 +12223,7 @@
   "kelime": "Parking",
   "yasakliKelimeler": [
    "Araba",
-   "Park",
+   "Servis",
    "Okul",
    "Mekan",
    "Bina"
@@ -12252,7 +12252,7 @@
  {
   "kelime": "Müdür Odası",
   "yasakliKelimeler": [
-   "Müdür",
+   "Disiplin",
    "Yönetim",
    "Okul",
    "Mekan",
@@ -12262,7 +12262,7 @@
  {
   "kelime": "Öğretmenler Odası",
   "yasakliKelimeler": [
-   "Öğretmen",
+   "Teneffüs",
    "Dinlenmek",
    "Okul",
    "Mekan",
@@ -12344,7 +12344,7 @@
   "yasakliKelimeler": [
    "Başarı",
    "Üst",
-   "Sınıf",
+   "Karne",
    "Okul",
    "Eğitim"
   ]
@@ -12354,7 +12354,7 @@
   "yasakliKelimeler": [
    "Başarısız",
    "Aynı",
-   "Sınıf",
+   "Karne",
    "Okul",
    "Eğitim"
   ]
@@ -12423,7 +12423,7 @@
   "kelime": "Onur Belgesi",
   "yasakliKelimeler": [
    "Başarı",
-   "Belge",
+   "Karne",
    "Öğrenci",
    "Okul",
    "Eğitim"
@@ -12434,7 +12434,7 @@
   "yasakliKelimeler": [
    "Tarih",
    "Eski",
-   "Taş",
+   "Mağara",
    "Alet",
    "İnsan"
   ]
@@ -12444,7 +12444,7 @@
   "yasakliKelimeler": [
    "Tarih",
    "Metal",
-   "Bronz",
+   "Bakır",
    "Alet",
    "İnsan"
   ]
@@ -12454,7 +12454,7 @@
   "yasakliKelimeler": [
    "Tarih",
    "Metal",
-   "Demir",
+   "Kılıç",
    "Alet",
    "İnsan"
   ]
@@ -12516,27 +12516,27 @@
    "Günümüz",
    "Teknoloji",
    "Uygarlık",
-   "Çağ"
+   "Dönem"
   ]
  },
  {
   "kelime": "Bilgi Çağı",
   "yasakliKelimeler": [
    "Tarih",
-   "Bilgisayar",
+   "Ekran",
    "İnternet",
    "Teknoloji",
-   "Çağ"
+   "Dönem"
   ]
  },
  {
   "kelime": "Uzay Çağı",
   "yasakliKelimeler": [
    "Tarih",
-   "Uzay",
+   "Astronot",
    "Roket",
    "Teknoloji",
-   "Çağ"
+   "Dönem"
   ]
  },
  {
@@ -12546,47 +12546,47 @@
    "Bilgisayar",
    "İnternet",
    "Teknoloji",
-   "Çağ"
+   "Dönem"
   ]
  },
  {
   "kelime": "Atom Çağı",
   "yasakliKelimeler": [
    "Tarih",
-   "Atom",
+   "Bomba",
    "Nükleer",
    "Teknoloji",
-   "Çağ"
+   "Dönem"
   ]
  },
  {
   "kelime": "Buhar Çağı",
   "yasakliKelimeler": [
    "Tarih",
-   "Buhar",
+   "Lokomotif",
    "Makine",
    "Teknoloji",
-   "Çağ"
+   "Dönem"
   ]
  },
  {
   "kelime": "Elektrik Çağı",
   "yasakliKelimeler": [
    "Tarih",
-   "Elektrik",
+   "Edison",
    "Ampul",
    "Teknoloji",
-   "Çağ"
+   "Dönem"
   ]
  },
  {
   "kelime": "Petrol Çağı",
   "yasakliKelimeler": [
    "Tarih",
-   "Petrol",
+   "Benzin",
    "Yakıt",
    "Teknoloji",
-   "Çağ"
+   "Dönem"
   ]
  },
  {
@@ -12953,10 +12953,10 @@
   "kelime": "Konteyner Gemisi",
   "yasakliKelimeler": [
    "Yük",
-   "Konteyner",
+   "Vinç",
    "Deniz",
    "Ulaşım",
-   "Gemi"
+   "Liman"
   ]
  },
  {
@@ -12972,11 +12972,11 @@
  {
   "kelime": "Balıkçı Teknesi",
   "yasakliKelimeler": [
-   "Balık",
+   "Ağ",
    "Av",
    "Deniz",
    "Ulaşım",
-   "Tekne"
+   "Olta"
   ]
  },
  {
@@ -12992,11 +12992,11 @@
  {
   "kelime": "Mayın Tarama Gemisi",
   "yasakliKelimeler": [
-   "Mayın",
+   "Patlayıcı",
    "Temizlemek",
    "Deniz",
    "Askeri",
-   "Gemi"
+   "Donanma"
   ]
  },
  {
@@ -13023,8 +13023,8 @@
   "kelime": "Uçak Gemisi",
   "yasakliKelimeler": [
    "Askeri",
-   "Gemi",
-   "Uçak",
+   "Donanma",
+   "Pist",
    "Deniz",
    "Ulaşım"
   ]
@@ -13035,7 +13035,7 @@
    "Su",
    "Alt",
    "Askeri",
-   "Deniz",
+   "Periskop",
    "Ulaşım"
   ]
  },
@@ -13134,7 +13134,7 @@
   "yasakliKelimeler": [
    "Hava",
    "Yük",
-   "Kargo",
+   "Paket",
    "Pilot",
    "Ulaşım"
   ]
@@ -13144,7 +13144,7 @@
   "yasakliKelimeler": [
    "Hava",
    "Lüks",
-   "Özel",
+   "Zengin",
    "Pilot",
    "Ulaşım"
   ]
@@ -13153,7 +13153,7 @@
   "kelime": "Küçük Uçak",
   "yasakliKelimeler": [
    "Hava",
-   "Küçük",
+   "Pervane",
    "Pilot",
    "Özel",
    "Ulaşım"
@@ -13295,7 +13295,7 @@
    "Hristiyan",
    "Üçlü",
    "Tanrı",
-   "Ruh",
+   "Güvercin",
    "Dini"
   ]
  },
@@ -13304,8 +13304,8 @@
   "yasakliKelimeler": [
    "Hristiyan",
    "Üçlü",
-   "Tanrı",
-   "Baba",
+   "Kilise",
+   "Yaratıcı",
    "Dini"
   ]
  },
@@ -13335,7 +13335,7 @@
    "Hristiyan",
    "Kutsal",
    "Kitap",
-   "Eski",
+   "Tevrat",
    "Dini"
   ]
  },
@@ -13345,7 +13345,7 @@
    "Hristiyan",
    "Kutsal",
    "Kitap",
-   "Yeni",
+   "İncil",
    "Dini"
   ]
  },
@@ -13373,7 +13373,7 @@
   "kelime": "Günah Çıkarma",
   "yasakliKelimeler": [
    "Hristiyan",
-   "Günah",
+   "İtiraf",
    "Papaz",
    "Tören",
    "Dini"
@@ -13394,7 +13394,7 @@
   "yasakliKelimeler": [
    "Hristiyan",
    "Kutsama",
-   "Yağ",
+   "Vaftiz",
    "Tören",
    "Dini"
   ]
@@ -13444,7 +13444,7 @@
   "yasakliKelimeler": [
    "Hristiyan",
    "Kadın",
-   "Rahip",
+   "Kilise",
    "Manastır",
    "Dini"
   ]
@@ -13932,7 +13932,7 @@
  {
   "kelime": "Kimyasal",
   "yasakliKelimeler": [
-   "Kimya",
+   "Laboratuvar",
    "Madde",
    "Tepkime",
    "Değişim",
@@ -14662,7 +14662,7 @@
  {
   "kelime": "Çiftlik Evi",
   "yasakliKelimeler": [
-   "Çiftlik",
+   "Tarla",
    "Büyük",
    "Ev",
    "Köy",
@@ -14672,9 +14672,9 @@
  {
   "kelime": "Çiftlik Sarayı",
   "yasakliKelimeler": [
-   "Çiftlik",
+   "Arazi",
    "Büyük",
-   "Saray",
+   "Malikane",
    "Lüks",
    "Mimari"
   ]
@@ -14682,8 +14682,8 @@
  {
   "kelime": "Av Köşkü",
   "yasakliKelimeler": [
-   "Av",
-   "Köşk",
+   "Tüfek",
+   "Padişah",
    "Orman",
    "Lüks",
    "Mimari"
@@ -14692,7 +14692,7 @@
  {
   "kelime": "Dağ Evi",
   "yasakliKelimeler": [
-   "Dağ",
+   "Şömine",
    "Lüks",
    "Ev",
    "Tatil",
@@ -14702,7 +14702,7 @@
  {
   "kelime": "Orman Evi",
   "yasakliKelimeler": [
-   "Orman",
+   "Ağaç",
    "Lüks",
    "Ev",
    "Doğa",
@@ -14712,7 +14712,7 @@
  {
   "kelime": "Göl Evi",
   "yasakliKelimeler": [
-   "Göl",
+   "İskele",
    "Lüks",
    "Ev",
    "Su",
@@ -14722,7 +14722,7 @@
  {
   "kelime": "Ada Evi",
   "yasakliKelimeler": [
-   "Ada",
+   "Vapur",
    "Lüks",
    "Ev",
    "Deniz",
@@ -14734,7 +14734,7 @@
   "yasakliKelimeler": [
    "Yapı",
    "Tasarım",
-   "Mimar",
+   "Plan",
    "Bina",
    "Sanat"
   ]
@@ -14903,7 +14903,7 @@
   "kelime": "Bakan",
   "yasakliKelimeler": [
    "Hükümet",
-   "Bakanlık",
+   "Kabine",
    "Yönetim",
    "Siyaset",
    "Devlet"
@@ -14934,7 +14934,7 @@
   "yasakliKelimeler": [
    "Şehir",
    "Yönetim",
-   "Belediye",
+   "Seçim",
    "Siyaset",
    "Devlet"
   ]
@@ -14982,7 +14982,7 @@
  {
   "kelime": "Siyasi Parti",
   "yasakliKelimeler": [
-   "Parti",
+   "Lider",
    "Grup",
    "Seçim",
    "Siyaset",
@@ -15032,8 +15032,8 @@
  {
   "kelime": "Seçim Bölgesi",
   "yasakliKelimeler": [
-   "Bölge",
-   "Seçim",
+   "Milletvekili",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15042,9 +15042,9 @@
  {
   "kelime": "Seçim Sandığı",
   "yasakliKelimeler": [
-   "Sandık",
+   "Mühür",
    "Oy",
-   "Seçim",
+   "Pusula",
    "Siyaset",
    "Devlet"
   ]
@@ -15052,8 +15052,8 @@
  {
   "kelime": "Seçim Kurulu",
   "yasakliKelimeler": [
-   "Kurul",
-   "Seçim",
+   "YSK",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15062,8 +15062,8 @@
  {
   "kelime": "Seçim Sonucu",
   "yasakliKelimeler": [
-   "Sonuç",
-   "Seçim",
+   "Kazanan",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15072,8 +15072,8 @@
  {
   "kelime": "Seçim Zaferi",
   "yasakliKelimeler": [
-   "Zafer",
-   "Seçim",
+   "Kutlama",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15082,8 +15082,8 @@
  {
   "kelime": "Seçim Yenilgisi",
   "yasakliKelimeler": [
-   "Yenilgi",
-   "Seçim",
+   "Kaybetmek",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15092,8 +15092,8 @@
  {
   "kelime": "Seçim Kampanyası",
   "yasakliKelimeler": [
-   "Kampanya",
-   "Seçim",
+   "Miting",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15102,8 +15102,8 @@
  {
   "kelime": "Seçim Propagandası",
   "yasakliKelimeler": [
-   "Propaganda",
-   "Seçim",
+   "Afiş",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15112,8 +15112,8 @@
  {
   "kelime": "Seçim Vaadi",
   "yasakliKelimeler": [
-   "Vaad",
-   "Seçim",
+   "Söz",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15122,8 +15122,8 @@
  {
   "kelime": "Seçim Sözü",
   "yasakliKelimeler": [
-   "Söz",
-   "Seçim",
+   "Vaat",
+   "Sandık",
    "Oy",
    "Siyaset",
    "Devlet"
@@ -15133,7 +15133,7 @@
   "kelime": "Türk",
   "yasakliKelimeler": [
    "Millet",
-   "Türkiye",
+   "Ay Yıldız",
    "Anadolu",
    "Orta",
    "Asya"
@@ -15143,7 +15143,7 @@
   "kelime": "Alman",
   "yasakliKelimeler": [
    "Millet",
-   "Almanya",
+   "Berlin",
    "Avrupa",
    "Germen",
    "Halk"
@@ -15173,7 +15173,7 @@
   "kelime": "İtalyan",
   "yasakliKelimeler": [
    "Millet",
-   "İtalya",
+   "Roma",
    "Avrupa",
    "Latin",
    "Halk"
@@ -15193,7 +15193,7 @@
   "kelime": "Rus",
   "yasakliKelimeler": [
    "Millet",
-   "Rusya",
+   "Moskova",
    "Avrupa",
    "Slav",
    "Halk"
@@ -15203,7 +15203,7 @@
   "kelime": "Polonyalı",
   "yasakliKelimeler": [
    "Millet",
-   "Polonya",
+   "Varşova",
    "Avrupa",
    "Slav",
    "Halk"
@@ -15213,7 +15213,7 @@
   "kelime": "Çek",
   "yasakliKelimeler": [
    "Millet",
-   "Çekya",
+   "Prag",
    "Avrupa",
    "Slav",
    "Halk"
@@ -15223,7 +15223,7 @@
   "kelime": "Slovak",
   "yasakliKelimeler": [
    "Millet",
-   "Slovakya",
+   "Bratislava",
    "Avrupa",
    "Slav",
    "Halk"
@@ -15233,7 +15233,7 @@
   "kelime": "Macar",
   "yasakliKelimeler": [
    "Millet",
-   "Macaristan",
+   "Budapeşte",
    "Avrupa",
    "Ural",
    "Halk"
@@ -15263,7 +15263,7 @@
   "kelime": "Yunan",
   "yasakliKelimeler": [
    "Millet",
-   "Yunanistan",
+   "Atina",
    "Avrupa",
    "Helen",
    "Halk"
@@ -15273,7 +15273,7 @@
   "kelime": "Arnavut",
   "yasakliKelimeler": [
    "Millet",
-   "Arnavutluk",
+   "Tiran",
    "Avrupa",
    "İlir",
    "Halk"
@@ -15283,7 +15283,7 @@
   "kelime": "Sırp",
   "yasakliKelimeler": [
    "Millet",
-   "Sırbistan",
+   "Belgrad",
    "Avrupa",
    "Slav",
    "Halk"
@@ -15293,7 +15293,7 @@
   "kelime": "Çinli",
   "yasakliKelimeler": [
    "Millet",
-   "Çin",
+   "Pekin",
    "Asya",
    "Han",
    "Halk"
@@ -15303,7 +15303,7 @@
   "kelime": "Japon",
   "yasakliKelimeler": [
    "Millet",
-   "Japonya",
+   "Tokyo",
    "Asya",
    "Yamato",
    "Halk"
@@ -15313,7 +15313,7 @@
   "kelime": "Koreli",
   "yasakliKelimeler": [
    "Millet",
-   "Kore",
+   "Seul",
    "Asya",
    "Han",
    "Halk"
@@ -15323,7 +15323,7 @@
   "kelime": "Vietnamlı",
   "yasakliKelimeler": [
    "Millet",
-   "Vietnam",
+   "Hanoi",
    "Asya",
    "Kinh",
    "Halk"
@@ -15333,7 +15333,7 @@
   "kelime": "Taylandlı",
   "yasakliKelimeler": [
    "Millet",
-   "Tayland",
+   "Bangkok",
    "Asya",
    "Tai",
    "Halk"
@@ -15343,7 +15343,7 @@
   "kelime": "Malezyalı",
   "yasakliKelimeler": [
    "Millet",
-   "Malezya",
+   "Kuala Lumpur",
    "Asya",
    "Malay",
    "Halk"
@@ -15353,7 +15353,7 @@
   "kelime": "Endonezyalı",
   "yasakliKelimeler": [
    "Millet",
-   "Endonezya",
+   "Cakarta",
    "Asya",
    "Malay",
    "Halk"
@@ -15373,7 +15373,7 @@
   "kelime": "Hint",
   "yasakliKelimeler": [
    "Millet",
-   "Hindistan",
+   "Yeni Delhi",
    "Asya",
    "Arya",
    "Halk"
@@ -15383,7 +15383,7 @@
   "kelime": "Pakistanlı",
   "yasakliKelimeler": [
    "Millet",
-   "Pakistan",
+   "İslamabad",
    "Asya",
    "Arya",
    "Halk"
@@ -15393,7 +15393,7 @@
   "kelime": "Bangladeşli",
   "yasakliKelimeler": [
    "Millet",
-   "Bangladeş",
+   "Dakka",
    "Asya",
    "Bengal",
    "Halk"
@@ -15403,7 +15403,7 @@
   "kelime": "Sri Lankalı",
   "yasakliKelimeler": [
    "Millet",
-   "Sri Lanka",
+   "Kolombo",
    "Asya",
    "Seylan",
    "Halk"
@@ -15413,7 +15413,7 @@
   "kelime": "Nepalli",
   "yasakliKelimeler": [
    "Millet",
-   "Nepal",
+   "Everest",
    "Asya",
    "Arya",
    "Halk"
@@ -15423,7 +15423,7 @@
   "kelime": "Butanlı",
   "yasakliKelimeler": [
    "Millet",
-   "Butan",
+   "Himalaya",
    "Asya",
    "Tibet",
    "Halk"
@@ -15433,7 +15433,7 @@
   "kelime": "Moğol",
   "yasakliKelimeler": [
    "Millet",
-   "Moğolistan",
+   "Cengiz Han",
    "Asya",
    "Orta",
    "Step"
@@ -15443,7 +15443,7 @@
   "kelime": "Kazak",
   "yasakliKelimeler": [
    "Millet",
-   "Kazakistan",
+   "Astana",
    "Asya",
    "Orta",
    "Step"
@@ -15745,7 +15745,7 @@
    "Toplayan",
    "Biriktiren",
    "Hobi",
-   "Koleksiyon",
+   "Pul",
    "Meraklı"
   ]
  },
@@ -15784,7 +15784,7 @@
   "yasakliKelimeler": [
    "Bilek",
    "Teknoloji",
-   "Saat",
+   "Nabız",
    "Dijital",
    "Telefon"
   ]
@@ -15795,7 +15795,7 @@
    "Bluetooth",
    "Müzik",
    "Dinleme",
-   "Kulak",
+   "Şarj",
    "Ses"
   ]
  },
@@ -16556,7 +16556,7 @@
    "Yazma",
    "Hatırlatma",
    "Kağıt",
-   "Liste"
+   "Not"
   ]
  },
  {

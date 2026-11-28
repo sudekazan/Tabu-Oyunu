@@ -25,6 +25,24 @@ class KelimeDeposu {
     });
   }
 
+  /// Birden fazla listeyi birleştirirken aynı kelimeyi taşıyan kartları
+  /// ayıklar (küçük harf + baş/son boşluk temizlenmiş kelimeye göre); ilk
+  /// görülen kart tutulur. Böylece bir kelime iki dosyada da olsa aynı oyunda
+  /// iki kez çıkmaz.
+  static List<KelimeKarti> tekillestir(Iterable<KelimeKarti> kartlar) {
+    final gorulen = <String>{};
+    final sonuc = <KelimeKarti>[];
+    for (final kart in kartlar) {
+      if (gorulen.add(kelimeAnahtari(kart.kelime))) sonuc.add(kart);
+    }
+    return sonuc;
+  }
+
+  /// Tekilleştirmede kullanılan karşılaştırma anahtarı. Türkçe büyük İ/I
+  /// harfleri doğru küçültülür.
+  static String kelimeAnahtari(String kelime) =>
+      kelime.trim().replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+
   static Future<List<KelimeKarti>> anaHavuz() => _yukle('ana_havuz');
   static Future<List<KelimeKarti>> freeHavuz() => _yukle('free_havuz');
   static Future<List<KelimeKarti>> freeCocuklar() => _yukle('free_cocuklar');
@@ -42,7 +60,7 @@ class KelimeDeposu {
   static Future<List<KelimeKarti>> premiumCocuklar() async {
     final free = await freeCocuklar();
     final ek = await _premiumCocuklarEk();
-    return [...free, ...ek];
+    return tekillestir([...free, ...ek]);
   }
 
   static Future<List<KelimeKarti>> kategoriListesi(PremiumKategori kategori) {
@@ -72,7 +90,7 @@ class KelimeDeposu {
     for (final k in PremiumKategori.values) {
       sonuc.addAll(await kategoriListesi(k));
     }
-    return sonuc;
+    return tekillestir(sonuc);
   }
 
   /// "Premium Havuz": ana havuz + tüm premium kategoriler + orta seviye kelimeler.
@@ -80,7 +98,7 @@ class KelimeDeposu {
     final ana = await anaHavuz();
     final kategoriler = await tumPremiumKategoriler();
     final orta = await premiumOrtaSeviye();
-    return [...ana, ...kategoriler, ...orta];
+    return tekillestir([...ana, ...kategoriler, ...orta]);
   }
 }
 
@@ -89,13 +107,13 @@ class KelimeDeposu {
 // Future dönüyorlar (JSON asset'i ilk kullanımda diskten okunduğu için).
 
 Future<List<KelimeKarti>> karisikFreeKelimeler() async {
-  final liste = List<KelimeKarti>.from(await KelimeDeposu.freeHavuz());
+  final liste = KelimeDeposu.tekillestir(await KelimeDeposu.freeHavuz());
   liste.shuffle();
   return liste;
 }
 
 Future<List<KelimeKarti>> karisikFreeCocuklar() async {
-  final liste = List<KelimeKarti>.from(await KelimeDeposu.freeCocuklar());
+  final liste = KelimeDeposu.tekillestir(await KelimeDeposu.freeCocuklar());
   liste.shuffle();
   return liste;
 }
@@ -112,6 +130,7 @@ Future<List<KelimeKarti>> karisikPremiumKategorilerinden(Set<PremiumKategori> ka
   for (final k in kategoriler) {
     birlesik.addAll(await KelimeDeposu.kategoriListesi(k));
   }
-  birlesik.shuffle();
-  return birlesik;
+  final liste = KelimeDeposu.tekillestir(birlesik);
+  liste.shuffle();
+  return liste;
 }

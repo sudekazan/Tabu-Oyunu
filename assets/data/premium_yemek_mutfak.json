@@ -194,7 +194,7 @@
   "yasakliKelimeler": [
    "Günlük",
    "Ana",
-   "Yemek",
+   "Mola",
    "Çorba",
    "Et"
   ]
@@ -204,7 +204,7 @@
   "yasakliKelimeler": [
    "Gece",
    "Aile",
-   "Yemek",
+   "Sofra",
    "Soğuk",
    "Hafif"
   ]
@@ -315,7 +315,7 @@
    "Acı",
    "Toz",
    "Yemek",
-   "Kırmızı",
+   "Pul",
    "Baharat"
   ]
  },
@@ -385,7 +385,7 @@
    "Sıcak",
    "Kapalı",
    "Altın",
-   "Fırın",
+   "Tepsi",
    "Yavaş"
   ]
  },
@@ -423,7 +423,7 @@
   "kelime": "Yaprak Sarma",
   "yasakliKelimeler": [
    "Asma",
-   "Yaprağı",
+   "Zeytinyağı",
    "İç Harç",
    "Pirinç",
    "Türk"
@@ -436,7 +436,7 @@
    "Fincan",
    "Kum",
    "Fali",
-   "Türk"
+   "Köpük"
   ]
  },
  {
@@ -564,7 +564,7 @@
   "yasakliKelimeler": [
    "Kayseri",
    "Kil",
-   "Testi",
+   "Kırmak",
    "Et",
    "Fırın"
   ]
@@ -612,8 +612,8 @@
  {
   "kelime": "Yoğurtlu Semizotu",
   "yasakliKelimeler": [
-   "Semizotu",
-   "Yoğurt",
+   "Meze",
+   "Ot",
    "Sarımısak",
    "Zeytinyağı",
    "Nane"
@@ -763,7 +763,7 @@
   "kelime": "İrmik Helvası",
   "yasakliKelimeler": [
    "Tatlı",
-   "İrmik",
+   "Kavurmak",
    "Şerbet",
    "Fıstık",
    "Türk"
@@ -783,7 +783,7 @@
   "kelime": "Ekmek Kadayıfı",
   "yasakliKelimeler": [
    "Tatlı",
-   "Ekmek",
+   "Kaymak",
    "Şerbet",
    "Fıstık",
    "Türk"
@@ -794,7 +794,7 @@
   "yasakliKelimeler": [
    "Tatlı",
    "Gaziantep",
-   "Fıstık",
+   "Kat",
    "Şerbet",
    "Türk"
   ]
@@ -803,7 +803,7 @@
   "kelime": "Demlik",
   "yasakliKelimeler": [
    "Çay",
-   "Dem",
+   "Çaydanlık",
    "Bardak",
    "İki",
    "Katlı"
@@ -822,7 +822,7 @@
  {
   "kelime": "Meyve Nektarı",
   "yasakliKelimeler": [
-   "Meyve",
+   "Şeftali",
    "Şeker",
    "Su",
    "Kutu",
@@ -962,7 +962,7 @@
  {
   "kelime": "Patates Köftesi",
   "yasakliKelimeler": [
-   "Patates",
+   "Haşlamak",
    "Kıyma",
    "Soğan",
    "Baharat",
@@ -972,8 +972,8 @@
  {
   "kelime": "Kıymalı Pırasa",
   "yasakliKelimeler": [
-   "Pırasa",
-   "Kıyma",
+   "Kış",
+   "Sebze",
    "Pirinç",
    "Zeytinyağı",
    "Türk"
@@ -982,7 +982,7 @@
  {
   "kelime": "Etli Lahana Sarma",
   "yasakliKelimeler": [
-   "Lahana",
+   "Yaprak",
    "Kıyma",
    "Pirinç",
    "Haşlama",
@@ -992,8 +992,8 @@
  {
   "kelime": "Tavuklu Pilav",
   "yasakliKelimeler": [
-   "Pilav",
-   "Tavuk",
+   "Pirinç",
+   "Sokak",
    "Sebze",
    "Nohut",
    "Türk"
@@ -1002,7 +1002,7 @@
  {
   "kelime": "Balık Tava",
   "yasakliKelimeler": [
-   "Balık",
+   "Hamsi",
    "Limon",
    "Zeytinyağı",
    "Soğan",
@@ -1012,7 +1012,7 @@
  {
   "kelime": "Karnabahar Kızartma",
   "yasakliKelimeler": [
-   "Karnabahar",
+   "Beyaz",
    "Yağ",
    "Tuz",
    "Sıcak",
@@ -1032,7 +1032,7 @@
  {
   "kelime": "Domates Çorbası",
   "yasakliKelimeler": [
-   "Domates",
+   "Kırmızı",
    "Krema",
    "Tereyağı",
    "Un",
@@ -1042,7 +1042,7 @@
  {
   "kelime": "Tarhana Çorbası",
   "yasakliKelimeler": [
-   "Tarhana",
+   "Kış",
    "Yoğurt",
    "Nane",
    "Tuz",
@@ -1122,7 +1122,7 @@
  {
   "kelime": "Çay Makinesi",
   "yasakliKelimeler": [
-   "Çay",
+   "Bardak",
    "Dem",
    "Otomatik",
    "Elektrik",
@@ -1333,7 +1333,7 @@
   "kelime": "Su Böreği",
   "yasakliKelimeler": [
    "Yufka",
-   "Su",
+   "Haşlama",
    "Peynir",
    "Fırın",
    "Türk"
@@ -1343,7 +1343,7 @@
   "kelime": "Kol Böreği",
   "yasakliKelimeler": [
    "Yufka",
-   "Kol",
+   "Rulo",
    "Peynir",
    "Fırın",
    "Türk"
@@ -1353,7 +1353,7 @@
   "kelime": "Sigara Böreği",
   "yasakliKelimeler": [
    "Yufka",
-   "Sigara",
+   "İnce",
    "Peynir",
    "Kızartma",
    "Türk"
@@ -1372,7 +1372,7 @@
  {
   "kelime": "Naneli Çay",
   "yasakliKelimeler": [
-   "Nane",
+   "Mide",
    "Sıcak",
    "Türk",
    "Gelenek",
@@ -1412,9 +1412,9 @@
  {
   "kelime": "Kahveli Türk Kahvesi",
   "yasakliKelimeler": [
-   "Kahve",
+   "Telve",
    "Fincan",
-   "Türk",
+   "Köpük",
    "Gelenek",
    "Fali"
   ]
@@ -1424,7 +1424,7 @@
   "yasakliKelimeler": [
    "Demlik",
    "Bardak",
-   "Türk",
+   "Rize",
    "Siyah",
    "Gelenek"
   ]
@@ -1444,7 +1444,7 @@
   "yasakliKelimeler": [
    "Et",
    "Pilav",
-   "Kurban",
+   "Kavurma",
    "Aile",
    "Türk"
   ]

@@ -5,7 +5,7 @@
    "Padişah",
    "İstanbul",
    "Fatih",
-   "İmparatorluk",
+   "Sultan",
    "Tarih"
   ]
  },
@@ -24,7 +24,7 @@
   "yasakliKelimeler": [
    "Mustafa Kemal",
    "Anzak",
-   "Çanakkale",
+   "Gelibolu",
    "Kahramanlık",
    "Deniz"
   ]
@@ -43,9 +43,9 @@
   "kelime": "Türk Dil Kurumu",
   "yasakliKelimeler": [
    "Atatürk",
-   "Dil",
+   "Sözlük",
    "Reform",
-   "Türkçe",
+   "Kelime",
    "Harf"
   ]
  },
@@ -196,7 +196,7 @@
    "Armstrong",
    "1969",
    "NASA",
-   "Ay"
+   "Astronot"
   ]
  },
  {
@@ -416,7 +416,7 @@
    "Kruşçev",
    "Nükleer",
    "1962",
-   "Kriz"
+   "Soğuk Savaş"
   ]
  },
  {
@@ -435,7 +435,7 @@
    "Galileo",
    "Newton",
    "Keşif",
-   "Bilim",
+   "Deney",
    "Yöntem"
   ]
  },
@@ -736,7 +736,7 @@
    "İmparator",
    "Filozof",
    "Düşünceler",
-   "Marcus"
+   "Stoacı"
   ]
  },
  {
@@ -746,7 +746,7 @@
    "Filozof",
    "Ahlak",
    "Öğretim",
-   "Konfüçyüsçülük"
+   "Bilge"
   ]
  },
  {
@@ -813,7 +813,7 @@
   "kelime": "Kanuni Sultan Süleyman",
   "yasakliKelimeler": [
    "Muhteşem",
-   "Kanun",
+   "Hürrem",
    "İmparatorluk",
    "Macaristan",
    "Sefer"
@@ -822,7 +822,7 @@
  {
   "kelime": "Mimar Sinan",
   "yasakliKelimeler": [
-   "Mimar",
+   "Süleymaniye",
    "Camii",
    "Kubbe",
    "Osmanlı",
@@ -836,7 +836,7 @@
    "Denizci",
    "Kitab",
    "Bahriye",
-   "Reis"
+   "Amiral"
   ]
  },
  {
@@ -856,7 +856,7 @@
    "Başkan",
    "Başbakan",
    "Atatürk",
-   "İnönü"
+   "Paşa"
   ]
  },
  {
@@ -866,7 +866,7 @@
    "Başkan",
    "DP",
    "İktisat",
-   "Bayar"
+   "Menderes"
   ]
  },
  {
@@ -972,7 +972,7 @@
  {
   "kelime": "Çin Seddi",
   "yasakliKelimeler": [
-   "Çin",
+   "Pekin",
    "Duvar",
    "İmparatorluk",
    "Savunma",
@@ -1082,11 +1082,11 @@
  {
   "kelime": "Paris İklim Anlaşması",
   "yasakliKelimeler": [
-   "İklim",
+   "Küresel Isınma",
    "Sıcaklık",
    "Dünya",
    "CO2",
-   "Anlaşma"
+   "İmza"
   ]
  },
  {
@@ -1152,7 +1152,7 @@
  {
   "kelime": "Nobel Ödülü",
   "yasakliKelimeler": [
-   "Alfred Nobel",
+   "İsveç",
    "Barış",
    "Bilim",
    "Edebiyat",
@@ -1235,7 +1235,7 @@
    "İstanbul",
    "Ortodoks",
    "Antik",
-   "İmparator",
+   "Ayasofya",
    "Surlar"
   ]
  },
@@ -1524,7 +1524,7 @@
   "yasakliKelimeler": [
    "Paris",
    "Sanat",
-   "Müze",
+   "Mona Lisa",
    "Piramit",
    "Koleksiyon"
   ]
@@ -1605,7 +1605,7 @@
    "Kral",
    "Kraliçe",
    "Saray",
-   "Tören",
+   "Asa",
    "Taht"
   ]
  },
@@ -1645,7 +1645,7 @@
    "Napolyon",
    "Yenilgi",
    "Belçika",
-   "Savaş",
+   "Wellington",
    "1815"
   ]
  },

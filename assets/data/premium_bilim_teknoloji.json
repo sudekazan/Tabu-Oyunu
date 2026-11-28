@@ -85,7 +85,7 @@
    "Element",
    "Mendeleyev",
    "Grup",
-   "Periyot",
+   "Tablo",
    "Atom"
   ]
  },
@@ -413,7 +413,7 @@
   "kelime": "Büyük Veri",
   "yasakliKelimeler": [
    "Analytics",
-   "Veri",
+   "Sunucu",
    "Bilgi",
    "Analiz",
    "Saklama"
@@ -442,7 +442,7 @@
  {
   "kelime": "Robotik",
   "yasakliKelimeler": [
-   "Robot",
+   "Yapay Zeka",
    "Makine",
    "Otomasyon",
    "Sensör",
@@ -452,7 +452,7 @@
  {
   "kelime": "Nanoteknoloji",
   "yasakliKelimeler": [
-   "Nano",
+   "Mikro",
    "Küçük",
    "Teknoloji",
    "Atom",
@@ -494,7 +494,7 @@
   "yasakliKelimeler": [
    "DNA",
    "Kalıtım",
-   "Gen",
+   "Kromozom",
    "Hücre",
    "Mendel"
   ]
@@ -532,7 +532,7 @@
  {
   "kelime": "Mikrobiyoloji",
   "yasakliKelimeler": [
-   "Mikrop",
+   "Laboratuvar",
    "Bakteri",
    "Virüs",
    "Mikroskop",
@@ -612,7 +612,7 @@
  {
   "kelime": "Sonsuzluk",
   "yasakliKelimeler": [
-   "Sonsuz",
+   "Sekiz",
    "Limit",
    "Matematik",
    "Büyük",
@@ -763,7 +763,7 @@
   "kelime": "Kuantum Bilgisayar",
   "yasakliKelimeler": [
    "Hızlı",
-   "Kuantum",
+   "Fizik",
    "Gelecek",
    "Şifreleme",
    "Güçlü"
@@ -906,7 +906,7 @@
    "Kontrol",
    "Kod",
    "Depo",
-   "GitHub"
+   "Yazılım"
   ]
  },
  {
@@ -955,7 +955,7 @@
    "Einstein",
    "Uzay",
    "Zaman",
-   "Dalgalar",
+   "Kara Delik",
    "Dedektör"
   ]
  },
@@ -992,7 +992,7 @@
  {
   "kelime": "Nanokimya",
   "yasakliKelimeler": [
-   "Nano",
+   "Atom",
    "Çok",
    "Küçük",
    "Malzeme",
@@ -1055,7 +1055,7 @@
    "CRISPR",
    "Düzenleme",
    "DNA",
-   "Gen",
+   "Kopya",
    "Tedavi"
   ]
  },
@@ -1082,9 +1082,9 @@
  {
   "kelime": "Sistem Biyolojisi",
   "yasakliKelimeler": [
-   "Sistem",
+   "Bilgisayar",
    "Ağ",
-   "Biyoloji",
+   "Canlı",
    "Matematik",
    "Model"
   ]
@@ -1162,7 +1162,7 @@
  {
   "kelime": "Nötron Yıldızı",
   "yasakliKelimeler": [
-   "Yıldız",
+   "Süpernova",
    "Çökmüş",
    "Manyetik",
    "Radyasyon",
@@ -1276,7 +1276,7 @@
    "Liste",
    "Ağaç",
    "Graf",
-   "Veri"
+   "Algoritma"
   ]
  },
  {
@@ -1284,7 +1284,7 @@
   "yasakliKelimeler": [
    "OOP",
    "Sınıf",
-   "Nesne",
+   "Java",
    "Kalıtım",
    "Programlama"
   ]
@@ -1292,7 +1292,7 @@
  {
   "kelime": "Veritabanı",
   "yasakliKelimeler": [
-   "Veri",
+   "Kayıt",
    "Saklama",
    "Tablo",
    "SQL",
@@ -1326,7 +1326,7 @@
    "Koruma",
    "Erişim",
    "Şifreleme",
-   "Bulut"
+   "Sunucu"
   ]
  },
  {
@@ -1335,7 +1335,7 @@
    "Manyetik",
    "Rezonans",
    "Tanı",
-   "Görüntü",
+   "Hastane",
    "Vücut"
   ]
  },
@@ -1382,7 +1382,7 @@
  {
   "kelime": "Nanobot",
   "yasakliKelimeler": [
-   "Nano",
+   "Minik",
    "Robot",
    "Tedavi",
    "Vücut",
@@ -1403,7 +1403,7 @@
   "kelime": "Güneş Paneli",
   "yasakliKelimeler": [
    "Fotovoltaik",
-   "Güneş",
+   "Çatı",
    "Enerji",
    "Yeşil",
    "Elektrik"
@@ -1412,7 +1412,7 @@
  {
   "kelime": "Rüzgar Türbini",
   "yasakliKelimeler": [
-   "Rüzgar",
+   "Pervane",
    "Enerji",
    "Çiftlik",
    "Elektrik",
@@ -1454,7 +1454,7 @@
   "yasakliKelimeler": [
    "Elektrik",
    "Ağ",
-   "Akıllı",
+   "Sayaç",
    "Verim",
    "Dağıtım"
   ]
@@ -1484,7 +1484,7 @@
   "yasakliKelimeler": [
    "Cam",
    "Örnek",
-   "Mikroskop",
+   "Lamel",
    "İnce",
    "Laboratuvar"
   ]
@@ -1496,7 +1496,7 @@
    "Laboratuvar",
    "Kimya",
    "Sıvı",
-   "Deney"
+   "Pipet"
   ]
  },
  {
@@ -1543,7 +1543,7 @@
   "kelime": "Yıldız Takımı",
   "yasakliKelimeler": [
    "Gökyüzü",
-   "Takım Yıldız",
+   "Büyük Ayı",
    "Gece",
    "Astronomi",
    "Desen"
@@ -1554,7 +1554,7 @@
   "yasakliKelimeler": [
    "Uzay",
    "Buz",
-   "Kuyruk",
+   "Halley",
    "Yörünge",
    "Gök Cismi"
   ]
@@ -1672,8 +1672,8 @@
  {
   "kelime": "Hücre Zarı",
   "yasakliKelimeler": [
-   "Hücre",
-   "Zar",
+   "Çekirdek",
+   "Sınır",
    "Koruma",
    "Geçirgen",
    "Biyoloji"
@@ -1705,7 +1705,7 @@
    "Doğa",
    "Canlı",
    "Çevre",
-   "Denge",
+   "Doğal",
    "Besin Zinciri"
   ]
  },
@@ -1755,7 +1755,7 @@
    "Analiz",
    "Bilgisayar",
    "İstatistik",
-   "Büyük Veri",
+   "Yapay Zeka",
    "Model"
   ]
  },

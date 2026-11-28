@@ -223,7 +223,7 @@
   "kelime": "Güneş Sistemi",
   "yasakliKelimeler": [
    "Gezegen",
-   "Güneş",
+   "Dünya",
    "Ay",
    "Uzay",
    "Yıldız"
@@ -306,7 +306,7 @@
    "Meyve",
    "Yaz",
    "Dış",
-   "Kabuk"
+   "Çekirdek"
   ]
  },
  {
@@ -434,7 +434,7 @@
   "yasakliKelimeler": [
    "Balık",
    "Su",
-   "Cam",
+   "Akvaryum",
    "Yuvarlak",
    "Ev"
   ]
@@ -485,7 +485,7 @@
    "Havuç",
    "Şapka",
    "Kış",
-   "Kar",
+   "Atkı",
    "Top"
   ]
  },
@@ -725,7 +725,7 @@
    "Çöl",
    "Rüzgar",
    "Toz",
-   "Kum",
+   "Sahra",
    "Gözlük"
   ]
  },
@@ -1032,7 +1032,7 @@
  {
   "kelime": "Kiraz Kuşu",
   "yasakliKelimeler": [
-   "Kuş",
+   "Kanat",
    "Kırmızı",
    "Ağaç",
    "Meyve",
@@ -1382,7 +1382,7 @@
  {
   "kelime": "Bebek Bezi",
   "yasakliKelimeler": [
-   "Bebek",
+   "Pişik",
    "İslak",
    "Temiz",
    "Değiştirmek",
@@ -1393,7 +1393,7 @@
   "kelime": "Bebek Arabası",
   "yasakliKelimeler": [
    "İtmek",
-   "Bebek",
+   "Anne",
    "Tekerlek",
    "Yürümek",
    "Uyku"
@@ -1422,7 +1422,7 @@
  {
   "kelime": "Kutu Şehir",
   "yasakliKelimeler": [
-   "Kutu",
+   "Karton",
    "Oyuncak",
    "Ev",
    "Yapmak",
@@ -1655,7 +1655,7 @@
    "Yeşil",
    "Uzun",
    "Su",
-   "Salata",
+   "Turşu",
    "Soğuk"
   ]
  },
@@ -1726,7 +1726,7 @@
    "Neşe",
    "Sevinç",
    "Gülmek",
-   "Mutluluk"
+   "Gülümseme"
   ]
  },
  {
@@ -1785,7 +1785,7 @@
    "Şekil",
    "Köşe",
    "Bal Peteği",
-   "Altı",
+   "Arı",
    "Düzenli"
   ]
  },
@@ -1794,7 +1794,7 @@
   "yasakliKelimeler": [
    "Şekil",
    "Köşe",
-   "Beş",
+   "Kenar",
    "Düzenli",
    "Çokgen"
   ]
@@ -1802,7 +1802,7 @@
  {
   "kelime": "Dokuz Taş",
   "yasakliKelimeler": [
-   "Taş",
+   "Çizgi",
    "Top",
    "Atmak",
    "Yere",
@@ -1812,7 +1812,7 @@
  {
   "kelime": "Çekiç Oyunu",
   "yasakliKelimeler": [
-   "Çekiç",
+   "Lunapark",
    "Çivi",
    "Vurmak",
    "Zor",
@@ -1824,7 +1824,7 @@
   "yasakliKelimeler": [
    "Olta",
    "Su",
-   "Balık",
+   "Yem",
    "Sabır",
    "Havuz"
   ]
@@ -1832,7 +1832,7 @@
  {
   "kelime": "Kağıt Uçak",
   "yasakliKelimeler": [
-   "Kağıt",
+   "Kanat",
    "Katlamak",
    "Uçmak",
    "Rüzgar",
@@ -1842,8 +1842,8 @@
  {
   "kelime": "Sabun Köpüğü",
   "yasakliKelimeler": [
-   "Sabun",
-   "Köpürmek",
+   "Balon",
+   "Üflemek",
    "Banyo",
    "Yıkamak",
    "Eğlence"
@@ -1852,7 +1852,7 @@
  {
   "kelime": "Su Topu",
   "yasakliKelimeler": [
-   "Su",
+   "Islanmak",
    "Balon",
    "Patlamak",
    "Havuz",
@@ -1862,7 +1862,7 @@
  {
   "kelime": "Kar Topu",
   "yasakliKelimeler": [
-   "Kar",
+   "Eldiven",
    "Atmak",
    "Kış",
    "Yuvarlak",
@@ -1962,7 +1962,7 @@
  {
   "kelime": "Dünya Küresi",
   "yasakliKelimeler": [
-   "Dünya",
+   "Harita",
    "Mavi",
    "Yuvarlak",
    "Ülke",
@@ -2103,7 +2103,7 @@
   "kelime": "Pilav",
   "yasakliKelimeler": [
    "Pirinç",
-   "Pilavlık",
+   "Tereyağı",
    "Sıcak",
    "Yemek",
    "Türk"
@@ -2123,9 +2123,9 @@
   "kelime": "Mercimek Çorbası",
   "yasakliKelimeler": [
    "Kırmızı",
-   "Mercimek",
+   "Limon",
    "Sıcak",
-   "Çorba",
+   "Kaşık",
    "Yemek"
   ]
  },
@@ -2212,7 +2212,7 @@
  {
   "kelime": "Yatak Odası",
   "yasakliKelimeler": [
-   "Yatak",
+   "Yastık",
    "Uyku",
    "Dolap",
    "Yorgan",
@@ -2242,7 +2242,7 @@
  {
   "kelime": "Gün",
   "yasakliKelimeler": [
-   "Güneş",
+   "Takvim",
    "24 Saat",
    "Gece",
    "Sabah",
@@ -2465,7 +2465,7 @@
    "Taç",
    "Şato",
    "Taht",
-   "Kraliçe",
+   "Saray",
    "Yönetmek"
   ]
  },
@@ -2474,7 +2474,7 @@
   "yasakliKelimeler": [
    "Taç",
    "Şato",
-   "Kral",
+   "Elizabeth",
    "Yönetmek",
    "Güzel"
   ]
@@ -2483,7 +2483,7 @@
   "kelime": "Prens",
   "yasakliKelimeler": [
    "Şato",
-   "Prenses",
+   "Varis",
    "Taç",
    "Küçük",
    "Kral"
@@ -2584,7 +2584,7 @@
   "yasakliKelimeler": [
    "Şeffaf",
    "Yakmak",
-   "Deniz",
+   "Dokunaç",
    "Şapka",
    "Kol"
   ]
@@ -2593,7 +2593,7 @@
   "kelime": "Yıldız Balığı",
   "yasakliKelimeler": [
    "Deniz",
-   "Yıldız",
+   "Kol",
    "Renkli",
    "Diken",
    "Kum"
@@ -2602,7 +2602,7 @@
  {
   "kelime": "Kılıç Balığı",
   "yasakliKelimeler": [
-   "Kılıç",
+   "Burun",
    "Hızlı",
    "Deniz",
    "Gag",
@@ -2845,7 +2845,7 @@
    "Tekne",
    "Deniz",
    "Olta",
-   "Balık",
+   "Liman",
    "Ağ"
   ]
  },
@@ -2946,7 +2946,7 @@
    "Ara",
    "Ses",
    "Plastik",
-   "Oyun"
+   "Çocuk"
   ]
  },
  {
@@ -2956,7 +2956,7 @@
    "Ses",
    "Sahne",
    "Plastik",
-   "Oyun"
+   "Çocuk"
   ]
  },
  {
@@ -2966,7 +2966,7 @@
    "Ses",
    "Ritim",
    "Plastik",
-   "Oyun"
+   "Çocuk"
   ]
  },
  {
@@ -3456,7 +3456,7 @@
    "Gece",
    "Parlamak",
    "Yaz",
-   "Böcek"
+   "Kanat"
   ]
  },
  {
