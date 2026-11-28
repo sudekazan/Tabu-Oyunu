@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../core/app_theme.dart';
 import '../l10n/app_localizations.dart';
 import '../core/app_routes.dart';
@@ -11,6 +12,7 @@ import '../data/kelimeler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/plan_manager.dart';
 import '../core/reklam_servisi.dart';
+import '../core/ses_servisi.dart';
 import '../data/kelime_deposu.dart';
 import '../data/premium/kategoriler/index.dart';
 
@@ -21,6 +23,11 @@ class OyunSayfasi extends StatefulWidget {
   final int pasHakki;
   final int bitisPuani;
 
+  /// Yalnızca testler için: verilirse kelimeler asset'ten yüklenmez, bu
+  /// liste kullanılır.
+  @visibleForTesting
+  final List<KelimeKarti>? testKartlari;
+
   const OyunSayfasi({
     super.key,
     required this.takim1Adi,
@@ -28,16 +35,27 @@ class OyunSayfasi extends StatefulWidget {
     required this.oyunSuresi,
     required this.pasHakki,
     required this.bitisPuani,
+    this.testKartlari,
   });
 
   @override
   State<OyunSayfasi> createState() => _OyunSayfasiState();
 }
 
-class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin {
+class _OyunSayfasiState extends State<OyunSayfasi>
+    with TickerProviderStateMixin, WidgetsBindingObserver {
   Timer? _timer;
   late int _kalanSure;
   late bool _oyunAktif;
+
+  // Tur sürerken duraklatıldı mı? Duraklatılınca süre durur, kart gizlenir
+  // (rakip takım kelimeyi görmesin) ve aksiyon butonları kapanır. Tur ancak
+  // kullanıcı "Devam Et"e basınca sürer.
+  bool _duraklatildi = false;
+  bool _sesAcik = SesServisi.sesAcik;
+
+  /// Tur aktif ve duraklatılmamışsa DOĞRU/PAS/TABU basılabilir.
+  bool get _turSuruyor => _oyunAktif && !_duraklatildi;
 
   // Skor, kelime döngüsü ve pas hakkı mantığı artık GameEngine'de; bu sınıf
   // sadece UI, zamanlayıcı, animasyon ve reklam/dialog orkestrasyonundan
@@ -69,6 +87,10 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    SesServisi.yukle().then((acik) {
+      if (mounted) setState(() => _sesAcik = acik);
+    });
     // Free kullanıcılar için sınırsız pas hakkı verilmesin
     final int baslangicPasHakki = (widget.pasHakki >= 999999 && !_isPremiumUser) ? 3 : widget.pasHakki;
     _engine = GameEngine(
@@ -80,7 +102,12 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     );
 
     // Kelimeleri plan tipine göre yükle
-    _yukleKelimeler();
+    final testKartlari = widget.testKartlari;
+    if (testKartlari != null) {
+      _engine.kartlariDegistir(testKartlari);
+    } else {
+      _yukleKelimeler();
+    }
 
     _kalanSure = widget.oyunSuresi;
     _oyunAktif = false;
@@ -294,7 +321,9 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
+    SesServisi.kapat();
     
     // Animasyon controller'ları güvenli şekilde dispose et
     if (_pulseController.isAnimating) {
@@ -310,9 +339,42 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     super.dispose();
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Arka plana geçince (veya bildirim merkezi/çağrı gibi bir şey öne
+    // gelince) tur kendiliğinden duraklar. Geri gelince otomatik başlamaz;
+    // oyuncular hazır olunca "Devam Et"e basar.
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+      _duraklat();
+    }
+  }
+
+  /// Tur sürüyorsa süreyi durdurur ve kartı gizler. Tur aktif değilse (tur
+  /// sonu ekranı, reklam, oyun başlamadı) hiçbir şey yapmaz. Duraklatma
+  /// yapıldıysa `true` döner.
+  bool _duraklat() {
+    if (!_turSuruyor) return false;
+    _timer?.cancel();
+    setState(() => _duraklatildi = true);
+    return true;
+  }
+
+  void _devamEt() {
+    if (!_oyunAktif || !_duraklatildi) return;
+    setState(() => _duraklatildi = false);
+    _baslatTimer();
+  }
+
+  void _sesiDegistir() {
+    final bool yeni = !_sesAcik;
+    setState(() => _sesAcik = yeni);
+    SesServisi.sesAcikAyarla(yeni);
+  }
+
   void _oyunuBaslat() {
     setState(() {
       _oyunAktif = true;
+      _duraklatildi = false;
       _turDogruKelimeler.clear();
       _turPasKelimeler.clear();
       // İlk kelimeyi kullanılmış olarak işaretle
@@ -327,6 +389,11 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_kalanSure > 0) {
         setState(() => _kalanSure--);
+        // Son 5 saniyede her saniye tık sesi ve hafif titreşim.
+        if (_kalanSure > 0 && _kalanSure <= 5) {
+          HapticFeedback.lightImpact();
+          SesServisi.cal(OyunSesi.tik);
+        }
       } else {
         _turBitir();
       }
@@ -335,7 +402,12 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
 
   void _turBitir() {
     _timer?.cancel();
-    setState(() => _oyunAktif = false);
+    HapticFeedback.heavyImpact();
+    SesServisi.cal(OyunSesi.sureBitti);
+    setState(() {
+      _oyunAktif = false;
+      _duraklatildi = false;
+    });
     
     // Premium kullanıcılar için ödüllü reklam yok
     if (_isPremiumUser) {
@@ -360,6 +432,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     _timer?.cancel();
     setState(() {
       _oyunAktif = false;
+      _duraklatildi = false;
     });
     // Toplam skorlar tur içinde anlık güncellendiği için burada ekleme yapılmıyor
 
@@ -387,6 +460,9 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     // oyun boyunca biriken toplam skora göre kontrol edilmesini sağlıyor;
     // aksi halde oyun ancak bir takım tek bir turda bitiş puanına ulaşırsa
     // sona ererdi.
+    if (!_turSuruyor) return;
+    HapticFeedback.lightImpact();
+    SesServisi.cal(OyunSesi.dogru);
     bool oyunBitti = false;
     setState(() {
       oyunBitti = _engine.dogruCevapVer();
@@ -399,7 +475,13 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     _pulseController.forward().then((_) => _pulseController.reset());
   }
 
+  void _pasGeriBildirimi() {
+    HapticFeedback.selectionClick();
+    SesServisi.cal(OyunSesi.pas);
+  }
+
   void _pas() async {
+    if (!_turSuruyor) return;
     // Free kullanıcılar için sınırsız pas kontrolü
     if (_isUnlimitedPass && !_isPremiumUser) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -414,6 +496,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
 
     // Premium kullanıcılar için sınırsız pas
     if (_isPremiumUser && _isUnlimitedPass) {
+      _pasGeriBildirimi();
       setState(() {
         _engine.sinirsizPasKullan();
       });
@@ -423,6 +506,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
 
     if (_engine.pasHakkiVarMi) {
       // Normal pas hakkı kullan
+      _pasGeriBildirimi();
       setState(() {
         _engine.pasKullan();
       });
@@ -445,7 +529,10 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     // reklam moduna geçmek yerine önce kullanıcıya ne olacağını açıklayalım.
     final bool? reklamIzlemekIstiyor = await _showEkstraPasOnayi();
     if (reklamIzlemekIstiyor != true || !mounted) return;
+    // Diyalog açıkken süre biterse tur sonlanmış olabilir.
+    if (!_turSuruyor) return;
 
+    _pasGeriBildirimi();
     setState(() {
       _reklamIzlenmeyiBekliyor = true; // Reklam izleme durumunu işaretle
       _engine.ekstraPasHakkiVer(); // 1 ekstra pas hakkı ver
@@ -563,6 +650,9 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
   }
 
   void _tabu() {
+    if (!_turSuruyor) return;
+    HapticFeedback.heavyImpact();
+    SesServisi.cal(OyunSesi.tabu);
     setState(() {
       _engine.tabuCezasiUygula();
     });
@@ -723,7 +813,9 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
         );
         return false;
       }
-      // Oyun devam ediyorsa onay iste
+      // Oyun devam ediyorsa onay iste. Diyalog açıkken süre dursun; "İptal"
+      // denirse tur, diyalogdan önce sürüyorsa kaldığı yerden devam eder.
+      final bool diyalogIcinDuraklatildi = _duraklat();
       final bool? confirm = await showDialog<bool>(
         context: context,
         barrierDismissible: false,
@@ -831,7 +923,13 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
         Navigator.of(context).pushReplacement(
           AppRoutes.slide(const AyarlarEkrani(), begin: AppRoutes.fromLeft),
         );
+        return false;
       }
+      // İptal: diyalog açılırken biz duraklattıysak devam ettir. Bu arada
+      // uygulama arka plana gidip geldiyse de devam ettiriyoruz; çünkü kart
+      // diyalog boyunca zaten gizliydi ve oyuncu "İptal" ile oyuna dönmek
+      // istediğini söyledi.
+      if (diyalogIcinDuraklatildi && mounted) _devamEt();
       return false;
     }
 
@@ -903,6 +1001,33 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                     ),
                     SizedBox(width: _isSmallScreen ? 2 : 4),
                     _buildSureKarti(),
+                    SizedBox(width: _isSmallScreen ? 4 : 6),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _buildUstIkonButonu(
+                          key: const ValueKey('duraklatButonu'),
+                          icon: _duraklatildi ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                          tooltip: _duraklatildi
+                              ? AppLocalizations.of(context).gameResume
+                              : AppLocalizations.of(context).gamePause,
+                          onPressed: !_oyunAktif
+                              ? null
+                              : _duraklatildi
+                                  ? _devamEt
+                                  : () => _duraklat(),
+                        ),
+                        SizedBox(height: _isSmallScreen ? 4 : 6),
+                        _buildUstIkonButonu(
+                          key: const ValueKey('sesButonu'),
+                          icon: _sesAcik ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                          tooltip: _sesAcik
+                              ? AppLocalizations.of(context).gameSoundOff
+                              : AppLocalizations.of(context).gameSoundOn,
+                          onPressed: _sesiDegistir,
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -963,6 +1088,8 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                         const Expanded(
                           child: Center(child: CircularProgressIndicator(color: Colors.white)),
                         )
+                      else if (_duraklatildi)
+                        Expanded(child: _buildDuraklatmaPaneli())
                       else
                       Flexible(
                         fit: FlexFit.loose,
@@ -1066,7 +1193,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                         icon: Icons.block,
                         background: const Color(0xFF8E24AA),
                         borderColor: AppColors.primary,
-                        onPressed: _oyunAktif ? _tabu : null,
+                        onPressed: _turSuruyor ? _tabu : null,
                       ),
                     ),
                     SizedBox(width: _isSmallScreen ? 8 : _isMediumScreen ? 12 : 16),
@@ -1086,7 +1213,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                               : _reklamIzlenmeyiBekliyor
                                 ? Colors.grey.shade500
                                 : const Color(0xFF2E7D32),
-                            onPressed: (_oyunAktif && !_reklamIzlenmeyiBekliyor) ? _pas : null,
+                            onPressed: (_turSuruyor && !_reklamIzlenmeyiBekliyor) ? _pas : null,
                           ),
                         ],
                       ),
@@ -1098,7 +1225,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                         icon: Icons.check_circle,
                         background: const Color(0xFF34D399),
                         borderColor: const Color(0xFF059669),
-                        onPressed: _oyunAktif ? _dogruCevap : null,
+                        onPressed: _turSuruyor ? _dogruCevap : null,
                       ),
                     ),
                   ],
@@ -1205,6 +1332,117 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
           Text(
             '$_kalanSure',
             style: AppTheme.heading(fontSize: _isSmallScreen ? 20 : _isMediumScreen ? 22 : 24),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Üst çubuktaki küçük kare ikon butonu (duraklat, ses). Pasif skor
+  // kartlarıyla aynı yarı saydam beyaz kil görünümü.
+  Widget _buildUstIkonButonu({
+    required Key key,
+    required IconData icon,
+    required String tooltip,
+    required VoidCallback? onPressed,
+  }) {
+    final double boyut = _isSmallScreen ? 32 : _isMediumScreen ? 34 : 36;
+    return Tooltip(
+      message: tooltip,
+      child: Opacity(
+        opacity: onPressed == null ? 0.5 : 1,
+        child: Container(
+          width: boyut,
+          height: boyut,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.18),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.45), width: 2),
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              key: key,
+              borderRadius: BorderRadius.circular(12),
+              onTap: onPressed,
+              child: Semantics(
+                button: true,
+                label: tooltip,
+                child: Icon(icon, color: Colors.white, size: boyut * 0.6),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Duraklatılınca kartın yerine gösterilen panel: kelime ve yasaklı
+  // kelimeler görünmez, sadece "Devam Et" butonu var.
+  Widget _buildDuraklatmaPaneli() {
+    final l = AppLocalizations.of(context);
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(_isSmallScreen ? 16 : 24),
+      decoration: AppTheme.clayDecoration(
+        background: Colors.white,
+        borderColor: AppColors.primaryDark,
+        shadowColor: AppColors.primaryDark,
+        radius: _isSmallScreen ? 20 : _isMediumScreen ? 24 : 28,
+        borderWidth: 4,
+        shadowOffset: _isSmallScreen ? 8 : _isMediumScreen ? 9 : 10,
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.pause_rounded, color: AppColors.primary, size: _isSmallScreen ? 40 : 48),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l.gamePausedTitle,
+            style: AppTheme.heading(fontSize: _isSmallScreen ? 22 : 26, color: AppColors.primary),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l.gamePausedBody,
+            style: AppTheme.body(fontSize: 15, color: Colors.grey[700]!),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            child: Container(
+              height: 56,
+              decoration: AppTheme.clayDecoration(
+                background: AppColors.primary,
+                borderColor: AppColors.primaryDark,
+                shadowColor: AppColors.primaryDark,
+                radius: 16,
+              ),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  key: const ValueKey('devamEtButonu'),
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: _devamEt,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.play_arrow_rounded, color: Colors.white),
+                      const SizedBox(width: 8),
+                      Text(l.gameResume, style: AppTheme.heading(fontSize: 17)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),
