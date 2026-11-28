@@ -1,100 +1,65 @@
-# Tabu Oyunu - Gizlilik Politikası
+# Kelimebaz: Tabu Oyunu – Gizlilik Politikası
 
-**Son Güncelleme:** Aralık 2024
+**Son güncelleme:** 28 Kasım 2026
 
-Bu gizlilik politikası, Tabu Oyunu mobil uygulaması ("Uygulama", "biz", "bizim") tarafından toplanan, kullanılan ve paylaşılan bilgileri açıklar.
+Bu politika, **Kelimebaz: Tabu Oyunu** iOS uygulamasının ("Uygulama") hangi bilgileri kullandığını açıklar. Uygulamayı Sude Kazan ("biz") geliştirir ve yayınlar.
 
-## 1. Toplanan Bilgiler
+## 1. Kısaca
 
-### 1.1 Otomatik Olarak Toplanan Bilgiler
-- **Cihaz Bilgileri:** Cihaz modeli, işletim sistemi, benzersiz cihaz tanımlayıcıları
-- **Kullanım Verileri:** Uygulama içi aktiviteler, oyun istatistikleri, özellik kullanımı
-- **Reklam Verileri:** Reklam görüntüleme ve etkileşim bilgileri
+- Hesap açmanız gerekmez. Adınızı, e-postanızı ya da telefon numaranızı istemeyiz.
+- Uygulamanın kendine ait bir sunucusu yoktur. Oyun ayarlarınız yalnızca cihazınızda saklanır.
+- Ücretsiz sürümde reklamlar Google AdMob ile gösterilir. AdMob reklam göstermek için bazı cihaz bilgilerini işler (bkz. madde 3).
+- Premium satın alma işlemini Apple yürütür. Ödeme bilgilerinizi biz görmeyiz.
 
-### 1.2 Kullanıcı Tarafından Sağlanan Bilgiler
-- **Takım Adları:** Oyun sırasında girilen takım isimleri (sadece yerel olarak saklanır)
-- **Oyun Ayarları:** Süre, tur sayısı gibi tercihler (sadece yerel olarak saklanır)
+## 2. Cihazınızda Saklanan Bilgiler
 
-## 2. Bilgilerin Kullanımı
+Aşağıdaki bilgiler yalnızca cihazınızda tutulur, bize ya da başka birine gönderilmez:
 
-Toplanan bilgiler şu amaçlarla kullanılır:
-- Uygulamanın işlevselliğini sağlamak
-- Kullanıcı deneyimini geliştirmek
-- Kişiselleştirilmiş reklamlar göstermek
-- Uygulama performansını analiz etmek
-- Teknik sorunları çözmek
+- Girdiğiniz takım adları
+- Oyun ayarları (süre, pas hakkı, bitiş puanı, seçili kategori)
+- Premium durumunuz ve oyunda daha önce çıkan kelimeler
 
-## 3. Üçüncü Taraf Hizmetler
+Uygulamayı sildiğinizde bu bilgiler de silinir.
 
-### 3.1 Google AdMob
-- **Amaç:** Reklam gösterimi
-- **Toplanan Veriler:** Cihaz tanımlayıcıları, reklam etkileşim verileri
-- **Gizlilik Politikası:** [Google Gizlilik Politikası](https://policies.google.com/privacy)
+## 3. Reklamlar (Google AdMob)
 
-### 3.2 Google Play Faturalandırma
-- **Amaç:** Premium satın alma işlemleri
-- **Toplanan Veriler:** Satın alma geçmişi, ödeme bilgileri
-- **Gizlilik Politikası:** [Google Play Gizlilik Politikası](https://policies.google.com/privacy)
+Ücretsiz sürümde banner, tam sayfa ve ödüllü reklamlar gösterilir. Bu reklamları Google AdMob sağlar. AdMob, reklamları göstermek, ölçmek ve kötüye kullanımı önlemek için şu bilgileri işleyebilir:
 
-### 3.3 App Store (iOS)
-- **Amaç:** Premium satın alma işlemleri
-- **Toplanan Veriler:** Satın alma geçmişi, ödeme bilgileri
-- **Gizlilik Politikası:** [Apple Gizlilik Politikası](https://www.apple.com/privacy/)
+- Cihaz ve uygulama bilgileri (cihaz modeli, işletim sistemi sürümü, dil)
+- IP adresi ve buna bağlı yaklaşık konum (ülke/şehir düzeyinde)
+- Reklam etkileşimleri (reklamın gösterilmesi, tıklanması)
+- Uygulamaya özgü tanımlayıcılar
 
-## 4. Veri Saklama
+Uygulama, iOS'taki reklam tanımlayıcısına (IDFA) erişmek için izin istemez; bu nedenle sizi diğer şirketlerin uygulamaları ve web siteleri arasında takip etmek için IDFA kullanılmaz.
 
-- **Yerel Veriler:** Cihazınızda saklanır, uygulama silindiğinde kaldırılır
-- **Reklam Verileri:** Google AdMob'un saklama politikasına tabidir
-- **Satın Alma Verileri:** Platform (Google Play/App Store) politikalarına tabidir
+Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki kullanıcılara, Google'ın izin formu üzerinden reklam izni sorulur. Bu izni daha sonra uygulamanın giriş ekranındaki **"Reklam gizlilik ayarları"** seçeneğinden değiştirebilirsiniz.
 
-## 5. Veri Paylaşımı
+Google'ın verileri nasıl kullandığını şu sayfalardan okuyabilirsiniz:
+- [Google Gizlilik Politikası](https://policies.google.com/privacy)
+- [Google'ın iş ortaklarının uygulamalarındaki verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites)
 
-Kişisel bilgilerinizi şu durumlar dışında üçüncü taraflarla paylaşmayız:
-- Yasal zorunluluklar
-- Kullanıcı onayı
-- Üçüncü taraf hizmet sağlayıcıları (yukarıda belirtilen)
+**Premium kullanıcılara reklam gösterilmez** ve reklam isteği yapılmaz.
 
-## 6. Çocukların Gizliliği
+## 4. Satın Alma (Apple App Store)
 
-Uygulamamız 13 yaş altı çocuklardan bilerek kişisel bilgi toplamaz. Eğer 13 yaş altı bir çocuğun kişisel bilgilerini topladığımızı öğrenirsek, bu bilgileri derhal sileriz.
+Premium, App Store üzerinden tek seferlik bir satın almadır. Ödemeyi Apple alır ve işler. Biz yalnızca satın almanın başarılı olup olmadığını öğreniriz; kart bilgilerinizi ya da Apple kimliğinizi görmeyiz. Ayrıntılar için [Apple Gizlilik Politikası](https://www.apple.com/legal/privacy/)'na bakabilirsiniz.
 
-## 7. Kullanıcı Hakları
+## 5. Bilgilerin Paylaşılması
 
-### 7.1 Erişim ve Düzeltme
-- Kişisel bilgilerinize erişim talep edebilirsiniz
-- Yanlış bilgilerin düzeltilmesini isteyebilirsiniz
+Biz kişisel bilgi toplamadığımız için satmayız ve paylaşmayız. Reklam ve satın alma için kullanılan bilgileri yukarıda adı geçen hizmetler (Google ve Apple) kendi politikalarına göre işler.
 
-### 7.2 Silme
-- Kişisel bilgilerinizin silinmesini talep edebilirsiniz
-- Uygulamayı cihazınızdan silmek yerel verileri kaldırır
+## 6. Çocuklar
 
-### 7.3 Reklam Tercileri
-- **Android:** Google Ayarlar > Reklamlar > Reklam kişiselleştirmesini kapat
-- **iOS:** Ayarlar > Gizlilik > Apple Advertising > Kişiselleştirilmiş Reklamlar
+Uygulama ailece oynanabilecek bir kelime oyunudur ve çocuklara uygun bir kelime kategorisi içerir. Ancak özellikle çocuklara yönelik bir uygulama değildir. 13 yaşından küçük çocuklardan bilerek kişisel bilgi toplamayız.
 
-## 8. Güvenlik
+## 7. Haklarınız
 
-Bilgilerinizi korumak için uygun teknik ve organizasyonel önlemler alırız:
-- Veri şifreleme
-- Güvenli veri aktarımı
-- Düzenli güvenlik güncellemeleri
+Biz sizinle ilgili kişisel bir veri tutmuyoruz. Cihazınızdaki bilgileri uygulamayı silerek kaldırabilirsiniz. Reklam izninizi madde 3'te anlatılan ayardan değiştirebilirsiniz. Google'ın işlediği veriler için Google'a başvurabilirsiniz. 6698 sayılı KVKK ve GDPR kapsamındaki sorularınız için bize yazabilirsiniz.
 
-## 9. Değişiklikler
+## 8. Değişiklikler
 
-Bu gizlilik politikasını zaman zaman güncelleyebiliriz. Önemli değişiklikler durumunda uygulama içi bildirim yapılacaktır.
+Bu politikayı güncellersek bu sayfadaki "Son güncelleme" tarihini değiştiririz.
 
-## 10. İletişim
+## 9. İletişim
 
-Gizlilik politikası hakkında sorularınız için:
-- **E-posta:** [E-posta adresinizi buraya ekleyin]
-
-## 11. Yasal Dayanak (KVKK/GDPR)
-
-Kişisel verilerinizi işlememizin yasal dayanakları:
-- **Meşru menfaat:** Uygulama işlevselliği ve geliştirme
-- **Rıza:** Kişiselleştirilmiş reklamlar
-- **Sözleşme:** Premium satın alma hizmetleri
-
----
-
-Bu politika, Türkiye Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Genel Veri Koruma Yönetmeliği (GDPR) uyarınca hazırlanmıştır.
+Sorularınız için: **sudekazan1907@gmail.com**
