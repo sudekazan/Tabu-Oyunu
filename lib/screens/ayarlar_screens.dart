@@ -4,7 +4,6 @@ import '../l10n/app_localizations.dart';
 import '../core/app_routes.dart';
 import 'oyun_sayfasi.dart';
 import '../core/plan_manager.dart';
-import '../core/reklam_servisi.dart';
 
 class AyarlarEkrani extends StatefulWidget {
   /// Verilmezse çeviri dosyasındaki varsayılan takım adları kullanılır.
@@ -323,8 +322,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
                     }
                     return;
                   }
-                  // Tam sayfa reklam göster ve sonra oyunu başlat
-                  _showTamSayfaReklamVeOyunuBaslat();
+                  _oyunuBaslat();
                 },
                 child: Center(
                   child: Row(
@@ -351,13 +349,6 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
     );
   }
 
-  // Tam sayfa reklam göster ve oyunu başlat
-  Future<void> _showTamSayfaReklamVeOyunuBaslat() async {
-    await ReklamServisi.tamSayfaReklamGosterVeDevamEt(() async {
-      _oyunuBaslat();
-    });
-  }
-  
   // Oyunu başlat
   void _oyunuBaslat() {
     Navigator.of(context).pushReplacement(
