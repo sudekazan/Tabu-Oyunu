@@ -114,7 +114,7 @@
   "yasakliKelimeler": [
    "Scarlett Johansson",
    "Spy",
-   "Widow",
+   "Avenger",
    "Red Room",
    "Sister"
   ]
@@ -155,7 +155,7 @@
    "Magic",
    "Portal",
    "Surgeon",
-   "Strange",
+   "Marvel",
    "Reality"
   ]
  },
@@ -254,7 +254,7 @@
   "yasakliKelimeler": [
    "Kerim",
    "Mustafa",
-   "Fatmagül",
+   "Beren Saat",
    "Rahmi",
    "Mukaddes"
   ]
@@ -262,11 +262,11 @@
  {
   "kelime": "Hanımın Çiftliği",
   "yasakliKelimeler": [
-   "Hanım",
+   "Ağa",
    "Şevket",
    "Meryem",
    "Tarık",
-   "Çiftlik"
+   "Toprak"
   ]
  },
  {
@@ -286,7 +286,7 @@
    "İzzet",
    "Leyla",
    "Arman",
-   "İkiz"
+   "Kardeş"
   ]
  },
  {
@@ -336,7 +336,7 @@
    "Deniz",
    "Gençlik",
    "Romantik",
-   "Yaz"
+   "Tatil"
   ]
  },
  {
@@ -363,7 +363,7 @@
   "kelime": "Kuzey Yıldızı İlk Aşk",
   "yasakliKelimeler": [
    "Zeynep",
-   "Kuzey",
+   "Dizi",
    "Show TV",
    "Gençlik",
    "Romantik"
@@ -542,11 +542,11 @@
  {
   "kelime": "Hakan: Muhafız",
   "yasakliKelimeler": [
-   "Hakan",
+   "Çağatay Ulusoy",
    "Koruma",
    "Netflix",
    "Aksiyon",
-   "Muhafız"
+   "İstanbul"
   ]
  },
  {
@@ -602,11 +602,11 @@
  {
   "kelime": "İzmir'de Aşk Hikayeleri",
   "yasakliKelimeler": [
-   "İzmir",
+   "Ege",
    "Romantik",
    "Gençlik",
    "Film",
-   "Aşk"
+   "Sevgili"
   ]
  },
  {
@@ -616,7 +616,7 @@
    "Drama",
    "Aile",
    "Film",
-   "Kış"
+   "Kapadokya"
   ]
  },
  {
@@ -635,7 +635,7 @@
    "Haluk Bilginer",
    "Komedi",
    "Film",
-   "Deli",
+   "Azrail",
    "Masal"
   ]
  },
@@ -644,8 +644,8 @@
   "yasakliKelimeler": [
    "Cem Yılmaz",
    "Ezgi Mola",
-   "Komedi",
-   "Romantik",
+   "Gülmek",
+   "Aşk",
    "Film"
   ]
  },
@@ -656,7 +656,7 @@
    "Komedi",
    "Mafya",
    "Film",
-   "Organize"
+   "Yılmaz Erdoğan"
   ]
  },
  {
@@ -665,8 +665,8 @@
    "Şahan Gökbakar",
    "Komedi",
    "Film",
-   "Recep",
-   "İvedik"
+   "Kaba",
+   "Seri"
   ]
  },
  {
@@ -872,9 +872,9 @@
  {
   "kelime": "Polat Alemdar",
   "yasakliKelimeler": [
-   "Şahan Gökbakar",
+   "Necati Şaşmaz",
    "Kurtlar Vadisi",
-   "Polat",
+   "Ajan",
    "Memati",
    "Karakter"
   ]
@@ -882,10 +882,10 @@
  {
   "kelime": "Memati Baş",
   "yasakliKelimeler": [
-   "Şahan Gökbakar",
+   "Gürkan Uygun",
    "Kurtlar Vadisi",
    "Polat",
-   "Memati",
+   "Abi",
    "Karakter"
   ]
  },
@@ -893,7 +893,7 @@
   "kelime": "Ertuğrul Bey",
   "yasakliKelimeler": [
    "Engin Altan",
-   "Diriliş Ertuğrul",
+   "Söğüt",
    "Osmanlı",
    "Kayı",
    "Karakter"
@@ -983,7 +983,7 @@
   "kelime": "Kuzey Tekinoğlu",
   "yasakliKelimeler": [
    "Mert Yazıcıoğlu",
-   "Kuzey Yıldızı",
+   "Dizi",
    "Zeynep",
    "Gençlik",
    "Karakter"
@@ -1133,7 +1133,7 @@
   "kelime": "Fatmagül Ketenci",
   "yasakliKelimeler": [
    "Beren Gökyıldız",
-   "Fatmagül",
+   "Kerim",
    "Suç",
    "Rahmi",
    "Karakter"
@@ -1153,7 +1153,7 @@
   "kelime": "Hanım Ağa",
   "yasakliKelimeler": [
    "Banu Alkan",
-   "Hanımın Çiftliği",
+   "Çiftlik",
    "Şevket",
    "Meryem",
    "Karakter"
@@ -1183,7 +1183,7 @@
   "kelime": "Nihan Sevda",
   "yasakliKelimeler": [
    "Neslihan Atagül",
-   "Kara Sevda",
+   "Aşk",
    "Kemal",
    "Asu",
    "Karakter"
@@ -1576,7 +1576,7 @@
    "Morgan Freeman",
    "Prison",
    "Hope",
-   "Redemption"
+   "Escape"
   ]
  },
  {
@@ -1704,7 +1704,7 @@
   "yasakliKelimeler": [
    "Winter is Coming",
    "Dragons",
-   "Throne",
+   "Westeros",
    "HBO",
    "Fantasy"
   ]
@@ -1816,7 +1816,7 @@
    "Buzz Lightyear",
    "Andy",
    "Pixar",
-   "Toys"
+   "Oyuncak"
   ]
  },
  {

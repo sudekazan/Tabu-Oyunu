@@ -185,7 +185,7 @@
    "Eğlence",
    "Arkadaş",
    "Oynamak",
-   "Oyuncak",
+   "Zar",
    "Top"
   ]
  },
@@ -825,7 +825,7 @@
    "Salıncak",
    "Kaydırak",
    "Çocuk",
-   "Park",
+   "Tahterevalli",
    "Eğlence"
   ]
  },
@@ -1225,7 +1225,7 @@
    "Sayı",
    "Çift",
    "Yan",
-   "İkiz",
+   "Rakam",
    "Parça"
   ]
  },
@@ -1383,7 +1383,7 @@
   "kelime": "Kitaplık",
   "yasakliKelimeler": [
    "Raf",
-   "Kitap",
+   "Roman",
    "Sınıf",
    "Kütüphane",
    "Düzen"
@@ -1546,7 +1546,7 @@
    "Dilek",
    "Ateş",
    "Pasta",
-   "Üflemek"
+   "Nefes"
   ]
  },
  {
@@ -1563,7 +1563,7 @@
   "kelime": "Bebek Arabası",
   "yasakliKelimeler": [
    "Tekerlek",
-   "Bebek",
+   "Anne",
    "İtmek",
    "Park",
    "Gezinti"
@@ -1606,7 +1606,7 @@
    "Küçük",
    "Sürmek",
    "Plastik",
-   "Oyun"
+   "Yarış"
   ]
  },
  {
@@ -1662,7 +1662,7 @@
  {
   "kelime": "Oyuncak",
   "yasakliKelimeler": [
-   "Oyun",
+   "Ayıcık",
    "Çocuk",
    "Oynamak",
    "Hediye",
@@ -1672,7 +1672,7 @@
  {
   "kelime": "Bebek Bezi",
   "yasakliKelimeler": [
-   "Bebek",
+   "Pişik",
    "Değiştirmek",
    "Temiz",
    "Beyaz",
@@ -1693,7 +1693,7 @@
   "kelime": "Kalem Kutusu",
   "yasakliKelimeler": [
    "Okul",
-   "Kalem",
+   "Cetvel",
    "Silgi",
    "Çanta",
    "Renkli"
@@ -1713,7 +1713,7 @@
   "kelime": "Tahta Silgisi",
   "yasakliKelimeler": [
    "Sınıf",
-   "Tahta",
+   "Tebeşir",
    "Silmek",
    "Öğretmen",
    "Toz"
@@ -1723,7 +1723,7 @@
   "kelime": "Yemekhane",
   "yasakliKelimeler": [
    "Okul",
-   "Yemek",
+   "Öğle",
    "Tepsi",
    "Masa",
    "Kalabalık"
@@ -1804,7 +1804,7 @@
   "yasakliKelimeler": [
    "Lunapark",
    "Yüksek",
-   "Dönmek",
+   "Tekerlek",
    "Eğlence",
    "Kabin"
   ]
@@ -1822,7 +1822,7 @@
  {
   "kelime": "Hayvanat Bahçesi",
   "yasakliKelimeler": [
-   "Hayvan",
+   "Zürafa",
    "Kafes",
    "Gezi",
    "Aslan",
@@ -1854,7 +1854,7 @@
   "yasakliKelimeler": [
    "Plaj",
    "Kum",
-   "Deniz",
+   "Midye",
    "Toplamak",
    "Ses"
   ]
@@ -1862,7 +1862,7 @@
  {
   "kelime": "Deniz Yıldızı",
   "yasakliKelimeler": [
-   "Deniz",
+   "Dip",
    "Plaj",
    "Beş Kol",
    "Kayalık",
@@ -1904,7 +1904,7 @@
   "yasakliKelimeler": [
    "Kırmızı",
    "Nokta",
-   "Böcek",
+   "Şans",
    "Uçmak",
    "Küçük"
   ]
@@ -2064,7 +2064,7 @@
   "yasakliKelimeler": [
    "Oyun",
    "Zıplamak",
-   "İp",
+   "Sekmek",
    "Egzersiz",
    "Park"
   ]
@@ -2105,7 +2105,7 @@
    "Okul",
    "Kağıt",
    "El Sanatı",
-   "Kesmek",
+   "Bıçak",
    "Keskin"
   ]
  },
@@ -2145,7 +2145,7 @@
    "Renkli",
    "Yoğurmak",
    "Şekil",
-   "Oyun",
+   "Kalıp",
    "Yumuşak"
   ]
  },
@@ -2153,7 +2153,7 @@
   "kelime": "Kalemtıraş",
   "yasakliKelimeler": [
    "Okul",
-   "Kalem",
+   "Açmak",
    "Keskin",
    "Uç",
    "Kutu"

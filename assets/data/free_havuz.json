@@ -815,7 +815,7 @@
    "Dinleme",
    "Müzik",
    "Ses",
-   "Kulak",
+   "Bluetooth",
    "Kablo"
   ]
  },
@@ -1456,7 +1456,7 @@
    "Parmak",
    "İki",
    "Bacak",
-   "Ayakkabı"
+   "Topuk"
   ]
  },
  {
@@ -1742,7 +1742,7 @@
  {
   "kelime": "Ayakkabı",
   "yasakliKelimeler": [
-   "Ayak",
+   "Çorap",
    "Giyme",
    "Yürüme",
    "Bağcık",
@@ -2266,7 +2266,7 @@
    "Sonra",
    "Önce",
    "Bekleme",
-   "Geçmiş"
+   "Rötar"
   ]
  },
  {
@@ -2424,7 +2424,7 @@
   "yasakliKelimeler": [
    "Hafif",
    "Kaldırma",
-   "Ağırlık",
+   "Yük",
    "Zor",
    "Çekme"
   ]
@@ -2436,7 +2436,7 @@
    "Sevinç",
    "İyi",
    "Memnun",
-   "Mutluluk"
+   "Gülümseme"
   ]
  },
  {
@@ -2522,7 +2522,7 @@
  {
   "kelime": "Tuzlu",
   "yasakliKelimeler": [
-   "Tuz",
+   "Cips",
    "Deniz",
    "Lezzet",
    "Çiğ",
@@ -2764,7 +2764,7 @@
   "yasakliKelimeler": [
    "İnanç",
    "Emin",
-   "Güvenlik",
+   "Sadakat",
    "Sakin",
    "Rahat"
   ]

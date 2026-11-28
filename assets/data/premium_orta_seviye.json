@@ -43,7 +43,7 @@
   "kelime": "Genetik Mühendisliği",
   "yasakliKelimeler": [
    "DNA",
-   "Gen",
+   "Laboratuvar",
    "Modifikasyon",
    "Bitki",
    "Sağlık"
@@ -76,7 +76,7 @@
    "Eşitlik",
    "Seçim",
    "Feminizm",
-   "Hak"
+   "Özgürlük"
   ]
  },
  {
@@ -262,7 +262,7 @@
  {
   "kelime": "Buzul",
   "yasakliKelimeler": [
-   "Buz",
+   "Kutup",
    "Soğuk",
    "Dağ",
    "Eritmek",
@@ -446,14 +446,14 @@
    "Yazılım",
    "Dokunmatik",
    "İndirme",
-   "Uygulama"
+   "App Store"
   ]
  },
  {
   "kelime": "Siber Güvenlik",
   "yasakliKelimeler": [
    "Bilgisayar",
-   "Güvenlik",
+   "Hacker",
    "Virüs",
    "Şifre",
    "Koruma"
@@ -466,7 +466,7 @@
    "Değişim",
    "Şirket",
    "İnovasyon",
-   "Dijital"
+   "Bilgisayar"
   ]
  },
  {
@@ -633,7 +633,7 @@
   "kelime": "Sembolizm",
   "yasakliKelimeler": [
    "Sanat",
-   "Sembol",
+   "Simge",
    "Gizem",
    "Rüya",
    "19"
@@ -643,7 +643,7 @@
   "kelime": "Pop Art",
   "yasakliKelimeler": [
    "Sanat",
-   "Popüler",
+   "Warhol",
    "Renkli",
    "Modern",
    "Amerika"
@@ -712,8 +712,8 @@
  {
   "kelime": "Dil Bilimi",
   "yasakliKelimeler": [
-   "Dil",
-   "Bilim",
+   "Kelime",
+   "Gramer",
    "Konuşma",
    "Yazı",
    "Araştırma"
@@ -733,7 +733,7 @@
   "kelime": "Gazetecilik",
   "yasakliKelimeler": [
    "Haber",
-   "Gazete",
+   "Muhabir",
    "Röportaj",
    "Yayın",
    "Medya"
@@ -854,7 +854,7 @@
   "yasakliKelimeler": [
    "Bitcoin",
    "Dijital",
-   "Para",
+   "Borsa",
    "Madencilik",
    "Blokzincir"
   ]

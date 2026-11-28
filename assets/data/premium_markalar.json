@@ -1154,7 +1154,7 @@
   "yasakliKelimeler": [
    "THY",
    "Uçak",
-   "Havayolu",
+   "Pilot",
    "İstanbul",
    "Anadolujet"
   ]
@@ -1334,7 +1334,7 @@
   "yasakliKelimeler": [
    "Teknoloji",
    "Mağaza",
-   "Bilgisayar",
+   "Laptop",
    "Elektronik",
    "Kırmızı"
   ]
@@ -1502,7 +1502,7 @@
  {
   "kelime": "İş Bankası",
   "yasakliKelimeler": [
-   "Banka",
+   "Kumbara",
    "Mavi",
    "Atatürk",
    "Kart",
@@ -1522,7 +1522,7 @@
  {
   "kelime": "Ziraat Bankası",
   "yasakliKelimeler": [
-   "Banka",
+   "Çiftçi",
    "Devlet",
    "Kırmızı",
    "Kredi",
@@ -1642,7 +1642,7 @@
  {
   "kelime": "Sütaş",
   "yasakliKelimeler": [
-   "Süt",
+   "Ayran",
    "Yoğurt",
    "Gıda",
    "Peynir",
@@ -1672,7 +1672,7 @@
  {
   "kelime": "Kahve Dünyası",
   "yasakliKelimeler": [
-   "Kahve",
+   "Fincan",
    "Mağaza",
    "Tatlı",
    "Çikolata",
@@ -1692,7 +1692,7 @@
  {
   "kelime": "Simit Sarayı",
   "yasakliKelimeler": [
-   "Simit",
+   "Susam",
    "Poğaça",
    "Cafe",
    "Mağaza",
@@ -1813,7 +1813,7 @@
   "kelime": "ÇiçekSepeti",
   "yasakliKelimeler": [
    "Hediye",
-   "Çiçek",
+   "Buket",
    "Teslimat",
    "Site",
    "Sepet"
