@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import '../core/app_routes.dart';
 import 'oyun_sayfasi.dart';
 import '../core/plan_manager.dart';
 import '../core/reklam_servisi.dart';
 
 class AyarlarEkrani extends StatefulWidget {
-  final String initialTakim1Adi;
-  final String initialTakim2Adi;
+  /// Verilmezse çeviri dosyasındaki varsayılan takım adları kullanılır.
+  final String? initialTakim1Adi;
+  final String? initialTakim2Adi;
   final int initialOyunSuresi;
   final int initialPasHakki;
   final int initialBitisPuani;
 
   const AyarlarEkrani({
     super.key,
-    this.initialTakim1Adi = 'Takım 1',
-    this.initialTakim2Adi = 'Takım 2',
+    this.initialTakim1Adi,
+    this.initialTakim2Adi,
     this.initialOyunSuresi = 60,
     this.initialPasHakki = 3,
     this.initialBitisPuani = 30,
@@ -87,6 +89,19 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
     }
   }
 
+  bool _varsayilanAdlarYazildi = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Çeviriler initState'te okunamaz; varsayılan adlar burada bir kez yazılır.
+    if (_varsayilanAdlarYazildi) return;
+    _varsayilanAdlarYazildi = true;
+    final l10n = AppLocalizations.of(context);
+    if (widget.initialTakim1Adi == null) _takim1Controller.text = l10n.defaultTeam1;
+    if (widget.initialTakim2Adi == null) _takim2Controller.text = l10n.defaultTeam2;
+  }
+
   @override
   void dispose() {
     _takim1Controller.dispose();
@@ -103,13 +118,13 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _buildSectionTitle('Takım İsimleri', Icons.groups),
+              _buildSectionTitle(AppLocalizations.of(context).settingsTeamNames, Icons.groups),
               const SizedBox(height: 6),
               FractionallySizedBox(
                 widthFactor: 0.9,
                 child: _buildInputCard(
                   controller: _takim1Controller,
-                  label: '1. Takım',
+                  label: AppLocalizations.of(context).settingsTeam1Label,
                   icon: Icons.emoji_events,
                   color: AppColors.primary,
                 ),
@@ -119,7 +134,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
                 widthFactor: 0.9,
                 child: _buildInputCard(
                   controller: _takim2Controller,
-                  label: '2. Takım',
+                  label: AppLocalizations.of(context).settingsTeam2Label,
                   icon: Icons.emoji_events,
                   color: AppColors.secondary,
                 ),
@@ -133,12 +148,12 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle('Oyun Ayarları', Icons.tune),
+        _buildSectionTitle(AppLocalizations.of(context).settingsGameSettings, Icons.tune),
         const SizedBox(height: 8),
 
         _buildDiscreteSliderCard(
-          title: 'Süre',
-          subtitle: 'Saniye',
+          title: AppLocalizations.of(context).settingsDuration,
+          subtitle: AppLocalizations.of(context).settingsSeconds,
           items: _sureSecenekleri,
           value: _oyunSuresi,
           color: AppColors.primary,
@@ -146,8 +161,8 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
         ),
 
         _buildDiscreteSliderCard(
-          title: 'Pas Hakkı',
-          subtitle: _unlimitedPass ? 'Sınırsız' : 'Adet',
+          title: AppLocalizations.of(context).settingsPassCount,
+          subtitle: _unlimitedPass ? AppLocalizations.of(context).commonUnlimited : AppLocalizations.of(context).settingsPieces,
           items: _pasSecenekleri,
           value: _pasHakki,
           color: AppColors.secondary,
@@ -156,8 +171,8 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
         ),
 
         _buildDiscreteSliderCard(
-          title: 'Bitiş Puanı',
-          subtitle: 'Puan',
+          title: AppLocalizations.of(context).settingsTargetScore,
+          subtitle: AppLocalizations.of(context).settingsPoints,
           items: _puanSecenekleri,
           value: _bitisPuani,
           color: AppColors.primary,
@@ -192,7 +207,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
                     ),
                     SizedBox(width: _isSmall ? 10 : 16),
                     Text(
-                      _adim == 1 ? 'Takım İsimleri' : 'Oyun Ayarları',
+                      _adim == 1 ? AppLocalizations.of(context).settingsTeamNames : AppLocalizations.of(context).settingsGameSettings,
                       style: AppTheme.heading(fontSize: _titleFs),
                     ),
                   ],
@@ -322,7 +337,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
                       ),
                       SizedBox(width: _isSmall ? 8 : 12),
                       Text(
-                        _adim == 1 ? 'DEVAM' : 'OYUNU BAŞLAT',
+                        _adim == 1 ? AppLocalizations.of(context).commonContinue : AppLocalizations.of(context).startGameButton,
                         style: AppTheme.heading(fontSize: _buttonFs, letterSpacing: 1),
                       ),
                     ],
@@ -389,7 +404,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
         textAlignVertical: TextAlignVertical.center,
         validator: (value) {
           if (value == null || value.trim().isEmpty) {
-            return 'Takım adı boş olamaz';
+            return AppLocalizations.of(context).settingsTeamNameEmpty;
           }
           return null;
         },
@@ -458,7 +473,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
                 Row(
                   children: [
                     Text(
-                      'Sınırsız',
+                      AppLocalizations.of(context).commonUnlimited,
                       style: AppTheme.body(
                         fontSize: _isSmall ? 12 : 14,
                         color: _plan == PlanType.premium ? Colors.grey[700]! : Colors.grey[400]!,
@@ -477,8 +492,8 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
                       GestureDetector(
                         onTap: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Sınırsız pas sadece premium kullanıcılar için!'),
+                            SnackBar(
+                              content: Text(AppLocalizations.of(context).unlimitedPassPremiumOnly),
                               backgroundColor: Colors.orange,
                               duration: Duration(seconds: 3),
                             ),
@@ -501,7 +516,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
               min: 0,
               max: (items.length - 1).toDouble(),
               divisions: items.length - 1,
-              label: showUnlimitedSwitch && _unlimitedPass ? 'Sınırsız' : '${items[currentIndex]} $subtitle',
+              label: showUnlimitedSwitch && _unlimitedPass ? AppLocalizations.of(context).commonUnlimited : '${items[currentIndex]} $subtitle',
               onChanged: showUnlimitedSwitch && _unlimitedPass ? null : (newValue) {
                 final int newIndex = newValue.round();
                 onChanged(items[newIndex]);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import '../core/app_routes.dart';
 
 import 'package:confetti/confetti.dart';
@@ -41,7 +42,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
     } else if (widget.takim2Skor > widget.takim1Skor) {
       return widget.takim2Adi;
     } else {
-      return 'Beraberlik!';
+      return ''; // Beraberlikte kazanan adı gösterilmez.
     }
   }
   
@@ -137,7 +138,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                           constraints: const BoxConstraints(),
                         ),
                         const SizedBox(width: 12),
-                        Text('Oyun Sonucu', style: AppTheme.heading(fontSize: 20)),
+                        Text(AppLocalizations.of(context).resultTitle, style: AppTheme.heading(fontSize: 20)),
                       ],
                     ),
                   ),
@@ -172,7 +173,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                                     ),
                                     SizedBox(height: isCompact ? 4 : 6),
                                     Text(
-                                      beraberlik ? 'BERABERLİK!' : 'TEBRİKLER!',
+                                      beraberlik ? AppLocalizations.of(context).resultDrawHeadline : AppLocalizations.of(context).resultWinHeadline,
                                       textAlign: TextAlign.center,
                                       style: AppTheme.heading(
                                         fontSize: isCompact ? 18 : 22,
@@ -182,7 +183,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                                     ),
                                     SizedBox(height: isCompact ? 4 : 6),
                                     Text(
-                                      beraberlik ? 'Harika bir oyun oldu!' : '$kazananTakim kazandı!',
+                                      beraberlik ? AppLocalizations.of(context).resultDrawMessage : AppLocalizations.of(context).resultWinner(kazananTakim),
                                       textAlign: TextAlign.center,
                                       style: AppTheme.body(
                                         fontSize: isCompact ? 12 : 14,
@@ -226,7 +227,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                                       Icon(Icons.leaderboard, color: AppColors.primary, size: isCompact ? 18 : 20),
                                       SizedBox(width: isCompact ? 6 : 8),
                                       Text(
-                                        'Final Skorları',
+                                        AppLocalizations.of(context).resultFinalScores,
                                         style: AppTheme.heading(fontSize: isCompact ? 18 : 19, color: AppColors.primary),
                                       ),
                                     ],
@@ -270,7 +271,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                                               Icon(Icons.star, color: Colors.amber[600], size: isCompact ? 16 : 18),
                                               SizedBox(width: isCompact ? 6 : 8),
                                                Text(
-                                                 'Toplam Puan: ${widget.takim1Skor + widget.takim2Skor}',
+                                                 AppLocalizations.of(context).resultTotalPoints(widget.takim1Skor + widget.takim2Skor),
                                                  style: AppTheme.heading(
                                                   fontSize: isCompact ? 13 : 14,
                                                    color: AppColors.primary,
@@ -299,7 +300,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                         // Yeniden Oyna
                         Expanded(
                           child: _clayFooterButton(
-                            text: 'YENİDEN OYNA',
+                            text: AppLocalizations.of(context).resultPlayAgain,
                             icon: Icons.replay,
                             background: Colors.white,
                             borderColor: AppColors.primaryDark,
@@ -319,7 +320,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                         // Çıkış
                         Expanded(
                           child: _clayFooterButton(
-                            text: 'ÇIKIŞ',
+                            text: AppLocalizations.of(context).resultExit,
                             icon: Icons.exit_to_app,
                             background: Colors.red[400]!,
                             borderColor: Colors.red[700]!,
@@ -391,7 +392,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                   ),
                 ),
                 Text(
-                  '$skor puan',
+                  AppLocalizations.of(context).resultPoints(skor),
                   style: AppTheme.body(
                     fontSize: compact ? 12 : 13,
                     color: kazandi ? renk.withValues(alpha: 0.8) : Colors.grey[600]!,

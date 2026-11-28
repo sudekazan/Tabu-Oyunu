@@ -10,5 +10,137 @@
   "goPremium": "PREMIUM'A GEÇ",
   "testMode": "Test Modu",
   "planFreeOption": "Free",
-  "planPremiumOption": "Premium"
+  "planPremiumOption": "Premium",
+  "premiumScreenTitle": "Premium'a Geç",
+  "premiumHeadline": "TABU PREMIUM",
+  "premiumTagline": "Sınırsız oyun deneyimi",
+  "premiumFeatureCategoriesTitle": "Premium Kategoriler",
+  "premiumFeatureCategoriesDesc": "Markalar, Çocuklar ve daha fazlası",
+  "premiumFeaturePassTitle": "Sınırsız Pas",
+  "premiumFeaturePassDesc": "Oyun sırasında sınırsız pas hakkı",
+  "premiumFeatureWordsTitle": "Geniş Kelime Havuzu",
+  "premiumFeatureWordsDesc": "2000+ premium kelime",
+  "premiumFeatureNoAdsTitle": "Reklamsız Deneyim",
+  "premiumFeatureNoAdsDesc": "Kesintisiz oyun keyfi",
+  "premiumFeatureLifetimeTitle": "Ömür Boyu Erişim",
+  "premiumFeatureLifetimeDesc": "Tek seferlik ödeme, süresiz kullanım",
+  "premiumLifetimeTitle": "Ömür Boyu Premium",
+  "premiumLifetimeSubtitle": "Tek seferlik ödeme, süresiz erişim",
+  "premiumRecommended": "ÖNERİLEN",
+  "premiumOneTimePayment": "Tek seferlik ödeme",
+  "premiumBuy": "Satın Al",
+  "premiumRetry": "Tekrar Dene",
+  "premiumRestore": "Satın Almaları Geri Yükle",
+  "premiumStoreInfo": "Satın alma işlemi Google Play Store veya App Store üzerinden gerçekleştirilir. Tek seferlik ödeme ile ömür boyu premium erişim kazanın.",
+  "premiumPurchaseFailed": "Satın alma tamamlanamadı. Lütfen tekrar deneyin.",
+  "premiumPurchasePending": "Ödemen onay bekliyor. Onaylanınca premium kendiliğinden açılacak.",
+  "premiumRestoreNotFound": "Geri yüklenecek bir satın alma bulunamadı.",
+  "premiumProductUnavailable": "Mağazaya şu an ulaşılamıyor. İnternet bağlantını kontrol edip tekrar dene.",
+  "premiumTestDialogTitle": "Test Modu",
+  "premiumTestDialogBody": "Mağaza ürünü yüklenemedi. Bu pencere yalnızca debug derlemede görünür. Premium'u test için açalım mı?",
+  "premiumTestDialogCancel": "İptal",
+  "premiumTestDialogConfirm": "Test Et",
+  "premiumTestActivated": "Premium test için açıldı.",
+  "adPrivacyOptions": "Reklam gizlilik ayarları",
+  "commonCancel": "Vazgeç",
+  "commonContinue": "DEVAM",
+  "commonUnlimited": "Sınırsız",
+  "startGameButton": "OYUNU BAŞLAT",
+  "unlimitedPassPremiumOnly": "Sınırsız pas sadece premium kullanıcılar için!",
+  "roundScore": "Tur: {skor}",
+  "@roundScore": {
+    "placeholders": {
+      "skor": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesTitle": "Kategoriler",
+  "categoryFreePool": "Free Havuz",
+  "categoryFreeKids": "Çocuklar",
+  "categoryPremiumPool": "Premium Havuz",
+  "categoryPremiumKids": "Çocuklar Premium",
+  "categorySelectFirst": "Devam etmek için önce bir kategori seçmelisin.",
+  "defaultTeam1": "Takım 1",
+  "defaultTeam2": "Takım 2",
+  "settingsTeamNames": "Takım İsimleri",
+  "settingsTeam1Label": "1. Takım",
+  "settingsTeam2Label": "2. Takım",
+  "settingsGameSettings": "Oyun Ayarları",
+  "settingsDuration": "Süre",
+  "settingsSeconds": "Saniye",
+  "settingsPassCount": "Pas Hakkı",
+  "settingsPieces": "Adet",
+  "settingsTargetScore": "Bitiş Puanı",
+  "settingsPoints": "Puan",
+  "settingsTeamNameEmpty": "Takım adı boş olamaz",
+  "gameNoPassTitle": "Pas hakkın bitti",
+  "gameNoPassBody": "Bu tur sonunda kısa bir reklam izleyerek 1 ekstra pas hakkı kazanabilirsin.",
+  "gameWatchAd": "Reklamı İzle",
+  "gameRoundOver": "Tur Bitti",
+  "gameRoundOverScores": "{takim} turu tamamladı. Mevcut skorlar:",
+  "@gameRoundOverScores": {
+    "placeholders": {
+      "takim": {
+        "type": "String"
+      }
+    }
+  },
+  "gameCorrectWords": "Doğru Bilinenler",
+  "gamePassedWords": "Pas Geçilenler",
+  "gameOtherTeamStarts": "Diğer Takım Başlasın",
+  "gameExitTitle": "Oyundan çıkılsın mı?",
+  "gameExitBody": "Oyun devam ediyor. Çıkarsanız mevcut tur sonlanacak.",
+  "gameExit": "Çık",
+  "gameTurn": "Sıra: {takim}",
+  "@gameTurn": {
+    "placeholders": {
+      "takim": {
+        "type": "String"
+      }
+    }
+  },
+  "gamePassCount": "Pas: {adet}",
+  "@gamePassCount": {
+    "placeholders": {
+      "adet": {
+        "type": "String"
+      }
+    }
+  },
+  "gameTaboo": "TABU",
+  "gamePass": "PAS",
+  "gamePassPlusOne": "PAS +1",
+  "gameCorrect": "DOĞRU",
+  "resultTitle": "Oyun Sonucu",
+  "resultDrawHeadline": "BERABERLİK!",
+  "resultWinHeadline": "TEBRİKLER!",
+  "resultDrawMessage": "Harika bir oyun oldu!",
+  "resultWinner": "{takim} kazandı!",
+  "@resultWinner": {
+    "placeholders": {
+      "takim": {
+        "type": "String"
+      }
+    }
+  },
+  "resultFinalScores": "Final Skorları",
+  "resultTotalPoints": "Toplam Puan: {puan}",
+  "@resultTotalPoints": {
+    "placeholders": {
+      "puan": {
+        "type": "int"
+      }
+    }
+  },
+  "resultPlayAgain": "YENİDEN OYNA",
+  "resultExit": "ÇIKIŞ",
+  "resultPoints": "{skor} puan",
+  "@resultPoints": {
+    "placeholders": {
+      "skor": {
+        "type": "int"
+      }
+    }
+  }
 }

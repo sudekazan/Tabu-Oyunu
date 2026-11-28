@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -14,15 +16,19 @@ import 'core/premium_satin_alma_servisi.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // AdMob'u sadece mobil platformlarda başlat
   if (!kIsWeb) {
-    await ReklamServisi.initialize();
-    
     // Premium satın alma servisini başlat
     await PremiumSatinAlmaServisi.initialize();
   }
-  
+
   runApp(const TabuUygulamasi());
+
+  if (!kIsWeb) {
+    // Reklam izni formu (gerekiyorsa) ve AdMob, uygulama açıldıktan sonra
+    // başlar; ağ yavaşsa açılış ekranı beklemez. Reklam yükleyen ekranlar
+    // bu işlemin bitmesini kendileri bekler.
+    unawaited(ReklamServisi.initialize());
+  }
 }
 
 class TabuUygulamasi extends StatelessWidget {
@@ -31,7 +37,7 @@ class TabuUygulamasi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Tabu Oyunu',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primarySwatch: Colors.purple,

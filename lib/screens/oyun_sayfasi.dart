@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import '../core/app_routes.dart';
 import '../core/game_engine.dart';
 
@@ -229,6 +230,68 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     return baseSize.clamp(36.0, 76.0);
   }
 
+  /// Ana kelimeyi kartın genişliğine sığdırır. Önce tek satırda küçültmeyi
+  /// dener ("Sırt Çantası" gibi iki kelimeler bölünmesin); çok uzun ifadelerde
+  /// kelime aralarından 2 satıra bölünür. Her durumda en uzun tek kelime bir
+  /// satıra sığacak kadar küçültülür, böylece "Kütüphane"nin son harfi gibi
+  /// kelime ortasından alta kayma olmaz.
+  Widget _kelimeYazisi(String kelime, double maxWidth) {
+    final double tabanFont = _getKelimeFontSize(kelime);
+    TextStyle stil(double fs) => AppTheme.heading(fontSize: fs, color: AppColors.primary);
+    double genislik(String metin, double fs) {
+      final tp = TextPainter(
+        text: TextSpan(text: metin, style: stil(fs)),
+        maxLines: 1,
+        textDirection: TextDirection.ltr,
+      )..layout();
+      return tp.width;
+    }
+
+    // Ölçümde ufak yuvarlama farklarına karşı küçük bir pay bırak.
+    final double kullanilabilir = maxWidth * 0.96;
+    final double tekSatirGenislik = genislik(kelime, tabanFont);
+    final double tekSatirFont = tekSatirGenislik <= kullanilabilir
+        ? tabanFont
+        : tabanFont * kullanilabilir / tekSatirGenislik;
+
+    final List<String> parcalar = kelime.split(' ');
+    final bool tekSatir = parcalar.length == 1 || tekSatirFont >= tabanFont * 0.6;
+
+    double font;
+    if (tekSatir) {
+      font = tekSatirFont;
+    } else {
+      final double enUzun = parcalar
+          .map((p) => genislik(p, tabanFont))
+          .reduce((a, b) => a > b ? a : b);
+      font = enUzun <= kullanilabilir ? tabanFont : tabanFont * kullanilabilir / enUzun;
+      // Üç ve daha fazla kelimeli ifadeler 2 satıra sığana kadar küçült.
+      for (int i = 0; i < 10; i++) {
+        final tp = TextPainter(
+          text: TextSpan(text: kelime, style: stil(font)),
+          maxLines: 2,
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: kullanilabilir);
+        if (!tp.didExceedMaxLines) break;
+        font *= 0.9;
+      }
+    }
+
+    return SizedBox(
+      width: maxWidth,
+      child: Text(
+        kelime,
+        key: ValueKey(_mevcutKelimeIndex),
+        textAlign: TextAlign.center,
+        maxLines: tekSatir ? 1 : 2,
+        softWrap: !tekSatir,
+        overflow: TextOverflow.ellipsis,
+        style: stil(font),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
@@ -340,8 +403,8 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
     // Free kullanıcılar için sınırsız pas kontrolü
     if (_isUnlimitedPass && !_isPremiumUser) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Sınırsız pas sadece premium kullanıcılar için!'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context).unlimitedPassPremiumOnly),
           backgroundColor: Colors.orange,
           duration: Duration(seconds: 3),
         ),
@@ -422,13 +485,13 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
               ),
               const SizedBox(height: 16),
               Text(
-                'Pas hakkın bitti',
+                AppLocalizations.of(context).gameNoPassTitle,
                 style: AppTheme.heading(fontSize: 20),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
               Text(
-                'Bu tur sonunda kısa bir reklam izleyerek 1 ekstra pas hakkı kazanabilirsin.',
+                AppLocalizations.of(context).gameNoPassBody,
                 style: AppTheme.body(fontSize: 15, color: Colors.white.withValues(alpha: 0.9)),
                 textAlign: TextAlign.center,
               ),
@@ -445,7 +508,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                           side: const BorderSide(color: Colors.white, width: 2),
                         ),
                       ),
-                      child: Text('Vazgeç', style: AppTheme.heading(fontSize: 15)),
+                      child: Text(AppLocalizations.of(context).commonCancel, style: AppTheme.heading(fontSize: 15)),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -471,7 +534,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             child: Center(
-                              child: Text('Reklamı İzle', style: AppTheme.heading(fontSize: 14, color: AppColors.primary)),
+                              child: Text(AppLocalizations.of(context).gameWatchAd, style: AppTheme.heading(fontSize: 14, color: AppColors.primary)),
                             ),
                           ),
                         ),
@@ -542,9 +605,9 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                     ),
                   ),
                 ),
-                Text('Tur Bitti', style: AppTheme.heading(fontSize: 20, color: AppColors.primary)),
+                Text(AppLocalizations.of(context).gameRoundOver, style: AppTheme.heading(fontSize: 20, color: AppColors.primary)),
                 const SizedBox(height: 3),
-                Text('$oynayanTakim turu tamamladı. Mevcut skorlar:', style: AppTheme.body(fontSize: 14, color: Colors.grey[700]!)),
+                Text(AppLocalizations.of(context).gameRoundOverScores(oynayanTakim), style: AppTheme.body(fontSize: 14, color: Colors.grey[700]!)),
                 const SizedBox(height: 4),
                 Row(
                   children: [
@@ -555,7 +618,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                 ),
                 const SizedBox(height: 6),
                 if (_turDogruKelimeler.isNotEmpty) ...[
-                  Text('Doğru Bilinenler', style: AppTheme.heading(fontSize: 16, color: Colors.green[700]!)),
+                  Text(AppLocalizations.of(context).gameCorrectWords, style: AppTheme.heading(fontSize: 16, color: Colors.green[700]!)),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
@@ -570,7 +633,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                   const SizedBox(height: 6),
                 ],
                 if (_turPasKelimeler.isNotEmpty) ...[
-                  Text('Pas Geçilenler', style: AppTheme.heading(fontSize: 16, color: Colors.orange[800]!)),
+                  Text(AppLocalizations.of(context).gamePassedWords, style: AppTheme.heading(fontSize: 16, color: Colors.orange[800]!)),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
@@ -611,7 +674,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                             children: [
                               const Icon(Icons.swap_horiz, color: Colors.white),
                               const SizedBox(width: 8),
-                              Text('Diğer Takım Başlasın', style: AppTheme.heading(fontSize: 15)),
+                              Text(AppLocalizations.of(context).gameOtherTeamStarts, style: AppTheme.heading(fontSize: 15)),
                             ],
                           ),
                         ),
@@ -696,7 +759,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
 
                 // Başlık
                 Text(
-                  'Oyundan çıkılsın mı?',
+                  AppLocalizations.of(context).gameExitTitle,
                   style: AppTheme.heading(fontSize: 20),
                   textAlign: TextAlign.center,
                 ),
@@ -704,7 +767,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
 
                 // İçerik
                 Text(
-                  'Oyun devam ediyor. Çıkarsanız mevcut tur sonlanacak.',
+                  AppLocalizations.of(context).gameExitBody,
                   style: AppTheme.body(fontSize: 15, color: Colors.white.withValues(alpha: 0.9)),
                   textAlign: TextAlign.center,
                 ),
@@ -723,7 +786,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                             side: const BorderSide(color: Colors.white, width: 1.5),
                           ),
                         ),
-                        child: Text('Vazgeç', style: AppTheme.heading(fontSize: 15)),
+                        child: Text(AppLocalizations.of(context).commonCancel, style: AppTheme.heading(fontSize: 15)),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -747,7 +810,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                             child: Padding(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               child: Center(
-                                child: Text('Çık', style: AppTheme.heading(fontSize: 15, color: AppColors.primary)),
+                                child: Text(AppLocalizations.of(context).gameExit, style: AppTheme.heading(fontSize: 15, color: AppColors.primary)),
                               ),
                             ),
                           ),
@@ -763,6 +826,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
       );
       if (confirm == true) {
         _timer?.cancel();
+        if (!context.mounted) return false;
         if (Navigator.of(context).canPop()) return true;
         Navigator.of(context).pushReplacement(
           AppRoutes.slide(const AyarlarEkrani(), begin: AppRoutes.fromLeft),
@@ -773,6 +837,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
 
     Future<void> _onBackPressed() async {
       final shouldPop = await _onWillPop();
+      if (!context.mounted) return;
       if (shouldPop && Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
       }
@@ -871,7 +936,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                           children: [
                             Expanded(
                               child: Text(
-                                'Sıra: $aktifTakimAdi',
+                                AppLocalizations.of(context).gameTurn(aktifTakimAdi),
                                 style: AppTheme.heading(
                                   fontSize: _isSmallScreen ? 14 : _isMediumScreen ? 16 : 17,
                                   color: AppColors.primary,
@@ -880,12 +945,12 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                             ),
                             _buildInfoPill(
                               icon: Icons.emoji_events,
-                              text: 'Tur: $aktifTakimSkor',
+                              text: AppLocalizations.of(context).roundScore(aktifTakimSkor),
                             ),
                             SizedBox(width: _isSmallScreen ? 6 : 8),
                             _buildInfoPill(
                               icon: Icons.skip_next,
-                              text: 'Pas: ' + (_isUnlimitedPass && _isPremiumUser ? 'Sınırsız' : '$_kalanPasHakki'),
+                              text: AppLocalizations.of(context).gamePassCount(_isUnlimitedPass && _isPremiumUser ? AppLocalizations.of(context).commonUnlimited : '$_kalanPasHakki'),
                             ),
                           ],
                         ),
@@ -931,22 +996,9 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                                       // sıkıştırılınca FittedBox fontu aşırı küçültüyordu. Metni
                                       // önce mevcut genişlikte 2 satıra sarmasına izin veriyoruz,
                                       // FittedBox da ortaya çıkan bloğu gerektiği kadar ölçekliyor.
-                                      return FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        child: SizedBox(
-                                          width: constraints.maxWidth,
-                                          child: Text(
-                                            _kartlar[_mevcutKelimeIndex].kelime,
-                                            key: ValueKey(_mevcutKelimeIndex),
-                                            textAlign: TextAlign.center,
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: AppTheme.heading(
-                                              fontSize: _getKelimeFontSize(_kartlar[_mevcutKelimeIndex].kelime),
-                                              color: AppColors.primary,
-                                            ),
-                                          ),
-                                        ),
+                                      return _kelimeYazisi(
+                                        _kartlar[_mevcutKelimeIndex].kelime,
+                                        constraints.maxWidth,
                                       );
                                     },
                                   ),
@@ -1010,7 +1062,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                   children: [
                     Expanded(
                       child: _buildClayActionButton(
-                        text: 'TABU',
+                        text: AppLocalizations.of(context).gameTaboo,
                         icon: Icons.block,
                         background: const Color(0xFF8E24AA),
                         borderColor: AppColors.primary,
@@ -1022,7 +1074,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                       child: Column(
                         children: [
                           _buildClayActionButton(
-                            text: (_kalanPasHakki > 0 && !_reklamIzlenmeyiBekliyor) ? 'PAS' : 'PAS +1',
+                            text: (_kalanPasHakki > 0 && !_reklamIzlenmeyiBekliyor) ? AppLocalizations.of(context).gamePass : AppLocalizations.of(context).gamePassPlusOne,
                             icon: _kalanPasHakki > 0 ? Icons.skip_next : Icons.play_circle,
                             background: (_kalanPasHakki > 0 && !_reklamIzlenmeyiBekliyor)
                               ? const Color(0xFFFFA726)
@@ -1042,7 +1094,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
                     SizedBox(width: _isSmallScreen ? 8 : _isMediumScreen ? 12 : 16),
                     Expanded(
                       child: _buildClayActionButton(
-                        text: 'DOĞRU',
+                        text: AppLocalizations.of(context).gameCorrect,
                         icon: Icons.check_circle,
                         background: const Color(0xFF34D399),
                         borderColor: const Color(0xFF059669),
@@ -1066,7 +1118,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
           size: _isSmallScreen ? 20 : _isMediumScreen ? 22 : 24
         ),
         label: Text(
-          'OYUNU BAŞLAT',
+          AppLocalizations.of(context).startGameButton,
           style: AppTheme.heading(
             fontSize: _isSmallScreen ? 13 : _isMediumScreen ? 14 : 15,
             color: AppColors.primary,
@@ -1117,7 +1169,7 @@ class _OyunSayfasiState extends State<OyunSayfasi> with TickerProviderStateMixin
           ),
           // Altta tur puanını küçük göster
           Text(
-            'Tur: $skor',
+            AppLocalizations.of(context).roundScore(skor),
             style: AppTheme.body(
               fontSize: _isSmallScreen ? 8 : _isMediumScreen ? 9 : 10,
               fontWeight: FontWeight.w600,

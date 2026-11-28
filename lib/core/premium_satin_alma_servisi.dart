@@ -2,12 +2,19 @@ import 'dart:async';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'plan_manager.dart';
 
+/// Mağazadan gelen satın alma sonucunun ekrana iletilen özeti.
+enum SatinAlmaSonucu { basarili, iptal, beklemede, hata }
+
 /// [PremiumSatinAlmaServisi]'nin uyması gereken arayüz. Testlerde gerçek
 /// mağaza SDK'sını yüklemeden sahte bir implementasyon enjekte edebilmek
 /// için var.
 abstract class PremiumSatinAlmaServisiBase {
   ProductDetails? get premiumLifetime;
   bool get isAvailable;
+
+  /// Satın alma ve geri yükleme sonuçları. Mağaza sonucu ödeme penceresi
+  /// kapandıktan sonra bildirir; ekranlar sonucu buradan dinler.
+  Stream<SatinAlmaSonucu> get sonuclar;
 
   Future<void> initialize();
   Future<bool> purchasePremium(ProductDetails product);
@@ -23,8 +30,14 @@ class InAppPurchasePremiumServisi implements PremiumSatinAlmaServisiBase {
   final InAppPurchase _inAppPurchase = InAppPurchase.instance;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
 
+  final StreamController<SatinAlmaSonucu> _sonuclar =
+      StreamController<SatinAlmaSonucu>.broadcast();
+
   bool _isAvailable = false;
   List<ProductDetails> _products = [];
+
+  @override
+  Stream<SatinAlmaSonucu> get sonuclar => _sonuclar.stream;
 
   @override
   ProductDetails? get premiumLifetime {
@@ -42,16 +55,17 @@ class InAppPurchasePremiumServisi implements PremiumSatinAlmaServisiBase {
   Future<void> initialize() async {
     try {
       _isAvailable = await _inAppPurchase.isAvailable();
+      if (!_isAvailable) return;
 
-      if (_isAvailable) {
-        await _loadProducts();
+      // Dinleyici yalnızca bir kez kurulur; initialize birden çok kez
+      // çağrılsa da aynı satın alma iki kez işlenmez.
+      _subscription ??= _inAppPurchase.purchaseStream.listen(
+        _onPurchaseUpdate,
+        onError: (Object error) => _sonuclar.add(SatinAlmaSonucu.hata),
+      );
 
-        _subscription = _inAppPurchase.purchaseStream.listen(
-          _onPurchaseUpdate,
-          onDone: () => _subscription?.cancel(),
-          onError: (error) {},
-        );
-      }
+      // Ürün daha önce yüklenemediyse (ör. internet yoktu) yeniden dene.
+      if (premiumLifetime == null) await _loadProducts();
     } catch (e) {
       // Premium servis başlatma hatası
     }
@@ -79,22 +93,28 @@ class InAppPurchasePremiumServisi implements PremiumSatinAlmaServisiBase {
     }
   }
 
-  void _onPurchaseUpdate(List<PurchaseDetails> purchaseDetailsList) {
+  Future<void> _onPurchaseUpdate(List<PurchaseDetails> purchaseDetailsList) async {
     for (final PurchaseDetails purchaseDetails in purchaseDetailsList) {
-      if (purchaseDetails.status == PurchaseStatus.purchased ||
-          purchaseDetails.status == PurchaseStatus.restored) {
-        _handleSuccessfulPurchase(purchaseDetails);
+      if (purchaseDetails.productID != _premiumProductId) continue;
+
+      switch (purchaseDetails.status) {
+        case PurchaseStatus.purchased:
+        case PurchaseStatus.restored:
+          await PlanManager.setPlan(PlanType.premium);
+          await PlanManager.setUnlimitedPass(true);
+          _sonuclar.add(SatinAlmaSonucu.basarili);
+        case PurchaseStatus.canceled:
+          _sonuclar.add(SatinAlmaSonucu.iptal);
+        case PurchaseStatus.pending:
+          _sonuclar.add(SatinAlmaSonucu.beklemede);
+        case PurchaseStatus.error:
+          _sonuclar.add(SatinAlmaSonucu.hata);
       }
 
       if (purchaseDetails.pendingCompletePurchase) {
-        _inAppPurchase.completePurchase(purchaseDetails);
+        await _inAppPurchase.completePurchase(purchaseDetails);
       }
     }
-  }
-
-  void _handleSuccessfulPurchase(PurchaseDetails purchaseDetails) async {
-    await PlanManager.setPlan(PlanType.premium);
-    await PlanManager.setUnlimitedPass(true);
   }
 
   @override
@@ -109,6 +129,7 @@ class InAppPurchasePremiumServisi implements PremiumSatinAlmaServisiBase {
   @override
   void dispose() {
     _subscription?.cancel();
+    _subscription = null;
   }
 
   @override
@@ -136,6 +157,7 @@ class PremiumSatinAlmaServisi {
   static PremiumSatinAlmaServisiBase instance = InAppPurchasePremiumServisi();
 
   static ProductDetails? get premiumLifetime => instance.premiumLifetime;
+  static Stream<SatinAlmaSonucu> get sonuclar => instance.sonuclar;
   static bool get isAvailable => instance.isAvailable;
 
   static Future<void> initialize() => instance.initialize();

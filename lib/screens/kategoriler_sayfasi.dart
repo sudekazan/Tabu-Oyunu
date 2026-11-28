@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
+import '../l10n/app_localizations.dart';
 import '../core/app_routes.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../core/plan_manager.dart';
@@ -147,7 +148,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
               
               // Üst Bar
               Container(
-                padding: padAll,
+                padding: EdgeInsets.fromLTRB(padAll.left - 8, 0, padAll.right, 0),
                 child: Row(
                   children: [
                     IconButton(
@@ -156,7 +157,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                     ),
                     SizedBox(width: isSmall ? 10 : 16),
                     Text(
-                      'Kategoriler',
+                      AppLocalizations.of(context).categoriesTitle,
                       style: AppTheme.heading(fontSize: titleFs, fontWeight: FontWeight.w600),
                     ),
                   ],
@@ -166,7 +167,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
               // Gövde kartı
               Expanded(
                 child: Container(
-                  margin: padAll,
+                  margin: EdgeInsets.fromLTRB(padAll.left, 4, padAll.right, padAll.bottom),
                   decoration: AppTheme.clayDecoration(
                     background: Colors.white,
                     borderColor: AppColors.primary,
@@ -189,7 +190,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                             isSmall: isSmall,
                             labelFs: labelFs,
                             leading: Icon(freeKategoriIconlari[FreeKategori.freeHavuz]!, color: AppColors.primary),
-                            title: 'Free Havuz (300+ kelime)',
+                            title: AppLocalizations.of(context).categoryFreePool,
                             onTap: () async {
                               setState(() {
                                 _seciliFreeKategori = FreeKategori.freeHavuz;
@@ -211,7 +212,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                             isSmall: isSmall,
                             labelFs: labelFs,
                             leading: Icon(freeKategoriIconlari[FreeKategori.cocuklar]!, color: AppColors.primary),
-                            title: 'Çocuklar (Free 200+)',
+                            title: AppLocalizations.of(context).categoryFreeKids,
                             onTap: () async {
                               setState(() {
                                 _seciliFreeKategori = FreeKategori.cocuklar;
@@ -235,7 +236,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                             leading: _plan == PlanType.free
                                 ? const Icon(Icons.lock, color: Colors.grey)
                                 : const Icon(Icons.all_inclusive, color: AppColors.primary),
-                            title: 'Premium Havuz (3400+)',
+                            title: AppLocalizations.of(context).categoryPremiumPool,
                             onTap: _plan == PlanType.free
                                 ? _navigateToPremiumPage
                                 : () async {
@@ -259,7 +260,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                             leading: _plan == PlanType.free
                                 ? const Icon(Icons.lock, color: Colors.grey)
                                 : Icon(premiumKategoriIconlari[PremiumKategori.cocuklar]!, color: AppColors.primary),
-                            title: 'Çocuklar (Premium 300+)',
+                            title: AppLocalizations.of(context).categoryPremiumKids,
                             onTap: _plan == PlanType.free
                                 ? _navigateToPremiumPage
                                 : () async {
@@ -337,8 +338,8 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                   onTap: () {
                     if (!_devamAktif) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Devam etmek için önce bir kategori seçmelisin.'),
+                        SnackBar(
+                          content: Text(AppLocalizations.of(context).categorySelectFirst),
                           backgroundColor: Colors.orange,
                           duration: Duration(seconds: 2),
                         ),
@@ -348,7 +349,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                     Navigator.pushNamed(context, AppRoutes.ayarlar);
                   },
                   child: Center(
-                    child: Text('DEVAM', style: AppTheme.heading(fontSize: 16)),
+                    child: Text(AppLocalizations.of(context).commonContinue, style: AppTheme.heading(fontSize: 16)),
                   ),
                 ),
               ),

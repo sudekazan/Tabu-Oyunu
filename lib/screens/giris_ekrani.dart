@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
 import '../core/app_routes.dart';
@@ -17,6 +18,7 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
   BannerAd? _bannerAd;
   bool _bannerAdLoaded = false;
   PlanType _currentPlan = PlanType.free;
+  bool _gizlilikSecenekleriGerekli = false;
 
 
   @override
@@ -24,6 +26,16 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
     super.initState();
     _loadBannerAd();
     _loadPlanStatus();
+    _gizlilikSecenekleriniKontrolEt();
+  }
+
+  /// Avrupa gibi izin gereken bölgelerde, kullanıcının reklam iznini
+  /// değiştirebileceği bağlantının gösterilip gösterilmeyeceğini belirler.
+  Future<void> _gizlilikSecenekleriniKontrolEt() async {
+    final bool gerekli = await ReklamServisi.gizlilikSecenekleriGerekliMi();
+    if (mounted && gerekli != _gizlilikSecenekleriGerekli) {
+      setState(() => _gizlilikSecenekleriGerekli = gerekli);
+    }
   }
 
   Future<void> _loadBannerAd() async {
@@ -209,7 +221,30 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
                             ),
                           ),
 
-                        // Test Modu Seçenekleri
+                        // Reklam izni ayarları (yalnızca Google gerekli görürse)
+                        if (_gizlilikSecenekleriGerekli && _currentPlan == PlanType.free)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: TextButton(
+                              onPressed: () async {
+                                await ReklamServisi.gizlilikSecenekleriniGoster();
+                                _loadBannerAd();
+                              },
+                              child: Text(
+                                l10n.adPrivacyOptions,
+                                style: AppTheme.body(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ).copyWith(decoration: TextDecoration.underline),
+                              ),
+                            ),
+                          ),
+
+                        // Test Modu Seçenekleri: planı elle değiştirir, bu yüzden
+                        // yalnızca debug derlemede görünür. Mağaza sürümünde
+                        // premium yalnızca satın alma ile açılır.
+                        if (kDebugMode)
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(16),

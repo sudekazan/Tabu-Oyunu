@@ -1,8 +1,20 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Yükleme anahtarı bilgileri android/key.properties dosyasından okunur.
+// Bu dosya ve .jks anahtarı git'e eklenmez (bkz. android/.gitignore).
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+val yuklemeAnahtariVar = keystorePropertiesFile.exists()
+if (yuklemeAnahtariVar) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 android {
@@ -29,14 +41,31 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (yuklemeAnahtariVar) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
             // Release build optimizations
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // TODO: Add your own signing config for the release build when ready for production
-            signingConfig = signingConfigs.getByName("debug")
+            // key.properties yoksa (ör. başka bir bilgisayarda) yerel deneme
+            // için debug anahtarı kullanılır; Google Play bu derlemeyi kabul etmez.
+            signingConfig = if (yuklemeAnahtariVar) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn("UYARI: android/key.properties yok, sürüm derlemesi debug anahtarıyla imzalanıyor.")
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }

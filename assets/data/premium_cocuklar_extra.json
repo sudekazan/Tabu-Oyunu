@@ -3238,5 +3238,3195 @@
    "Sevgi",
    "Mutlu"
   ]
+ },
+ {
+  "kelime": "Aslan",
+  "yasakliKelimeler": [
+   "Orman",
+   "Kral",
+   "Yele",
+   "Kükremek",
+   "Kedi"
+  ]
+ },
+ {
+  "kelime": "Kaplan",
+  "yasakliKelimeler": [
+   "Çizgili",
+   "Turuncu",
+   "Orman",
+   "Kedi",
+   "Yırtıcı"
+  ]
+ },
+ {
+  "kelime": "Fil",
+  "yasakliKelimeler": [
+   "Hortum",
+   "Büyük",
+   "Kulak",
+   "Gri",
+   "Afrika"
+  ]
+ },
+ {
+  "kelime": "Maymun",
+  "yasakliKelimeler": [
+   "Muz",
+   "Ağaç",
+   "Tırmanmak",
+   "Kuyruk",
+   "Hayvan"
+  ]
+ },
+ {
+  "kelime": "Penguen",
+  "yasakliKelimeler": [
+   "Buz",
+   "Kutup",
+   "Siyah",
+   "Beyaz",
+   "Kuş"
+  ]
+ },
+ {
+  "kelime": "Panda",
+  "yasakliKelimeler": [
+   "Bambu",
+   "Çin",
+   "Siyah",
+   "Beyaz",
+   "Ayı"
+  ]
+ },
+ {
+  "kelime": "Kanguru",
+  "yasakliKelimeler": [
+   "Avustralya",
+   "Zıplamak",
+   "Kese",
+   "Yavru",
+   "Hayvan"
+  ]
+ },
+ {
+  "kelime": "Timsah",
+  "yasakliKelimeler": [
+   "Nehir",
+   "Diş",
+   "Yeşil",
+   "Sürüngen",
+   "Ağız"
+  ]
+ },
+ {
+  "kelime": "Zürafa",
+  "yasakliKelimeler": [
+   "Boyun",
+   "Uzun",
+   "Benek",
+   "Afrika",
+   "Yaprak"
+  ]
+ },
+ {
+  "kelime": "Deniz Atı",
+  "yasakliKelimeler": [
+   "Okyanus",
+   "At",
+   "Küçük",
+   "Kuyruk",
+   "Balık"
+  ]
+ },
+ {
+  "kelime": "Ahtapot",
+  "yasakliKelimeler": [
+   "Kol",
+   "Sekiz",
+   "Deniz",
+   "Mürekkep",
+   "Vantuz"
+  ]
+ },
+ {
+  "kelime": "Balina",
+  "yasakliKelimeler": [
+   "Büyük",
+   "Deniz",
+   "Memeli",
+   "Su",
+   "Fışkırtmak"
+  ]
+ },
+ {
+  "kelime": "Köpekbalığı",
+  "yasakliKelimeler": [
+   "Diş",
+   "Deniz",
+   "Yüzgeç",
+   "Tehlikeli",
+   "Balık"
+  ]
+ },
+ {
+  "kelime": "Papağan",
+  "yasakliKelimeler": [
+   "Konuşmak",
+   "Renkli",
+   "Kuş",
+   "Taklit",
+   "Tüy"
+  ]
+ },
+ {
+  "kelime": "Tavus Kuşu",
+  "yasakliKelimeler": [
+   "Kuyruk",
+   "Tüy",
+   "Renkli",
+   "Göz",
+   "Gösteriş"
+  ]
+ },
+ {
+  "kelime": "Kirpi",
+  "yasakliKelimeler": [
+   "Diken",
+   "Küçük",
+   "Top",
+   "Hayvan",
+   "Orman"
+  ]
+ },
+ {
+  "kelime": "Hamster",
+  "yasakliKelimeler": [
+   "Kafes",
+   "Tekerlek",
+   "Küçük",
+   "Yanak",
+   "Kemirgen"
+  ]
+ },
+ {
+  "kelime": "Fare",
+  "yasakliKelimeler": [
+   "Peynir",
+   "Kedi",
+   "Küçük",
+   "Kuyruk",
+   "Delik"
+  ]
+ },
+ {
+  "kelime": "Arı Kovanı",
+  "yasakliKelimeler": [
+   "Bal",
+   "Petek",
+   "Kraliçe",
+   "Ev",
+   "Vızıldamak"
+  ]
+ },
+ {
+  "kelime": "Kelebek",
+  "yasakliKelimeler": [
+   "Kanat",
+   "Renkli",
+   "Çiçek",
+   "Tırtıl",
+   "Uçmak"
+  ]
+ },
+ {
+  "kelime": "Tırtıl",
+  "yasakliKelimeler": [
+   "Kelebek",
+   "Yaprak",
+   "Yeşil",
+   "Sürünmek",
+   "Böcek"
+  ]
+ },
+ {
+  "kelime": "Ateş Böceği",
+  "yasakliKelimeler": [
+   "Işık",
+   "Gece",
+   "Parlamak",
+   "Yaz",
+   "Böcek"
+  ]
+ },
+ {
+  "kelime": "Uğurlu Yonca",
+  "yasakliKelimeler": [
+   "Dört",
+   "Yaprak",
+   "Şans",
+   "Yeşil",
+   "Bitki"
+  ]
+ },
+ {
+  "kelime": "Kuğu",
+  "yasakliKelimeler": [
+   "Göl",
+   "Beyaz",
+   "Boyun",
+   "Zarif",
+   "Kuş"
+  ]
+ },
+ {
+  "kelime": "Pelikan",
+  "yasakliKelimeler": [
+   "Gaga",
+   "Balık",
+   "Torba",
+   "Kuş",
+   "Deniz"
+  ]
+ },
+ {
+  "kelime": "Yarasa",
+  "yasakliKelimeler": [
+   "Gece",
+   "Mağara",
+   "Kanat",
+   "Baş Aşağı",
+   "Uçmak"
+  ]
+ },
+ {
+  "kelime": "Ayçiçeği",
+  "yasakliKelimeler": [
+   "Sarı",
+   "Güneş",
+   "Çekirdek",
+   "Çiçek",
+   "Tarla"
+  ]
+ },
+ {
+  "kelime": "Gül",
+  "yasakliKelimeler": [
+   "Diken",
+   "Kırmızı",
+   "Çiçek",
+   "Koku",
+   "Sevgi"
+  ]
+ },
+ {
+  "kelime": "Kaktüs",
+  "yasakliKelimeler": [
+   "Diken",
+   "Çöl",
+   "Su",
+   "Bitki",
+   "Saksı"
+  ]
+ },
+ {
+  "kelime": "Mantar",
+  "yasakliKelimeler": [
+   "Orman",
+   "Şapka",
+   "Yemek",
+   "Zehirli",
+   "Yağmur"
+  ]
+ },
+ {
+  "kelime": "Ceviz",
+  "yasakliKelimeler": [
+   "Kabuk",
+   "Sert",
+   "Sincap",
+   "Ağaç",
+   "Kırmak"
+  ]
+ },
+ {
+  "kelime": "Fındık",
+  "yasakliKelimeler": [
+   "Karadeniz",
+   "Kabuk",
+   "Küçük",
+   "Kahverengi",
+   "Çikolata"
+  ]
+ },
+ {
+  "kelime": "Çilek",
+  "yasakliKelimeler": [
+   "Kırmızı",
+   "Meyve",
+   "Çekirdek",
+   "Tatlı",
+   "Reçel"
+  ]
+ },
+ {
+  "kelime": "Şeftali",
+  "yasakliKelimeler": [
+   "Tüylü",
+   "Meyve",
+   "Yaz",
+   "Turuncu",
+   "Çekirdek"
+  ]
+ },
+ {
+  "kelime": "Nar",
+  "yasakliKelimeler": [
+   "Taneler",
+   "Kırmızı",
+   "Meyve",
+   "Kabuk",
+   "Ekşi"
+  ]
+ },
+ {
+  "kelime": "Mısır",
+  "yasakliKelimeler": [
+   "Patlamış",
+   "Sarı",
+   "Koçan",
+   "Tane",
+   "Tarla"
+  ]
+ },
+ {
+  "kelime": "Patlamış Mısır",
+  "yasakliKelimeler": [
+   "Sinema",
+   "Tane",
+   "Tuz",
+   "Patlamak",
+   "Atıştırmalık"
+  ]
+ },
+ {
+  "kelime": "Bal",
+  "yasakliKelimeler": [
+   "Arı",
+   "Tatlı",
+   "Sarı",
+   "Kahvaltı",
+   "Kavanoz"
+  ]
+ },
+ {
+  "kelime": "Reçel",
+  "yasakliKelimeler": [
+   "Kavanoz",
+   "Meyve",
+   "Kahvaltı",
+   "Ekmek",
+   "Tatlı"
+  ]
+ },
+ {
+  "kelime": "Yumurta",
+  "yasakliKelimeler": [
+   "Tavuk",
+   "Kahvaltı",
+   "Sarı",
+   "Kabuk",
+   "Haşlamak"
+  ]
+ },
+ {
+  "kelime": "Omlet",
+  "yasakliKelimeler": [
+   "Yumurta",
+   "Tava",
+   "Kahvaltı",
+   "Peynir",
+   "Pişirmek"
+  ]
+ },
+ {
+  "kelime": "Krep",
+  "yasakliKelimeler": [
+   "İnce",
+   "Tava",
+   "Çikolata",
+   "Hamur",
+   "Tatlı"
+  ]
+ },
+ {
+  "kelime": "Pankek",
+  "yasakliKelimeler": [
+   "Kahvaltı",
+   "Bal",
+   "Yumuşak",
+   "Tava",
+   "Kabarık"
+  ]
+ },
+ {
+  "kelime": "Simit",
+  "yasakliKelimeler": [
+   "Susam",
+   "Halka",
+   "Çay",
+   "Fırın",
+   "Sokak"
+  ]
+ },
+ {
+  "kelime": "Poğaça",
+  "yasakliKelimeler": [
+   "Fırın",
+   "Peynir",
+   "Kahvaltı",
+   "Hamur",
+   "Yumuşak"
+  ]
+ },
+ {
+  "kelime": "Kek",
+  "yasakliKelimeler": [
+   "Fırın",
+   "Tatlı",
+   "Yumuşak",
+   "Dilim",
+   "Çay"
+  ]
+ },
+ {
+  "kelime": "Sütlaç",
+  "yasakliKelimeler": [
+   "Pirinç",
+   "Muhallebi",
+   "Tatlı",
+   "Fırın",
+   "Tarçın"
+  ]
+ },
+ {
+  "kelime": "Muhallebi",
+  "yasakliKelimeler": [
+   "Süt",
+   "Tatlı",
+   "Kase",
+   "Beyaz",
+   "Kaşık"
+  ]
+ },
+ {
+  "kelime": "Ayran",
+  "yasakliKelimeler": [
+   "Yoğurt",
+   "Su",
+   "Beyaz",
+   "Köpük",
+   "İçecek"
+  ]
+ },
+ {
+  "kelime": "Meyve Suyu",
+  "yasakliKelimeler": [
+   "Kutu",
+   "Pipet",
+   "Portakal",
+   "İçmek",
+   "Bardak"
+  ]
+ },
+ {
+  "kelime": "Pipet",
+  "yasakliKelimeler": [
+   "İçmek",
+   "Bardak",
+   "Çekmek",
+   "Plastik",
+   "Uzun"
+  ]
+ },
+ {
+  "kelime": "Beslenme Çantası",
+  "yasakliKelimeler": [
+   "Okul",
+   "Yemek",
+   "Teneffüs",
+   "Taşımak",
+   "Kutu"
+  ]
+ },
+ {
+  "kelime": "Termos",
+  "yasakliKelimeler": [
+   "Sıcak",
+   "Su",
+   "Şişe",
+   "Taşımak",
+   "Çay"
+  ]
+ },
+ {
+  "kelime": "Matara",
+  "yasakliKelimeler": [
+   "Su",
+   "Şişe",
+   "Okul",
+   "İçmek",
+   "Taşımak"
+  ]
+ },
+ {
+  "kelime": "Tebeşir",
+  "yasakliKelimeler": [
+   "Tahta",
+   "Beyaz",
+   "Yazmak",
+   "Sınıf",
+   "Toz"
+  ]
+ },
+ {
+  "kelime": "Pergel",
+  "yasakliKelimeler": [
+   "Daire",
+   "Çizmek",
+   "Sivri",
+   "Matematik",
+   "Ölçmek"
+  ]
+ },
+ {
+  "kelime": "Gönye",
+  "yasakliKelimeler": [
+   "Üçgen",
+   "Cetvel",
+   "Açı",
+   "Matematik",
+   "Çizmek"
+  ]
+ },
+ {
+  "kelime": "Zımba",
+  "yasakliKelimeler": [
+   "Kağıt",
+   "Tel",
+   "Birleştirmek",
+   "Ofis",
+   "Basmak"
+  ]
+ },
+ {
+  "kelime": "Ataş",
+  "yasakliKelimeler": [
+   "Kağıt",
+   "Tutmak",
+   "Metal",
+   "Küçük",
+   "Ofis"
+  ]
+ },
+ {
+  "kelime": "Renkli Kalem",
+  "yasakliKelimeler": [
+   "Boyamak",
+   "Kutu",
+   "Çizmek",
+   "Resim",
+   "Kırmızı"
+  ]
+ },
+ {
+  "kelime": "Keçeli Kalem",
+  "yasakliKelimeler": [
+   "Boyamak",
+   "Renk",
+   "Kapak",
+   "Mürekkep",
+   "Çizmek"
+  ]
+ },
+ {
+  "kelime": "Pastel Boya",
+  "yasakliKelimeler": [
+   "Çizmek",
+   "Renk",
+   "Resim",
+   "Yağlı",
+   "Kutu"
+  ]
+ },
+ {
+  "kelime": "Fırça",
+  "yasakliKelimeler": [
+   "Boya",
+   "Resim",
+   "Kıl",
+   "Sürmek",
+   "Diş"
+  ]
+ },
+ {
+  "kelime": "Tuval",
+  "yasakliKelimeler": [
+   "Resim",
+   "Boya",
+   "Ressam",
+   "Bez",
+   "Çerçeve"
+  ]
+ },
+ {
+  "kelime": "Önlük",
+  "yasakliKelimeler": [
+   "Okul",
+   "Mavi",
+   "Giymek",
+   "Mutfak",
+   "Kirlenmek"
+  ]
+ },
+ {
+  "kelime": "Ödev",
+  "yasakliKelimeler": [
+   "Okul",
+   "Ev",
+   "Öğretmen",
+   "Yapmak",
+   "Defter"
+  ]
+ },
+ {
+  "kelime": "Sınav",
+  "yasakliKelimeler": [
+   "Soru",
+   "Not",
+   "Okul",
+   "Çalışmak",
+   "Kağıt"
+  ]
+ },
+ {
+  "kelime": "Kütüphaneci",
+  "yasakliKelimeler": [
+   "Kitap",
+   "Sessiz",
+   "Okumak",
+   "Ödünç",
+   "Raf"
+  ]
+ },
+ {
+  "kelime": "Bayrak",
+  "yasakliKelimeler": [
+   "Kırmızı",
+   "Ay",
+   "Yıldız",
+   "Direk",
+   "Ülke"
+  ]
+ },
+ {
+  "kelime": "Harita",
+  "yasakliKelimeler": [
+   "Yol",
+   "Ülke",
+   "Bulmak",
+   "Kağıt",
+   "Kıta"
+  ]
+ },
+ {
+  "kelime": "Pusula",
+  "yasakliKelimeler": [
+   "Yön",
+   "Kuzey",
+   "İğne",
+   "Kaybolmak",
+   "Harita"
+  ]
+ },
+ {
+  "kelime": "Büyüteç",
+  "yasakliKelimeler": [
+   "Büyük",
+   "Cam",
+   "Bakmak",
+   "Dedektif",
+   "Küçük"
+  ]
+ },
+ {
+  "kelime": "Mikroskop",
+  "yasakliKelimeler": [
+   "Küçük",
+   "Bakmak",
+   "Bilim",
+   "Mercek",
+   "Laboratuvar"
+  ]
+ },
+ {
+  "kelime": "Teleskop",
+  "yasakliKelimeler": [
+   "Yıldız",
+   "Uzak",
+   "Bakmak",
+   "Gökyüzü",
+   "Gezegen"
+  ]
+ },
+ {
+  "kelime": "Gezegen",
+  "yasakliKelimeler": [
+   "Uzay",
+   "Dünya",
+   "Mars",
+   "Dönmek",
+   "Güneş"
+  ]
+ },
+ {
+  "kelime": "Ay",
+  "yasakliKelimeler": [
+   "Gece",
+   "Yuvarlak",
+   "Gökyüzü",
+   "Hilal",
+   "Parlak"
+  ]
+ },
+ {
+  "kelime": "Yıldız",
+  "yasakliKelimeler": [
+   "Gökyüzü",
+   "Gece",
+   "Parlamak",
+   "Kayan",
+   "Beş"
+  ]
+ },
+ {
+  "kelime": "Kayan Yıldız",
+  "yasakliKelimeler": [
+   "Dilek",
+   "Gece",
+   "Gökyüzü",
+   "Hızlı",
+   "Düşmek"
+  ]
+ },
+ {
+  "kelime": "Uzay Gemisi",
+  "yasakliKelimeler": [
+   "Roket",
+   "Astronot",
+   "Uçmak",
+   "Gezegen",
+   "Ay"
+  ]
+ },
+ {
+  "kelime": "Kuyruklu Yıldız",
+  "yasakliKelimeler": [
+   "Uzay",
+   "Gezegen",
+   "Parlak",
+   "Gökyüzü",
+   "Taş"
+  ]
+ },
+ {
+  "kelime": "Denizaltı",
+  "yasakliKelimeler": [
+   "Su",
+   "Okyanus",
+   "Altında",
+   "Gemi",
+   "Periskop"
+  ]
+ },
+ {
+  "kelime": "Gemi",
+  "yasakliKelimeler": [
+   "Deniz",
+   "Kaptan",
+   "Liman",
+   "Büyük",
+   "Yüzmek"
+  ]
+ },
+ {
+  "kelime": "Yelkenli",
+  "yasakliKelimeler": [
+   "Rüzgar",
+   "Deniz",
+   "Tekne",
+   "Bez",
+   "Kaptan"
+  ]
+ },
+ {
+  "kelime": "Helikopter",
+  "yasakliKelimeler": [
+   "Pervane",
+   "Uçmak",
+   "Pilot",
+   "Gürültü",
+   "Gökyüzü"
+  ]
+ },
+ {
+  "kelime": "Ambulans",
+  "yasakliKelimeler": [
+   "Hastane",
+   "Siren",
+   "Doktor",
+   "Hasta",
+   "Acil"
+  ]
+ },
+ {
+  "kelime": "İtfaiye Arabası",
+  "yasakliKelimeler": [
+   "Yangın",
+   "Kırmızı",
+   "Merdiven",
+   "Hortum",
+   "Siren"
+  ]
+ },
+ {
+  "kelime": "Polis Arabası",
+  "yasakliKelimeler": [
+   "Siren",
+   "Mavi",
+   "Hırsız",
+   "Devriye",
+   "Işık"
+  ]
+ },
+ {
+  "kelime": "Kamyon",
+  "yasakliKelimeler": [
+   "Yük",
+   "Büyük",
+   "Tır",
+   "Taşımak",
+   "Şoför"
+  ]
+ },
+ {
+  "kelime": "Traktör",
+  "yasakliKelimeler": [
+   "Tarla",
+   "Çiftçi",
+   "Köy",
+   "Tekerlek",
+   "Römork"
+  ]
+ },
+ {
+  "kelime": "Kepçe",
+  "yasakliKelimeler": [
+   "İnşaat",
+   "Kazmak",
+   "Sarı",
+   "Toprak",
+   "Makine"
+  ]
+ },
+ {
+  "kelime": "Vinç",
+  "yasakliKelimeler": [
+   "İnşaat",
+   "Kaldırmak",
+   "Yüksek",
+   "Kanca",
+   "Makine"
+  ]
+ },
+ {
+  "kelime": "Metro",
+  "yasakliKelimeler": [
+   "Yeraltı",
+   "Tren",
+   "İstasyon",
+   "Şehir",
+   "Ray"
+  ]
+ },
+ {
+  "kelime": "Tramvay",
+  "yasakliKelimeler": [
+   "Ray",
+   "Şehir",
+   "Elektrik",
+   "Durak",
+   "Vagon"
+  ]
+ },
+ {
+  "kelime": "Motosiklet",
+  "yasakliKelimeler": [
+   "Kask",
+   "İki",
+   "Tekerlek",
+   "Hızlı",
+   "Motor"
+  ]
+ },
+ {
+  "kelime": "Kask",
+  "yasakliKelimeler": [
+   "Kafa",
+   "Korumak",
+   "Bisiklet",
+   "Motosiklet",
+   "Sert"
+  ]
+ },
+ {
+  "kelime": "Trafik Lambası",
+  "yasakliKelimeler": [
+   "Kırmızı",
+   "Yeşil",
+   "Sarı",
+   "Durmak",
+   "Yol"
+  ]
+ },
+ {
+  "kelime": "Yaya Geçidi",
+  "yasakliKelimeler": [
+   "Çizgi",
+   "Yol",
+   "Karşıya",
+   "Beyaz",
+   "Yürümek"
+  ]
+ },
+ {
+  "kelime": "Köprü",
+  "yasakliKelimeler": [
+   "Nehir",
+   "Geçmek",
+   "İki",
+   "Taraf",
+   "Üstünden"
+  ]
+ },
+ {
+  "kelime": "Tünel",
+  "yasakliKelimeler": [
+   "Karanlık",
+   "Dağ",
+   "Geçmek",
+   "Delik",
+   "Yol"
+  ]
+ },
+ {
+  "kelime": "Benzin İstasyonu",
+  "yasakliKelimeler": [
+   "Araba",
+   "Yakıt",
+   "Doldurmak",
+   "Pompa",
+   "Yol"
+  ]
+ },
+ {
+  "kelime": "Havalimanı",
+  "yasakliKelimeler": [
+   "Uçak",
+   "Bavul",
+   "Pilot",
+   "Uçuş",
+   "Bilet"
+  ]
+ },
+ {
+  "kelime": "Bavul",
+  "yasakliKelimeler": [
+   "Tatil",
+   "Seyahat",
+   "Kıyafet",
+   "Tekerlek",
+   "Taşımak"
+  ]
+ },
+ {
+  "kelime": "Kamp",
+  "yasakliKelimeler": [
+   "Çadır",
+   "Ateş",
+   "Orman",
+   "Uyku Tulumu",
+   "Doğa"
+  ]
+ },
+ {
+  "kelime": "Çadır",
+  "yasakliKelimeler": [
+   "Kamp",
+   "Kurmak",
+   "Uyumak",
+   "Kazık",
+   "Orman"
+  ]
+ },
+ {
+  "kelime": "Kamp Ateşi",
+  "yasakliKelimeler": [
+   "Odun",
+   "Kıvılcım",
+   "Sıcak",
+   "Gece",
+   "Alev"
+  ]
+ },
+ {
+  "kelime": "Uyku Tulumu",
+  "yasakliKelimeler": [
+   "Kamp",
+   "Uyumak",
+   "Fermuar",
+   "Sıcak",
+   "Çadır"
+  ]
+ },
+ {
+  "kelime": "El Feneri",
+  "yasakliKelimeler": [
+   "Işık",
+   "Pil",
+   "Karanlık",
+   "Gece",
+   "Tutmak"
+  ]
+ },
+ {
+  "kelime": "Piknik",
+  "yasakliKelimeler": [
+   "Çimen",
+   "Örtü",
+   "Sepet",
+   "Park",
+   "Yemek"
+  ]
+ },
+ {
+  "kelime": "Hayvan Barınağı",
+  "yasakliKelimeler": [
+   "Köpek",
+   "Kedi",
+   "Sahiplenmek",
+   "Yuva",
+   "Bakım"
+  ]
+ },
+ {
+  "kelime": "Veteriner",
+  "yasakliKelimeler": [
+   "Hayvan",
+   "Doktor",
+   "Kedi",
+   "Köpek",
+   "Aşı"
+  ]
+ },
+ {
+  "kelime": "Doktor",
+  "yasakliKelimeler": [
+   "Hastane",
+   "Hasta",
+   "Önlük",
+   "Stetoskop",
+   "İlaç"
+  ]
+ },
+ {
+  "kelime": "Hemşire",
+  "yasakliKelimeler": [
+   "Hastane",
+   "İğne",
+   "Bakım",
+   "Doktor",
+   "Hasta"
+  ]
+ },
+ {
+  "kelime": "Diş Hekimi",
+  "yasakliKelimeler": [
+   "Koltuk",
+   "Çürük",
+   "Ağız",
+   "Doktor",
+   "Fırça"
+  ]
+ },
+ {
+  "kelime": "Diş Fırçası",
+  "yasakliKelimeler": [
+   "Macun",
+   "Sabah",
+   "Akşam",
+   "Kıl",
+   "Temizlik"
+  ]
+ },
+ {
+  "kelime": "Diş Macunu",
+  "yasakliKelimeler": [
+   "Fırça",
+   "Nane",
+   "Beyaz",
+   "Tüp",
+   "Köpük"
+  ]
+ },
+ {
+  "kelime": "Havlu",
+  "yasakliKelimeler": [
+   "Kurulamak",
+   "Banyo",
+   "Islak",
+   "Yumuşak",
+   "Duş"
+  ]
+ },
+ {
+  "kelime": "Şampuan",
+  "yasakliKelimeler": [
+   "Saç",
+   "Köpük",
+   "Banyo",
+   "Yıkamak",
+   "Şişe"
+  ]
+ },
+ {
+  "kelime": "Sabun",
+  "yasakliKelimeler": [
+   "Köpük",
+   "El",
+   "Yıkamak",
+   "Temiz",
+   "Banyo"
+  ]
+ },
+ {
+  "kelime": "Tarak",
+  "yasakliKelimeler": [
+   "Saç",
+   "Taramak",
+   "Diş",
+   "Ayna",
+   "Düzgün"
+  ]
+ },
+ {
+  "kelime": "Ayna",
+  "yasakliKelimeler": [
+   "Bakmak",
+   "Yansıma",
+   "Cam",
+   "Yüz",
+   "Banyo"
+  ]
+ },
+ {
+  "kelime": "Saç Tokası",
+  "yasakliKelimeler": [
+   "Örgü",
+   "Kız",
+   "Takmak",
+   "Toplamak",
+   "Renkli"
+  ]
+ },
+ {
+  "kelime": "Pijama",
+  "yasakliKelimeler": [
+   "Gece",
+   "Uyumak",
+   "Yatak",
+   "Giymek",
+   "Rahat"
+  ]
+ },
+ {
+  "kelime": "Terlik",
+  "yasakliKelimeler": [
+   "Ayak",
+   "Ev",
+   "Giymek",
+   "Rahat",
+   "Banyo"
+  ]
+ },
+ {
+  "kelime": "Yağmurluk",
+  "yasakliKelimeler": [
+   "Su Geçirmez",
+   "Islanmak",
+   "Giymek",
+   "Kapüşon",
+   "Ceket"
+  ]
+ },
+ {
+  "kelime": "Şemsiye",
+  "yasakliKelimeler": [
+   "Yağmur",
+   "Islanmak",
+   "Açmak",
+   "Kapatmak",
+   "Sap"
+  ]
+ },
+ {
+  "kelime": "Çizme",
+  "yasakliKelimeler": [
+   "Yağmur",
+   "Ayak",
+   "Su",
+   "Lastik",
+   "Uzun"
+  ]
+ },
+ {
+  "kelime": "Bere",
+  "yasakliKelimeler": [
+   "Kış",
+   "Kafa",
+   "Soğuk",
+   "Örgü",
+   "Takmak"
+  ]
+ },
+ {
+  "kelime": "Atkı",
+  "yasakliKelimeler": [
+   "Boyun",
+   "Kış",
+   "Soğuk",
+   "Örgü",
+   "Sarmak"
+  ]
+ },
+ {
+  "kelime": "Gözlük",
+  "yasakliKelimeler": [
+   "Numara",
+   "Görmek",
+   "Cam",
+   "Burun",
+   "Takmak"
+  ]
+ },
+ {
+  "kelime": "Güneş Gözlüğü",
+  "yasakliKelimeler": [
+   "Yaz",
+   "Koyu",
+   "Takmak",
+   "Siyah",
+   "Plaj"
+  ]
+ },
+ {
+  "kelime": "Plaj",
+  "yasakliKelimeler": [
+   "Kum",
+   "Deniz",
+   "Şemsiye",
+   "Yaz",
+   "Güneşlenmek"
+  ]
+ },
+ {
+  "kelime": "Can Simidi",
+  "yasakliKelimeler": [
+   "Yüzmek",
+   "Deniz",
+   "Şişirmek",
+   "Yuvarlak",
+   "Havuz"
+  ]
+ },
+ {
+  "kelime": "Havuz",
+  "yasakliKelimeler": [
+   "Yüzmek",
+   "Su",
+   "Mayo",
+   "Atlamak",
+   "Yaz"
+  ]
+ },
+ {
+  "kelime": "Mayo",
+  "yasakliKelimeler": [
+   "Yüzmek",
+   "Deniz",
+   "Havuz",
+   "Giymek",
+   "Yaz"
+  ]
+ },
+ {
+  "kelime": "Kolluk",
+  "yasakliKelimeler": [
+   "Yüzmek",
+   "Hava",
+   "Şişirmek",
+   "Havuz",
+   "Çocuk"
+  ]
+ },
+ {
+  "kelime": "Su Tabancası",
+  "yasakliKelimeler": [
+   "Islatmak",
+   "Yaz",
+   "Oyun",
+   "Fışkırtmak",
+   "Tetik"
+  ]
+ },
+ {
+  "kelime": "Saklanmak",
+  "yasakliKelimeler": [
+   "Saklambaç",
+   "Bulmak",
+   "Gizlenmek",
+   "Oyun",
+   "Arkasında"
+  ]
+ },
+ {
+  "kelime": "Körebe",
+  "yasakliKelimeler": [
+   "Göz",
+   "Bağlamak",
+   "Yakalamak",
+   "Oyun",
+   "Bulmak"
+  ]
+ },
+ {
+  "kelime": "Elim Sende",
+  "yasakliKelimeler": [
+   "Kovalamak",
+   "Dokunmak",
+   "Koşmak",
+   "Oyun",
+   "Ebe"
+  ]
+ },
+ {
+  "kelime": "Mendil Kapmaca",
+  "yasakliKelimeler": [
+   "Ebe",
+   "Kapmak",
+   "Koşmak",
+   "Oyun",
+   "Takım"
+  ]
+ },
+ {
+  "kelime": "Halat Çekme",
+  "yasakliKelimeler": [
+   "İp",
+   "Asılmak",
+   "Takım",
+   "Güç",
+   "Kazanmak"
+  ]
+ },
+ {
+  "kelime": "Sandalye Kapmaca",
+  "yasakliKelimeler": [
+   "Müzik",
+   "Oturmak",
+   "Durmak",
+   "Oyun",
+   "Eksik"
+  ]
+ },
+ {
+  "kelime": "Bilye",
+  "yasakliKelimeler": [
+   "Cam",
+   "Yuvarlak",
+   "Misket",
+   "Oynamak",
+   "Küçük"
+  ]
+ },
+ {
+  "kelime": "Domino",
+  "yasakliKelimeler": [
+   "Taş",
+   "Nokta",
+   "Dizmek",
+   "Devirmek",
+   "Oyun"
+  ]
+ },
+ {
+  "kelime": "Satranç",
+  "yasakliKelimeler": [
+   "Şah",
+   "At",
+   "Kale",
+   "Tahta",
+   "Vezir"
+  ]
+ },
+ {
+  "kelime": "Kart Oyunu",
+  "yasakliKelimeler": [
+   "Deste",
+   "Dağıtmak",
+   "Joker",
+   "Kağıt",
+   "Kazanmak"
+  ]
+ },
+ {
+  "kelime": "Zar",
+  "yasakliKelimeler": [
+   "Atmak",
+   "Altı",
+   "Nokta",
+   "Oyun",
+   "Küp"
+  ]
+ },
+ {
+  "kelime": "Kutu Oyunu",
+  "yasakliKelimeler": [
+   "Masa",
+   "Zar",
+   "Aile",
+   "Tahta",
+   "Kurallar"
+  ]
+ },
+ {
+  "kelime": "Rubik Küpü",
+  "yasakliKelimeler": [
+   "Renk",
+   "Çevirmek",
+   "Kare",
+   "Zeka",
+   "Bulmaca"
+  ]
+ },
+ {
+  "kelime": "Oyun Konsolu",
+  "yasakliKelimeler": [
+   "Kol",
+   "Ekran",
+   "Oynamak",
+   "Televizyon",
+   "Video"
+  ]
+ },
+ {
+  "kelime": "Robot",
+  "yasakliKelimeler": [
+   "Metal",
+   "Makine",
+   "Pil",
+   "Hareket",
+   "Bilgisayar"
+  ]
+ },
+ {
+  "kelime": "Uzaktan Kumandalı Araba",
+  "yasakliKelimeler": [
+   "Kontrol",
+   "Pil",
+   "Oyuncak",
+   "Sürmek",
+   "Anten"
+  ]
+ },
+ {
+  "kelime": "Bebek Evi",
+  "yasakliKelimeler": [
+   "Oyuncak",
+   "Küçük",
+   "Ev",
+   "Mobilya",
+   "Oynamak"
+  ]
+ },
+ {
+  "kelime": "Tren Rayı",
+  "yasakliKelimeler": [
+   "Lokomotif",
+   "Demir",
+   "Yol",
+   "Vagon",
+   "İstasyon"
+  ]
+ },
+ {
+  "kelime": "Salıncaklı At",
+  "yasakliKelimeler": [
+   "Sallanmak",
+   "Oyuncak",
+   "Binmek",
+   "Tahta",
+   "İleri"
+  ]
+ },
+ {
+  "kelime": "Top Havuzu",
+  "yasakliKelimeler": [
+   "Renkli",
+   "Plastik",
+   "Atlamak",
+   "Oyun",
+   "Park"
+  ]
+ },
+ {
+  "kelime": "Şişme Oyun Parkı",
+  "yasakliKelimeler": [
+   "Zıplamak",
+   "Hava",
+   "Kaydırak",
+   "Şişirmek",
+   "Eğlence"
+  ]
+ },
+ {
+  "kelime": "Trambolin",
+  "yasakliKelimeler": [
+   "Zıplamak",
+   "Yüksek",
+   "Bahçe",
+   "Esnek",
+   "Atlamak"
+  ]
+ },
+ {
+  "kelime": "Tırmanma Duvarı",
+  "yasakliKelimeler": [
+   "Tutunmak",
+   "Yukarı",
+   "İp",
+   "Yüksek",
+   "Taş"
+  ]
+ },
+ {
+  "kelime": "Kum Havuzu",
+  "yasakliKelimeler": [
+   "Kale Yapmak",
+   "Park",
+   "Kova",
+   "Kürek",
+   "Oynamak"
+  ]
+ },
+ {
+  "kelime": "Tekerlekli Paten",
+  "yasakliKelimeler": [
+   "Ayakkabı",
+   "Kaymak",
+   "Ayak",
+   "Dizlik",
+   "Hızlı"
+  ]
+ },
+ {
+  "kelime": "Dizlik",
+  "yasakliKelimeler": [
+   "Bacak",
+   "Korumak",
+   "Düşmek",
+   "Paten",
+   "Kaykay"
+  ]
+ },
+ {
+  "kelime": "Kale",
+  "yasakliKelimeler": [
+   "Gol",
+   "Futbol",
+   "Direk",
+   "File",
+   "Top"
+  ]
+ },
+ {
+  "kelime": "Kaleci",
+  "yasakliKelimeler": [
+   "Eldiven",
+   "Penaltı",
+   "Futbol",
+   "Tutmak",
+   "Gol"
+  ]
+ },
+ {
+  "kelime": "Hakem",
+  "yasakliKelimeler": [
+   "Düdük",
+   "Kart",
+   "Maç",
+   "Kural",
+   "Faul"
+  ]
+ },
+ {
+  "kelime": "Düdük",
+  "yasakliKelimeler": [
+   "Üflemek",
+   "Ses",
+   "Hakem",
+   "Öğretmen",
+   "Çalmak"
+  ]
+ },
+ {
+  "kelime": "Madalya",
+  "yasakliKelimeler": [
+   "Birinci",
+   "Altın",
+   "Yarışma",
+   "Kazanmak",
+   "Boyun"
+  ]
+ },
+ {
+  "kelime": "Kupa",
+  "yasakliKelimeler": [
+   "Kazanmak",
+   "Şampiyon",
+   "Altın",
+   "Yarışma",
+   "Birinci"
+  ]
+ },
+ {
+  "kelime": "Masa Tenisi",
+  "yasakliKelimeler": [
+   "Raket",
+   "Top",
+   "Küçük Top",
+   "File",
+   "Ping Pong"
+  ]
+ },
+ {
+  "kelime": "Tenis",
+  "yasakliKelimeler": [
+   "Raket",
+   "Top",
+   "File",
+   "Kort",
+   "Sarı"
+  ]
+ },
+ {
+  "kelime": "Jimnastik",
+  "yasakliKelimeler": [
+   "Takla",
+   "Esnemek",
+   "Denge",
+   "Spor",
+   "Minder"
+  ]
+ },
+ {
+  "kelime": "Takla",
+  "yasakliKelimeler": [
+   "Dönmek",
+   "Yuvarlanmak",
+   "Minder",
+   "Jimnastik",
+   "Ters"
+  ]
+ },
+ {
+  "kelime": "Karate",
+  "yasakliKelimeler": [
+   "Kuşak",
+   "Dövüş",
+   "Spor",
+   "Tekme",
+   "Beyaz"
+  ]
+ },
+ {
+  "kelime": "Tiyatro",
+  "yasakliKelimeler": [
+   "Sahne",
+   "Oyuncu",
+   "Perde",
+   "Seyirci",
+   "Alkış"
+  ]
+ },
+ {
+  "kelime": "Sinema",
+  "yasakliKelimeler": [
+   "Film",
+   "Patlamış Mısır",
+   "Perde",
+   "Karanlık",
+   "Bilet"
+  ]
+ },
+ {
+  "kelime": "Alkış",
+  "yasakliKelimeler": [
+   "El",
+   "Çırpmak",
+   "Tebrik",
+   "Seyirci",
+   "Ses"
+  ]
+ },
+ {
+  "kelime": "Konser",
+  "yasakliKelimeler": [
+   "Müzik",
+   "Şarkıcı",
+   "Sahne",
+   "Seyirci",
+   "Dinlemek"
+  ]
+ },
+ {
+  "kelime": "Gitar",
+  "yasakliKelimeler": [
+   "Tel",
+   "Çalmak",
+   "Müzik",
+   "Akor",
+   "Pena"
+  ]
+ },
+ {
+  "kelime": "Piyano",
+  "yasakliKelimeler": [
+   "Tuş",
+   "Siyah",
+   "Beyaz",
+   "Müzik",
+   "Çalmak"
+  ]
+ },
+ {
+  "kelime": "Davul",
+  "yasakliKelimeler": [
+   "Vurmak",
+   "Baget",
+   "Ses",
+   "Müzik",
+   "Ritim"
+  ]
+ },
+ {
+  "kelime": "Keman",
+  "yasakliKelimeler": [
+   "Yay",
+   "Tel",
+   "Çalmak",
+   "Müzik",
+   "Omuz"
+  ]
+ },
+ {
+  "kelime": "Flüt",
+  "yasakliKelimeler": [
+   "Üflemek",
+   "Delik",
+   "Müzik",
+   "Okul",
+   "Nefes"
+  ]
+ },
+ {
+  "kelime": "Ninni",
+  "yasakliKelimeler": [
+   "Uyumak",
+   "Şarkı",
+   "Bebek",
+   "Anne",
+   "Gece"
+  ]
+ },
+ {
+  "kelime": "Masal",
+  "yasakliKelimeler": [
+   "Bir Varmış",
+   "Prenses",
+   "Anlatmak",
+   "Gece",
+   "Kitap"
+  ]
+ },
+ {
+  "kelime": "Peri",
+  "yasakliKelimeler": [
+   "Kanat",
+   "Sihir",
+   "Değnek",
+   "Küçük",
+   "Masal"
+  ]
+ },
+ {
+  "kelime": "Sihirli Değnek",
+  "yasakliKelimeler": [
+   "Büyü",
+   "Peri",
+   "Sallamak",
+   "Yıldız",
+   "Sihirbaz"
+  ]
+ },
+ {
+  "kelime": "Sihirbaz",
+  "yasakliKelimeler": [
+   "Şapka",
+   "Tavşan",
+   "Büyü",
+   "Gösteri",
+   "Değnek"
+  ]
+ },
+ {
+  "kelime": "Cadı",
+  "yasakliKelimeler": [
+   "Süpürge",
+   "Şapka",
+   "Büyü",
+   "Kazan",
+   "Masal"
+  ]
+ },
+ {
+  "kelime": "Dev",
+  "yasakliKelimeler": [
+   "Büyük",
+   "Masal",
+   "Kocaman",
+   "Güçlü",
+   "Uzun"
+  ]
+ },
+ {
+  "kelime": "Cüce",
+  "yasakliKelimeler": [
+   "Küçük",
+   "Masal",
+   "Pamuk Prenses",
+   "Yedi",
+   "Kısa"
+  ]
+ },
+ {
+  "kelime": "Ejderha",
+  "yasakliKelimeler": [
+   "Ateş",
+   "Kanat",
+   "Masal",
+   "Pul",
+   "Uçmak"
+  ]
+ },
+ {
+  "kelime": "Tek Boynuzlu At",
+  "yasakliKelimeler": [
+   "Prenses",
+   "Masal",
+   "Gökkuşağı",
+   "Sihir",
+   "Beyaz"
+  ]
+ },
+ {
+  "kelime": "Deniz Kızı",
+  "yasakliKelimeler": [
+   "Kuyruk",
+   "Okyanus",
+   "Masal",
+   "Yüzmek",
+   "Prenses"
+  ]
+ },
+ {
+  "kelime": "Şato",
+  "yasakliKelimeler": [
+   "Kale",
+   "Kral",
+   "Prenses",
+   "Kule",
+   "Masal"
+  ]
+ },
+ {
+  "kelime": "Taç",
+  "yasakliKelimeler": [
+   "Kral",
+   "Kraliçe",
+   "Kafa",
+   "Altın",
+   "Takmak"
+  ]
+ },
+ {
+  "kelime": "Hazine Sandığı",
+  "yasakliKelimeler": [
+   "Altın",
+   "Korsan",
+   "Kilit",
+   "Bulmak",
+   "Ada"
+  ]
+ },
+ {
+  "kelime": "Korsan Gemisi",
+  "yasakliKelimeler": [
+   "Kanca",
+   "Bayrak",
+   "Deniz",
+   "Hazine",
+   "Kaptan"
+  ]
+ },
+ {
+  "kelime": "Dedektif",
+  "yasakliKelimeler": [
+   "Büyüteç",
+   "İpucu",
+   "Çözmek",
+   "Şapka",
+   "Polis"
+  ]
+ },
+ {
+  "kelime": "Polis",
+  "yasakliKelimeler": [
+   "Hırsız",
+   "Düdük",
+   "Üniforma",
+   "Güvenlik",
+   "Araba"
+  ]
+ },
+ {
+  "kelime": "İtfaiyeci",
+  "yasakliKelimeler": [
+   "Yangın",
+   "Hortum",
+   "Kurtarmak",
+   "Kırmızı",
+   "Merdiven"
+  ]
+ },
+ {
+  "kelime": "Aşçı",
+  "yasakliKelimeler": [
+   "Mutfak",
+   "Yemek",
+   "Şapka",
+   "Pişirmek",
+   "Restoran"
+  ]
+ },
+ {
+  "kelime": "Fırıncı",
+  "yasakliKelimeler": [
+   "Ekmek",
+   "Simit",
+   "Hamur",
+   "Sabah",
+   "Un"
+  ]
+ },
+ {
+  "kelime": "Postacı",
+  "yasakliKelimeler": [
+   "Mektup",
+   "Çanta",
+   "Getirmek",
+   "Zarf",
+   "Kapı"
+  ]
+ },
+ {
+  "kelime": "Pilot",
+  "yasakliKelimeler": [
+   "Uçak",
+   "Uçmak",
+   "Kaptan",
+   "Havalimanı",
+   "Kokpit"
+  ]
+ },
+ {
+  "kelime": "Mektup",
+  "yasakliKelimeler": [
+   "Zarf",
+   "Yazmak",
+   "Postacı",
+   "Pul",
+   "Göndermek"
+  ]
+ },
+ {
+  "kelime": "Kumbara",
+  "yasakliKelimeler": [
+   "Para",
+   "Biriktirmek",
+   "Domuz",
+   "Bozuk",
+   "Atmak"
+  ]
+ },
+ {
+  "kelime": "Bozuk Para",
+  "yasakliKelimeler": [
+   "Kumbara",
+   "Metal",
+   "Yuvarlak",
+   "Cep",
+   "Lira"
+  ]
+ },
+ {
+  "kelime": "Market",
+  "yasakliKelimeler": [
+   "Alışveriş",
+   "Sepet",
+   "Kasa",
+   "Raf",
+   "Almak"
+  ]
+ },
+ {
+  "kelime": "Pazar",
+  "yasakliKelimeler": [
+   "Sebze",
+   "Meyve",
+   "Tezgah",
+   "Hafta Sonu",
+   "Satıcı"
+  ]
+ },
+ {
+  "kelime": "Oyuncakçı",
+  "yasakliKelimeler": [
+   "Bebek",
+   "Dükkan",
+   "Almak",
+   "Çocuk",
+   "Raf"
+  ]
+ },
+ {
+  "kelime": "Pastane",
+  "yasakliKelimeler": [
+   "Ekler",
+   "Tatlı",
+   "Kurabiye",
+   "Vitrin",
+   "Almak"
+  ]
+ },
+ {
+  "kelime": "Dondurmacı",
+  "yasakliKelimeler": [
+   "Soğuk",
+   "Külah",
+   "Yaz",
+   "Top",
+   "Satmak"
+  ]
+ },
+ {
+  "kelime": "Park",
+  "yasakliKelimeler": [
+   "Salıncak",
+   "Kaydırak",
+   "Ağaç",
+   "Bank",
+   "Oynamak"
+  ]
+ },
+ {
+  "kelime": "Bank",
+  "yasakliKelimeler": [
+   "Oturmak",
+   "Park",
+   "Tahta",
+   "Uzun",
+   "Dinlenmek"
+  ]
+ },
+ {
+  "kelime": "Fıskiye",
+  "yasakliKelimeler": [
+   "Su",
+   "Park",
+   "Fışkırtmak",
+   "Havuz",
+   "Yukarı"
+  ]
+ },
+ {
+  "kelime": "Çeşme",
+  "yasakliKelimeler": [
+   "Su",
+   "Musluk",
+   "İçmek",
+   "Park",
+   "Akmak"
+  ]
+ },
+ {
+  "kelime": "Musluk",
+  "yasakliKelimeler": [
+   "Su",
+   "Açmak",
+   "Kapatmak",
+   "Lavabo",
+   "Akmak"
+  ]
+ },
+ {
+  "kelime": "Buzdolabı",
+  "yasakliKelimeler": [
+   "Soğuk",
+   "Mutfak",
+   "Yiyecek",
+   "Kapak",
+   "Saklamak"
+  ]
+ },
+ {
+  "kelime": "Fırın",
+  "yasakliKelimeler": [
+   "Pişirmek",
+   "Sıcak",
+   "Kek",
+   "Mutfak",
+   "Ekmek"
+  ]
+ },
+ {
+  "kelime": "Tencere",
+  "yasakliKelimeler": [
+   "Yemek",
+   "Kapak",
+   "Ocak",
+   "Pişirmek",
+   "Mutfak"
+  ]
+ },
+ {
+  "kelime": "Tava",
+  "yasakliKelimeler": [
+   "Yumurta",
+   "Kızartmak",
+   "Ocak",
+   "Sap",
+   "Yağ"
+  ]
+ },
+ {
+  "kelime": "Çaydanlık",
+  "yasakliKelimeler": [
+   "Bardak",
+   "Su",
+   "Kaynatmak",
+   "Ocak",
+   "Demlik"
+  ]
+ },
+ {
+  "kelime": "Çamaşır Makinesi",
+  "yasakliKelimeler": [
+   "Yıkamak",
+   "Kıyafet",
+   "Deterjan",
+   "Dönmek",
+   "Banyo"
+  ]
+ },
+ {
+  "kelime": "Elektrik Süpürgesi",
+  "yasakliKelimeler": [
+   "Temizlik",
+   "Toz",
+   "Halı",
+   "Ses",
+   "Çekmek"
+  ]
+ },
+ {
+  "kelime": "Ütü",
+  "yasakliKelimeler": [
+   "Kıyafet",
+   "Sıcak",
+   "Buruşuk",
+   "Düzeltmek",
+   "Masa"
+  ]
+ },
+ {
+  "kelime": "Halı",
+  "yasakliKelimeler": [
+   "Yer",
+   "Oda",
+   "Desen",
+   "Yumuşak",
+   "Süpürmek"
+  ]
+ },
+ {
+  "kelime": "Perde",
+  "yasakliKelimeler": [
+   "Pencere",
+   "Kapatmak",
+   "Kumaş",
+   "Güneş",
+   "Açmak"
+  ]
+ },
+ {
+  "kelime": "Yastık",
+  "yasakliKelimeler": [
+   "Uyumak",
+   "Yatak",
+   "Baş",
+   "Yumuşak",
+   "Kılıf"
+  ]
+ },
+ {
+  "kelime": "Battaniye",
+  "yasakliKelimeler": [
+   "Sıcak",
+   "Örtmek",
+   "Uyumak",
+   "Kanepe",
+   "Kış"
+  ]
+ },
+ {
+  "kelime": "Kanepe",
+  "yasakliKelimeler": [
+   "Oturmak",
+   "Salon",
+   "Yumuşak",
+   "Televizyon",
+   "Uzanmak"
+  ]
+ },
+ {
+  "kelime": "Merdiven",
+  "yasakliKelimeler": [
+   "Basamak",
+   "Çıkmak",
+   "İnmek",
+   "Kat",
+   "Yukarı"
+  ]
+ },
+ {
+  "kelime": "Asansör",
+  "yasakliKelimeler": [
+   "Kat",
+   "Düğme",
+   "Yukarı",
+   "Aşağı",
+   "Bina"
+  ]
+ },
+ {
+  "kelime": "Çatı",
+  "yasakliKelimeler": [
+   "Ev",
+   "Kiremit",
+   "Üst",
+   "Baca",
+   "Yağmur"
+  ]
+ },
+ {
+  "kelime": "Baca",
+  "yasakliKelimeler": [
+   "Duman",
+   "Çatı",
+   "Soba",
+   "Noel Baba",
+   "Ev"
+  ]
+ },
+ {
+  "kelime": "Soba",
+  "yasakliKelimeler": [
+   "Sıcak",
+   "Odun",
+   "Kış",
+   "Isıtmak",
+   "Baca"
+  ]
+ },
+ {
+  "kelime": "Şömine",
+  "yasakliKelimeler": [
+   "Ateş",
+   "Odun",
+   "Sıcak",
+   "Salon",
+   "Kış"
+  ]
+ },
+ {
+  "kelime": "Kardan Melek",
+  "yasakliKelimeler": [
+   "Beyaz",
+   "Yatmak",
+   "Kol",
+   "Kanat",
+   "Kış"
+  ]
+ },
+ {
+  "kelime": "Kızak",
+  "yasakliKelimeler": [
+   "Kar",
+   "Kaymak",
+   "Kış",
+   "Tepe",
+   "Binmek"
+  ]
+ },
+ {
+  "kelime": "Kayak",
+  "yasakliKelimeler": [
+   "Kar",
+   "Dağ",
+   "Kaymak",
+   "Baton",
+   "Kış"
+  ]
+ },
+ {
+  "kelime": "Buz",
+  "yasakliKelimeler": [
+   "Soğuk",
+   "Donmak",
+   "Su",
+   "Kaygan",
+   "Erimek"
+  ]
+ },
+ {
+  "kelime": "Buzdağı",
+  "yasakliKelimeler": [
+   "Deniz",
+   "Soğuk",
+   "Kutup",
+   "Büyük",
+   "Titanik"
+  ]
+ },
+ {
+  "kelime": "İglo",
+  "yasakliKelimeler": [
+   "Buz",
+   "Ev",
+   "Eskimo",
+   "Kutup",
+   "Kar"
+  ]
+ },
+ {
+  "kelime": "Bahar",
+  "yasakliKelimeler": [
+   "Mevsim",
+   "Çiçek",
+   "Nisan",
+   "Sıcak",
+   "Yeşermek"
+  ]
+ },
+ {
+  "kelime": "Sonbahar",
+  "yasakliKelimeler": [
+   "Yaprak",
+   "Mevsim",
+   "Sarı",
+   "Düşmek",
+   "Okul"
+  ]
+ },
+ {
+  "kelime": "Yağmur Damlası",
+  "yasakliKelimeler": [
+   "Su",
+   "Bulut",
+   "Düşmek",
+   "Pencere",
+   "Islak"
+  ]
+ },
+ {
+  "kelime": "Şimşek",
+  "yasakliKelimeler": [
+   "Fırtına",
+   "Işık",
+   "Gök",
+   "Gürültü",
+   "Yıldırım"
+  ]
+ },
+ {
+  "kelime": "Gök Gürültüsü",
+  "yasakliKelimeler": [
+   "Ses",
+   "Fırtına",
+   "Şimşek",
+   "Korkmak",
+   "Yağmur"
+  ]
+ },
+ {
+  "kelime": "Su Birikintisi",
+  "yasakliKelimeler": [
+   "Yağmur",
+   "Çizme",
+   "Atlamak",
+   "Islak",
+   "Çamur"
+  ]
+ },
+ {
+  "kelime": "Çamur",
+  "yasakliKelimeler": [
+   "Toprak",
+   "Su",
+   "Kirli",
+   "Yağmur",
+   "Ayakkabı"
+  ]
+ },
+ {
+  "kelime": "Orman",
+  "yasakliKelimeler": [
+   "Ağaç",
+   "Hayvan",
+   "Yeşil",
+   "Yürüyüş",
+   "Kamp"
+  ]
+ },
+ {
+  "kelime": "Çiftlik",
+  "yasakliKelimeler": [
+   "İnek",
+   "Tavuk",
+   "Köy",
+   "Çiftçi",
+   "Ahır"
+  ]
+ },
+ {
+  "kelime": "Ahır",
+  "yasakliKelimeler": [
+   "İnek",
+   "At",
+   "Saman",
+   "Çiftlik",
+   "Hayvan"
+  ]
+ },
+ {
+  "kelime": "Saman",
+  "yasakliKelimeler": [
+   "Ahır",
+   "Sarı",
+   "Kuru",
+   "Çiftlik",
+   "At"
+  ]
+ },
+ {
+  "kelime": "Korkuluk",
+  "yasakliKelimeler": [
+   "Tarla",
+   "Karga",
+   "Şapka",
+   "Saman",
+   "Korkutmak"
+  ]
+ },
+ {
+  "kelime": "Tohum",
+  "yasakliKelimeler": [
+   "Toprak",
+   "Ekmek",
+   "Bitki",
+   "Büyümek",
+   "Küçük"
+  ]
+ },
+ {
+  "kelime": "Sulama Kabı",
+  "yasakliKelimeler": [
+   "Çiçek",
+   "Su",
+   "Bahçe",
+   "Bitki",
+   "Dökmek"
+  ]
+ },
+ {
+  "kelime": "Saksı",
+  "yasakliKelimeler": [
+   "Çiçek",
+   "Toprak",
+   "Bitki",
+   "Pencere",
+   "Kil"
+  ]
+ },
+ {
+  "kelime": "Bahçıvan",
+  "yasakliKelimeler": [
+   "Çiçek",
+   "Bahçe",
+   "Sulamak",
+   "Budamak",
+   "Bitki"
+  ]
+ },
+ {
+  "kelime": "Karınca Yuvası",
+  "yasakliKelimeler": [
+   "Tünel",
+   "Toprak",
+   "Delik",
+   "Kraliçe",
+   "Tepe"
+  ]
+ },
+ {
+  "kelime": "Örümcek Ağı",
+  "yasakliKelimeler": [
+   "Ağ Örmek",
+   "İnce",
+   "Sinek",
+   "Yakalamak",
+   "Köşe"
+  ]
+ },
+ {
+  "kelime": "Kuş Yuvası",
+  "yasakliKelimeler": [
+   "Çalı Çırpı",
+   "Ağaç",
+   "Yumurta",
+   "Dal",
+   "Yavru"
+  ]
+ },
+ {
+  "kelime": "Kuş Evi",
+  "yasakliKelimeler": [
+   "Delik",
+   "Tahta",
+   "Ağaç",
+   "Yem",
+   "Asmak"
+  ]
+ },
+ {
+  "kelime": "Akvaryum Balığı",
+  "yasakliKelimeler": [
+   "Cam Fanus",
+   "Turuncu",
+   "Yüzmek",
+   "Küçük",
+   "Yem"
+  ]
+ },
+ {
+  "kelime": "Kedi Maması",
+  "yasakliKelimeler": [
+   "Miyav",
+   "Kap",
+   "Yemek",
+   "Kuru",
+   "Hayvan"
+  ]
+ },
+ {
+  "kelime": "Tasma",
+  "yasakliKelimeler": [
+   "Köpek",
+   "Boyun",
+   "Yürüyüş",
+   "İp",
+   "Hayvan"
+  ]
+ },
+ {
+  "kelime": "Gıdıklamak",
+  "yasakliKelimeler": [
+   "Gülmek",
+   "Parmak",
+   "Ayak",
+   "Kahkaha",
+   "Dokunmak"
+  ]
+ },
+ {
+  "kelime": "Kahkaha",
+  "yasakliKelimeler": [
+   "Gülmek",
+   "Ses",
+   "Komik",
+   "Mutlu",
+   "Şaka"
+  ]
+ },
+ {
+  "kelime": "Şaka",
+  "yasakliKelimeler": [
+   "Gülmek",
+   "Komik",
+   "Kandırmak",
+   "Fıkra",
+   "Eğlence"
+  ]
+ },
+ {
+  "kelime": "Sarılmak",
+  "yasakliKelimeler": [
+   "Kucaklamak",
+   "Kol",
+   "Sevgi",
+   "Sıcak",
+   "Sarmak"
+  ]
+ },
+ {
+  "kelime": "Öpücük",
+  "yasakliKelimeler": [
+   "Dudak",
+   "Yanak",
+   "Sevgi",
+   "Anne",
+   "Öpmek"
+  ]
+ },
+ {
+  "kelime": "Esnemek",
+  "yasakliKelimeler": [
+   "Uyku",
+   "Ağız",
+   "Yorgun",
+   "Açmak",
+   "Sabah"
+  ]
+ },
+ {
+  "kelime": "Hapşırmak",
+  "yasakliKelimeler": [
+   "Burun",
+   "Grip",
+   "Mendil",
+   "Çok Yaşa",
+   "Toz"
+  ]
+ },
+ {
+  "kelime": "Hıçkırık",
+  "yasakliKelimeler": [
+   "Su",
+   "Nefes",
+   "Ses",
+   "Durmak",
+   "Boğaz"
+  ]
+ },
+ {
+  "kelime": "Burun",
+  "yasakliKelimeler": [
+   "Koku",
+   "Yüz",
+   "Nefes",
+   "Hapşırmak",
+   "Delik"
+  ]
+ },
+ {
+  "kelime": "Kulak",
+  "yasakliKelimeler": [
+   "Duymak",
+   "Ses",
+   "Baş",
+   "İki",
+   "Küpe"
+  ]
+ },
+ {
+  "kelime": "Diş",
+  "yasakliKelimeler": [
+   "Ağız",
+   "Fırçalamak",
+   "Beyaz",
+   "Çiğnemek",
+   "Süt"
+  ]
+ },
+ {
+  "kelime": "Süt Dişi",
+  "yasakliKelimeler": [
+   "Düşmek",
+   "Kopmak",
+   "Çocuk",
+   "Sallanmak",
+   "Ağız"
+  ]
+ },
+ {
+  "kelime": "Diş Perisi",
+  "yasakliKelimeler": [
+   "Masal",
+   "Yastık",
+   "Para",
+   "Gece",
+   "Kanat"
+  ]
+ },
+ {
+  "kelime": "Saç",
+  "yasakliKelimeler": [
+   "Kafa",
+   "Taramak",
+   "Uzun",
+   "Kesmek",
+   "Berber"
+  ]
+ },
+ {
+  "kelime": "Berber",
+  "yasakliKelimeler": [
+   "Saç",
+   "Kesmek",
+   "Makas",
+   "Tıraş",
+   "Ayna"
+  ]
+ },
+ {
+  "kelime": "Parmak",
+  "yasakliKelimeler": [
+   "El",
+   "Beş",
+   "Tırnak",
+   "Saymak",
+   "Ayak"
+  ]
+ },
+ {
+  "kelime": "Tırnak",
+  "yasakliKelimeler": [
+   "Kesmek",
+   "Parmak",
+   "Uzamak",
+   "El",
+   "Ayak"
+  ]
+ },
+ {
+  "kelime": "Göbek",
+  "yasakliKelimeler": [
+   "Karın",
+   "Orta",
+   "Delik",
+   "Bebek",
+   "Vücut"
+  ]
+ },
+ {
+  "kelime": "Sakal",
+  "yasakliKelimeler": [
+   "Yüz",
+   "Kıl",
+   "Dede",
+   "Tıraş",
+   "Erkek"
+  ]
+ },
+ {
+  "kelime": "Bıyık",
+  "yasakliKelimeler": [
+   "Dudak",
+   "Üst",
+   "Kıl",
+   "Dede",
+   "Kedi"
+  ]
+ },
+ {
+  "kelime": "Noel Baba",
+  "yasakliKelimeler": [
+   "Hediye",
+   "Kırmızı",
+   "Sakal",
+   "Yılbaşı",
+   "Geyik"
+  ]
+ },
+ {
+  "kelime": "Yılbaşı",
+  "yasakliKelimeler": [
+   "Çam",
+   "Hediye",
+   "Gece",
+   "Aralık",
+   "Kutlama"
+  ]
+ },
+ {
+  "kelime": "Çam Ağacı",
+  "yasakliKelimeler": [
+   "Yılbaşı",
+   "Yeşil",
+   "Süs",
+   "İğne",
+   "Orman"
+  ]
+ },
+ {
+  "kelime": "Hediye Paketi",
+  "yasakliKelimeler": [
+   "Kurdele",
+   "Kağıt",
+   "Sarmak",
+   "Sürpriz",
+   "Açmak"
+  ]
+ },
+ {
+  "kelime": "Kurdele",
+  "yasakliKelimeler": [
+   "Fiyonk",
+   "Hediye",
+   "Bağlamak",
+   "Saç",
+   "Renkli"
+  ]
+ },
+ {
+  "kelime": "Konfeti",
+  "yasakliKelimeler": [
+   "Kağıt",
+   "Renkli",
+   "Parti",
+   "Atmak",
+   "Kutlama"
+  ]
+ },
+ {
+  "kelime": "Parti Şapkası",
+  "yasakliKelimeler": [
+   "Doğum Günü",
+   "Koni",
+   "Kafa",
+   "Kutlama",
+   "Takmak"
+  ]
+ },
+ {
+  "kelime": "Mum",
+  "yasakliKelimeler": [
+   "Ateş",
+   "Pasta",
+   "Üflemek",
+   "Işık",
+   "Erimek"
+  ]
+ },
+ {
+  "kelime": "Fotoğraf",
+  "yasakliKelimeler": [
+   "Kamera",
+   "Çekmek",
+   "Gülümsemek",
+   "Anı",
+   "Resim"
+  ]
+ },
+ {
+  "kelime": "Selfie",
+  "yasakliKelimeler": [
+   "Telefon",
+   "Fotoğraf",
+   "Kendi",
+   "Çekmek",
+   "Gülümsemek"
+  ]
+ },
+ {
+  "kelime": "Tablet",
+  "yasakliKelimeler": [
+   "Ekran",
+   "Dokunmak",
+   "Oyun",
+   "Şarj",
+   "Bilgisayar"
+  ]
+ },
+ {
+  "kelime": "Kulaklık",
+  "yasakliKelimeler": [
+   "Müzik",
+   "Kablo",
+   "Dinlemek",
+   "Ses",
+   "Takmak"
+  ]
+ },
+ {
+  "kelime": "Pil",
+  "yasakliKelimeler": [
+   "Enerji",
+   "Şarj",
+   "Oyuncak",
+   "Bitmek",
+   "Kumanda"
+  ]
+ },
+ {
+  "kelime": "Ampul",
+  "yasakliKelimeler": [
+   "Işık",
+   "Lamba",
+   "Elektrik",
+   "Yanmak",
+   "Fikir"
+  ]
+ },
+ {
+  "kelime": "Saat Kulesi",
+  "yasakliKelimeler": [
+   "Zaman",
+   "Yüksek",
+   "Şehir",
+   "Çan",
+   "Meydan"
+  ]
+ },
+ {
+  "kelime": "Alarm",
+  "yasakliKelimeler": [
+   "Saat",
+   "Sabah",
+   "Uyanmak",
+   "Çalmak",
+   "Ses"
+  ]
+ },
+ {
+  "kelime": "Takvim",
+  "yasakliKelimeler": [
+   "Gün",
+   "Ay",
+   "Yıl",
+   "Tarih",
+   "Duvar"
+  ]
+ },
+ {
+  "kelime": "Çarpışan Araba",
+  "yasakliKelimeler": [
+   "Lunapark",
+   "Çarpmak",
+   "Sürmek",
+   "Eğlence",
+   "Elektrik"
+  ]
+ },
+ {
+  "kelime": "Pamuk",
+  "yasakliKelimeler": [
+   "Beyaz",
+   "Yumuşak",
+   "Bulut",
+   "Tarla",
+   "Kulak"
+  ]
+ },
+ {
+  "kelime": "Kuşburnu",
+  "yasakliKelimeler": [
+   "Çay",
+   "Kırmızı",
+   "Meyve",
+   "Kış",
+   "Dikenli"
+  ]
+ },
+ {
+  "kelime": "Zeytin",
+  "yasakliKelimeler": [
+   "Kahvaltı",
+   "Siyah",
+   "Yeşil",
+   "Yağ",
+   "Çekirdek"
+  ]
+ },
+ {
+  "kelime": "Börek",
+  "yasakliKelimeler": [
+   "Yufka",
+   "Peynir",
+   "Fırın",
+   "Hamur",
+   "Kahvaltı"
+  ]
+ },
+ {
+  "kelime": "Köfte",
+  "yasakliKelimeler": [
+   "Kıyma",
+   "Izgara",
+   "Yuvarlak",
+   "Et",
+   "Ekmek"
+  ]
+ },
+ {
+  "kelime": "Balık Ekmek",
+  "yasakliKelimeler": [
+   "Tekne",
+   "Limon",
+   "Deniz",
+   "Sandviç",
+   "Eminönü"
+  ]
+ },
+ {
+  "kelime": "Patates Kızartması",
+  "yasakliKelimeler": [
+   "Çıtır",
+   "Ketçap",
+   "Kızartmak",
+   "Tuz",
+   "Yağ"
+  ]
+ },
+ {
+  "kelime": "Ketçap",
+  "yasakliKelimeler": [
+   "Domates",
+   "Kırmızı",
+   "Sos",
+   "Patates",
+   "Şişe"
+  ]
+ },
+ {
+  "kelime": "Mayonez",
+  "yasakliKelimeler": [
+   "Sos",
+   "Beyaz",
+   "Yumurta",
+   "Sandviç",
+   "Şişe"
+  ]
+ },
+ {
+  "kelime": "Karnabahar",
+  "yasakliKelimeler": [
+   "Sebze",
+   "Beyaz",
+   "Brokoli",
+   "Sağlıklı",
+   "Yemek"
+  ]
+ },
+ {
+  "kelime": "Bamya",
+  "yasakliKelimeler": [
+   "Sebze",
+   "Yeşil",
+   "Yemek",
+   "Yaz",
+   "Kaygan"
+  ]
+ },
+ {
+  "kelime": "Fasulye",
+  "yasakliKelimeler": [
+   "Kuru",
+   "Yemek",
+   "Pilav",
+   "Tane",
+   "Sebze"
+  ]
+ },
+ {
+  "kelime": "Nohut",
+  "yasakliKelimeler": [
+   "Tane",
+   "Yemek",
+   "Pilav",
+   "Kuru",
+   "Sarı"
+  ]
+ },
+ {
+  "kelime": "Taze Fasulye",
+  "yasakliKelimeler": [
+   "Yeşil",
+   "Sebze",
+   "Yemek",
+   "Uzun",
+   "Yaz"
+  ]
+ },
+ {
+  "kelime": "Kabak",
+  "yasakliKelimeler": [
+   "Sebze",
+   "Yeşil",
+   "Yaz",
+   "Mücver",
+   "Yemek"
+  ]
+ },
+ {
+  "kelime": "Bal Kabağı",
+  "yasakliKelimeler": [
+   "Turuncu",
+   "Cadılar Bayramı",
+   "Tatlı",
+   "Büyük",
+   "Sebze"
+  ]
  }
 ]
