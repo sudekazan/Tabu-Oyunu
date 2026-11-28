@@ -10,6 +10,7 @@ import 'screens/kategoriler_sayfasi.dart';
 import 'screens/ayarlar_screens.dart';
 import 'screens/premium_satin_alma_ekrani.dart';
 import 'core/app_routes.dart';
+import 'screens/nasil_oynanir_ekrani.dart';
 import 'core/reklam_servisi.dart';
 import 'core/premium_satin_alma_servisi.dart';
 
@@ -61,6 +62,7 @@ class TabuUygulamasi extends StatelessWidget {
         AppRoutes.kategoriler: (context) => const KategorilerSayfasi(),
         AppRoutes.ayarlar: (context) => const AyarlarEkrani(),
         AppRoutes.premium: (context) => const PremiumSatinAlmaEkrani(),
+        AppRoutes.nasilOynanir: (context) => const NasilOynanirEkrani(),
       },
     );
   }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 // Premium kategori verisi artık assets/data/*.json dosyalarında (bkz.
 // lib/data/kelime_deposu.dart). Bu dosyada sadece kategori enum'ı ve
 // UI için isim/ikon eşlemeleri kalıyor — bunlar kod, veri değil.
@@ -16,16 +18,27 @@ enum PremiumKategori {
   ulkeler_kultur,
 }
 
-const Map<PremiumKategori, String> premiumKategoriAdlari = {
-  PremiumKategori.markalar: 'Markalar',
-  PremiumKategori.cocuklar: 'Çocuklar',
-  PremiumKategori.bilim_teknoloji: 'Bilim & Teknoloji',
-  PremiumKategori.tarih_kultur: 'Tarih & Kültür',
-  PremiumKategori.spor: 'Spor',
-  PremiumKategori.film_diziler: 'Film & Diziler',
-  PremiumKategori.yemek_mutfak: 'Yemek & Mutfak',
-  PremiumKategori.ulkeler_kultur: 'Ülkeler & Kültür',
-};
+/// Kategorinin arayüzde görünen adı (metinler app_tr.arb dosyasında).
+String premiumKategoriAdi(AppLocalizations l10n, PremiumKategori kategori) {
+  switch (kategori) {
+    case PremiumKategori.markalar:
+      return l10n.premiumCategoryBrands;
+    case PremiumKategori.cocuklar:
+      return l10n.premiumCategoryKids;
+    case PremiumKategori.bilim_teknoloji:
+      return l10n.premiumCategoryScienceTech;
+    case PremiumKategori.tarih_kultur:
+      return l10n.premiumCategoryHistoryCulture;
+    case PremiumKategori.spor:
+      return l10n.premiumCategorySports;
+    case PremiumKategori.film_diziler:
+      return l10n.premiumCategoryFilmSeries;
+    case PremiumKategori.yemek_mutfak:
+      return l10n.premiumCategoryFoodKitchen;
+    case PremiumKategori.ulkeler_kultur:
+      return l10n.premiumCategoryCountriesCulture;
+  }
+}
 
 const Map<PremiumKategori, IconData> premiumKategoriIconlari = {
   PremiumKategori.markalar: Icons.business,

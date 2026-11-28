@@ -19,6 +19,7 @@ class AppRoutes {
   static const String kategoriler = '/kategoriler';
   static const String ayarlar = '/ayarlar';
   static const String premium = '/premium';
+  static const String nasilOynanir = '/nasil-oynanir';
 
   static const Offset fromRight = Offset(1, 0);
   static const Offset fromLeft = Offset(-1, 0);
