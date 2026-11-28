@@ -151,7 +151,7 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          l10n.appTitle.toUpperCase(),
+                          _turkceBuyukHarf(l10n.appTitle),
                           style: AppTheme.heading(fontSize: 34, fontWeight: FontWeight.w700, letterSpacing: 0.5),
                         ),
                         const SizedBox(height: 24),
@@ -220,6 +220,19 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
                               },
                             ),
                           ),
+
+                        // Nasıl Oynanır (ikincil bağlantı)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: TextButton.icon(
+                            onPressed: () => Navigator.pushNamed(context, AppRoutes.nasilOynanir),
+                            icon: const Icon(Icons.help_outline_rounded, color: Colors.white),
+                            label: Text(
+                              l10n.howToPlay,
+                              style: AppTheme.heading(fontSize: 16),
+                            ),
+                          ),
+                        ),
 
                         // Reklam izni ayarları (yalnızca Google gerekli görürse)
                         if (_gizlilikSecenekleriGerekli && _currentPlan == PlanType.free)
@@ -303,6 +316,10 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
       ),
     );
   }
+
+  // Dart'ın toUpperCase'i Türkçe "i"yi "I" yapar; önce i→İ, ı→I çevrilir.
+  static String _turkceBuyukHarf(String metin) =>
+      metin.replaceAll('i', 'İ').replaceAll('ı', 'I').toUpperCase();
 
   // Kil (clay) stilinde ana aksiyon butonu: kalın kenarlık + düz ofset gölge.
   Widget _clayButton({

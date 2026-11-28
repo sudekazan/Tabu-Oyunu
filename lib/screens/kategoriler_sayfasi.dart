@@ -292,7 +292,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                               leading: kilitli
                                   ? const Icon(Icons.lock, color: Colors.grey)
                                   : Icon(premiumKategoriIconlari[k]!, color: AppColors.primary),
-                              title: premiumKategoriAdlari[k]!,
+                              title: premiumKategoriAdi(AppLocalizations.of(context), k),
                               onTap: kilitli ? _navigateToPremiumPage : () => _togglePremiumKategori(k),
                             );
                           }),
