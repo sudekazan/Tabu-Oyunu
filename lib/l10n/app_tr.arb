@@ -64,6 +64,8 @@
   "premiumTestDialogConfirm": "Test Et",
   "premiumTestActivated": "Premium test için açıldı.",
   "adPrivacyOptions": "Reklam gizlilik ayarları",
+  "privacyPolicy": "Gizlilik politikası",
+  "privacyPolicyOpenError": "Sayfa açılamadı. İnternet bağlantını kontrol edip tekrar dene.",
   "commonCancel": "Vazgeç",
   "commonContinue": "DEVAM",
   "commonUnlimited": "Sınırsız",

@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../core/reklam_servisi.dart';
 import '../core/plan_manager.dart';
 import '../l10n/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class GirisEkraniSayfasi extends StatefulWidget {
   const GirisEkraniSayfasi({super.key});
@@ -20,6 +21,28 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
   PlanType _currentPlan = PlanType.free;
   bool _gizlilikSecenekleriGerekli = false;
 
+  static final Uri _gizlilikPolitikasiAdresi =
+      Uri.parse('https://sudekazan.github.io/Tabu-Oyunu/privacy.html');
+
+  /// Gizlilik politikasını telefonun tarayıcısında açar.
+  Future<void> _gizlilikPolitikasiniAc() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    bool acildi = false;
+    try {
+      acildi = await launchUrl(
+        _gizlilikPolitikasiAdresi,
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      acildi = false;
+    }
+    if (!acildi) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.privacyPolicyOpenError)),
+      );
+    }
+  }
 
   @override
   void initState() {
@@ -253,6 +276,22 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
                               ),
                             ),
                           ),
+
+                        // Gizlilik politikası (Apple, uygulama içinde de görünmesini istiyor)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: TextButton(
+                            onPressed: _gizlilikPolitikasiniAc,
+                            child: Text(
+                              l10n.privacyPolicy,
+                              style: AppTheme.body(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ).copyWith(decoration: TextDecoration.underline),
+                            ),
+                          ),
+                        ),
 
                         // Test Modu Seçenekleri: planı elle değiştirir, bu yüzden
                         // yalnızca debug derlemede görünür. Mağaza sürümünde
