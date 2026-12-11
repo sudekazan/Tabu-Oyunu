@@ -91,10 +91,10 @@ class GameEngine {
     kullanilanIndeksler.add(mevcutKelimeIndex);
   }
 
-  /// Doğru cevap verildiğinde çağrılır. Oyunun bu cevapla bittiğini
-  /// (`true`) veya devam ettiğini (`false`) döner; oyun bitmediyse
-  /// otomatik olarak sıradaki kelimeye geçer.
-  bool dogruCevapVer() {
+  /// Doğru cevap verildiğinde çağrılır: skoru artırır ve sıradaki kelimeye
+  /// geçer. Bitiş puanına ulaşılsa bile tur süresi dolana kadar devam eder;
+  /// oyunun bitip bitmediğine tur sonunda [oyunBittiMi] ile bakılır.
+  void dogruCevapVer() {
     final kelime = mevcutKelime;
     if (kelime != null) turDogruKelimeler.add(kelime.kelime);
     if (aktifTakimIndex == 0) {
@@ -104,9 +104,7 @@ class GameEngine {
       takim2Skor++;
       takim2ToplamSkor++;
     }
-    if (oyunBittiMi) return true;
     sonrakiKelime();
-    return false;
   }
 
   /// "Tabu" cezası: aktif takımın skorundan 1 düşer ve sıradaki kelimeye

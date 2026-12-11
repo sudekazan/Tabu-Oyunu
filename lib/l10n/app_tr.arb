@@ -114,6 +114,7 @@
   "gamePassedWords": "Pas Geçilenler",
   "gameOtherTeamStarts": "Diğer Takım Başlasın",
   "gameExitTitle": "Oyundan çıkılsın mı?",
+  "gameSeeResults": "Sonuçları Gör",
   "gameExitBody": "Oyun devam ediyor. Çıkarsanız mevcut tur sonlanacak.",
   "gameExit": "Çık",
   "gameTurn": "Sıra: {takim}",

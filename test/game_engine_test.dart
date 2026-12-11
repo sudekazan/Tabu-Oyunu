@@ -41,11 +41,23 @@ void main() {
 
     test('oyun, bir takımın TOPLAM skoru bitiş puanına ulaşınca biter', () {
       final engine = _buildEngine(bitisPuani: 3);
-      expect(engine.dogruCevapVer(), isFalse);
-      expect(engine.dogruCevapVer(), isFalse);
+      engine.dogruCevapVer();
+      engine.dogruCevapVer();
+      expect(engine.oyunBittiMi, isFalse);
       // 3. doğru cevapta toplam skor bitiş puanına ulaşır -> oyun bitti
-      expect(engine.dogruCevapVer(), isTrue);
+      engine.dogruCevapVer();
       expect(engine.oyunBittiMi, isTrue);
+    });
+
+    test('bitiş puanına ulaşınca tur kesilmez, sıradaki kelimeye geçilir', () {
+      final engine = _buildEngine(bitisPuani: 1);
+      final ilkKelime = engine.mevcutKelime;
+      engine.dogruCevapVer();
+      expect(engine.oyunBittiMi, isTrue);
+      expect(engine.mevcutKelime, isNot(same(ilkKelime)));
+      // Tur sürerken oynamaya devam edilebilir
+      engine.dogruCevapVer();
+      expect(engine.takim1ToplamSkor, 2);
     });
 
     test('tek bir turda yüksek skor yapmak oyunu bitirmez (regresyon testi)', () {

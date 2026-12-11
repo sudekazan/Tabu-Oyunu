@@ -456,21 +456,14 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   }
 
   void _dogruCevap() {
-    // GameEngine.dogruCevapVer, bitiş puanının turun kendi skoruna değil
-    // oyun boyunca biriken toplam skora göre kontrol edilmesini sağlıyor;
-    // aksi halde oyun ancak bir takım tek bir turda bitiş puanına ulaşırsa
-    // sona ererdi.
+    // Bitiş puanına ulaşılsa bile tur süre dolana kadar sürer; oyunun bitip
+    // bitmediğine tur sonu ekranında bakılır (bkz. _gosterTurSonuSheet).
     if (!_turSuruyor) return;
     HapticFeedback.lightImpact();
     SesServisi.cal(OyunSesi.dogru);
-    bool oyunBitti = false;
     setState(() {
-      oyunBitti = _engine.dogruCevapVer();
+      _engine.dogruCevapVer();
     });
-    if (oyunBitti) {
-      _oyunuBitir();
-      return;
-    }
     _kaydetKullanilanIndeksler();
     _pulseController.forward().then((_) => _pulseController.reset());
   }
@@ -661,6 +654,9 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   }
 
   void _gosterTurSonuSheet() {
+    // Bitiş puanına bu turda ulaşıldıysa oyun burada, tur bittikten sonra
+    // biter.
+    final bool oyunBitti = _engine.oyunBittiMi;
     final String oynayanTakim = _aktifTakimIndex == 0 ? widget.takim1Adi : widget.takim2Adi;
     showModalBottomSheet(
       context: context,
@@ -756,15 +752,24 @@ class _OyunSayfasiState extends State<OyunSayfasi>
                         borderRadius: BorderRadius.circular(16),
                         onTap: () {
                           Navigator.of(context).pop();
-                          _sirayiDigerTakimaBaslat();
+                          if (oyunBitti) {
+                            _oyunuBitir();
+                          } else {
+                            _sirayiDigerTakimaBaslat();
+                          }
                         },
                         child: Center(
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.swap_horiz, color: Colors.white),
+                              Icon(oyunBitti ? Icons.emoji_events : Icons.swap_horiz, color: Colors.white),
                               const SizedBox(width: 8),
-                              Text(AppLocalizations.of(context).gameOtherTeamStarts, style: AppTheme.heading(fontSize: 15)),
+                              Text(
+                                oyunBitti
+                                    ? AppLocalizations.of(context).gameSeeResults
+                                    : AppLocalizations.of(context).gameOtherTeamStarts,
+                                style: AppTheme.heading(fontSize: 15),
+                              ),
                             ],
                           ),
                         ),
