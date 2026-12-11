@@ -138,14 +138,6 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
         child: SafeArea(
           child: Column(
             children: [
-              // Banner reklam - sadece premium olmayan kullanıcılar için
-              if (_plan != PlanType.premium && _bannerAdLoaded && _bannerAd != null)
-                SizedBox(
-                  width: _bannerAd!.size.width.toDouble(),
-                  height: _bannerAd!.size.height.toDouble(),
-                  child: AdWidget(ad: _bannerAd!),
-                ),
-              
               // Üst Bar
               Container(
                 padding: EdgeInsets.fromLTRB(padAll.left - 8, 0, padAll.right, 0),
@@ -163,6 +155,18 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
                   ],
                 ),
               ),
+
+              // Banner reklam - sadece premium olmayan kullanıcılar için.
+              // Başlığın altında durur; üstte olunca başlığı aşağı itiyordu.
+              if (_plan != PlanType.premium && _bannerAdLoaded && _bannerAd != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: SizedBox(
+                    width: _bannerAd!.size.width.toDouble(),
+                    height: _bannerAd!.size.height.toDouble(),
+                    child: AdWidget(ad: _bannerAd!),
+                  ),
+                ),
 
               // Gövde kartı
               Expanded(

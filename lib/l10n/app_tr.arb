@@ -71,7 +71,7 @@
   "commonUnlimited": "Sınırsız",
   "startGameButton": "OYUNU BAŞLAT",
   "unlimitedPassPremiumOnly": "Sınırsız pas sadece premium kullanıcılar için!",
-  "roundScore": "Tur: {skor}",
+  "roundScore": "Tur Puanı: {skor}",
   "@roundScore": {
     "placeholders": {
       "skor": {
