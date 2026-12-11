@@ -52,6 +52,7 @@ class GameEngine {
 
   final List<String> turDogruKelimeler = [];
   final List<String> turPasKelimeler = [];
+  final List<String> turTabuKelimeler = [];
 
   KelimeKarti? get mevcutKelime => _kartlar.isEmpty ? null : _kartlar[mevcutKelimeIndex];
 
@@ -110,6 +111,8 @@ class GameEngine {
   /// "Tabu" cezası: aktif takımın skorundan 1 düşer ve sıradaki kelimeye
   /// geçilir.
   void tabuCezasiUygula() {
+    final kelime = mevcutKelime;
+    if (kelime != null) turTabuKelimeler.add(kelime.kelime);
     if (aktifTakimIndex == 0) {
       takim1Skor -= 1;
       takim1ToplamSkor -= 1;
@@ -158,6 +161,7 @@ class GameEngine {
     kalanPasHakki = pasHakki;
     turDogruKelimeler.clear();
     turPasKelimeler.clear();
+    turTabuKelimeler.clear();
   }
 
   /// Biten turun tur-skorunu sıfırlar (toplam skor korunur).

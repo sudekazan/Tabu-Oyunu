@@ -72,6 +72,7 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   int get _kalanPasHakki => _engine.kalanPasHakki;
   List<String> get _turDogruKelimeler => _engine.turDogruKelimeler;
   List<String> get _turPasKelimeler => _engine.turPasKelimeler;
+  List<String> get _turTabuKelimeler => _engine.turTabuKelimeler;
   Set<int> get _kullanilanIndeksler => _engine.kullanilanIndeksler;
 
   static const String _prefsUsedIndicesKey = 'kullanilan_indeksler';
@@ -377,6 +378,7 @@ class _OyunSayfasiState extends State<OyunSayfasi>
       _duraklatildi = false;
       _turDogruKelimeler.clear();
       _turPasKelimeler.clear();
+      _turTabuKelimeler.clear();
       // İlk kelimeyi kullanılmış olarak işaretle
       _engine.ilkKelimeyiIsaretle();
     });
@@ -658,6 +660,11 @@ class _OyunSayfasiState extends State<OyunSayfasi>
     // biter.
     final bool oyunBitti = _engine.oyunBittiMi;
     final String oynayanTakim = _aktifTakimIndex == 0 ? widget.takim1Adi : widget.takim2Adi;
+    final String siradakiTakim = _aktifTakimIndex == 0 ? widget.takim2Adi : widget.takim1Adi;
+    final int turPuani = _aktifTakimIndex == 0 ? _takim1Skor : _takim2Skor;
+    final int oynayanToplam = _aktifTakimIndex == 0 ? _takim1ToplamSkor : _takim2ToplamSkor;
+    final bool kelimeYok =
+        _turDogruKelimeler.isEmpty && _turTabuKelimeler.isEmpty && _turPasKelimeler.isEmpty;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -665,123 +672,286 @@ class _OyunSayfasiState extends State<OyunSayfasi>
       isDismissible: false,
       enableDrag: false,
       builder: (context) {
-        return Container(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(24),
-              topRight: Radius.circular(24),
+        final l10n = AppLocalizations.of(context);
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(24),
+                topRight: Radius.circular(24),
+              ),
             ),
-          ),
-          child: SafeArea(
-            top: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 48,
-                    height: 4,
-                    margin: const EdgeInsets.only(bottom: 12),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
-                Text(AppLocalizations.of(context).gameRoundOver, style: AppTheme.heading(fontSize: 20, color: AppColors.primary)),
-                const SizedBox(height: 3),
-                Text(AppLocalizations.of(context).gameRoundOverScores(oynayanTakim), style: AppTheme.body(fontSize: 14, color: Colors.grey[700]!)),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Expanded(child: _buildSkorKarti(widget.takim1Adi, _takim1Skor, _takim1ToplamSkor, _aktifTakimIndex == 0)),
-                    const SizedBox(width: 10),
-                    Expanded(child: _buildSkorKarti(widget.takim2Adi, _takim2Skor, _takim2ToplamSkor, _aktifTakimIndex == 1)),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                if (_turDogruKelimeler.isNotEmpty) ...[
-                  Text(AppLocalizations.of(context).gameCorrectWords, style: AppTheme.heading(fontSize: 16, color: Colors.green[700]!)),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: _turDogruKelimeler.map((k) => Chip(
-                      label: Text(k, style: AppTheme.body(color: Colors.green.shade800)),
-                      backgroundColor: Colors.green.shade50,
-                      side: BorderSide(color: Colors.green.shade300, width: 2),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    )).toList(),
-                  ),
-                  const SizedBox(height: 6),
-                ],
-                if (_turPasKelimeler.isNotEmpty) ...[
-                  Text(AppLocalizations.of(context).gamePassedWords, style: AppTheme.heading(fontSize: 16, color: Colors.orange[800]!)),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: _turPasKelimeler.map((k) => Chip(
-                      label: Text(k, style: AppTheme.body(color: Colors.orange.shade800)),
-                      backgroundColor: Colors.orange.shade50,
-                      side: BorderSide(color: Colors.orange.shade300, width: 2),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    )).toList(),
-                  ),
-                  const SizedBox(height: 6),
-                ],
-                const SizedBox(height: 2),
-                SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: Container(
-                    // Ink yerine Container + Material/InkWell (ghost render
-                    // sorunu için bkz. yukarıdaki açıklama).
-                    decoration: AppTheme.clayDecoration(
-                      background: AppColors.primary,
-                      borderColor: AppColors.primaryDark,
-                      shadowColor: AppColors.primaryDark,
-                      radius: 16,
-                    ),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(16),
-                        onTap: () {
-                          Navigator.of(context).pop();
-                          if (oyunBitti) {
-                            _oyunuBitir();
-                          } else {
-                            _sirayiDigerTakimaBaslat();
-                          }
-                        },
-                        child: Center(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+            child: SafeArea(
+              top: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Flexible(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Başlık: hangi takımın turu bitti
+                          Row(
                             children: [
-                              Icon(oyunBitti ? Icons.emoji_events : Icons.swap_horiz, color: Colors.white),
+                              Icon(Icons.timer_off, color: AppColors.secondary, size: 28),
                               const SizedBox(width: 8),
-                              Text(
-                                oyunBitti
-                                    ? AppLocalizations.of(context).gameSeeResults
-                                    : AppLocalizations.of(context).gameOtherTeamStarts,
-                                style: AppTheme.heading(fontSize: 15),
-                              ),
+                              Text(l10n.gameRoundOver, style: AppTheme.heading(fontSize: 24, color: AppColors.primary)),
                             ],
                           ),
-                        ),
+                          const SizedBox(height: 4),
+                          Text(l10n.gameRoundOverScores(oynayanTakim), style: AppTheme.body(fontSize: 15, color: Colors.grey[700]!)),
+                          const SizedBox(height: 16),
+                          _buildTurOzetiKarti(l10n, turPuani),
+                          const SizedBox(height: 20),
+                          // Toplam skor ve hedefe ne kadar kaldığı
+                          Row(
+                            children: [
+                              Text(l10n.gameTotalScore, style: AppTheme.heading(fontSize: 17, color: AppColors.primary)),
+                              const Spacer(),
+                              Text(l10n.gameTargetScore(widget.bitisPuani), style: AppTheme.body(fontSize: 14, color: Colors.grey[600]!)),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          _buildTurSonuTakimSatiri(widget.takim1Adi, _takim1ToplamSkor, _aktifTakimIndex == 0),
+                          const SizedBox(height: 8),
+                          _buildTurSonuTakimSatiri(widget.takim2Adi, _takim2ToplamSkor, _aktifTakimIndex == 1),
+                          const SizedBox(height: 20),
+                          // Bu turun kelimeleri
+                          if (kelimeYok)
+                            Text(l10n.gameNoWordsThisRound, style: AppTheme.body(fontSize: 14, color: Colors.grey[600]!))
+                          else ...[
+                            _buildKelimeGrubu(l10n.gameCorrectWords, _turDogruKelimeler, Icons.check_circle, Colors.green),
+                            _buildKelimeGrubu(l10n.gameTabooWords, _turTabuKelimeler, Icons.block, Colors.red),
+                            _buildKelimeGrubu(l10n.gamePassedWords, _turPasKelimeler, Icons.skip_next, Colors.orange),
+                          ],
+                        ],
                       ),
                     ),
                   ),
-                ),
-              ],
+                  // Sıradaki adım: kim başlıyor ya da oyun bitti
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          oyunBitti
+                              ? l10n.gameOverHint(oynayanTakim, oynayanToplam)
+                              : l10n.gameNextTeamHint(siradakiTakim),
+                          style: AppTheme.body(fontSize: 14, color: Colors.grey[800]!),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 10),
+                        SizedBox(
+                          height: 54,
+                          child: Container(
+                            // Ink yerine Container + Material/InkWell (ghost render
+                            // sorunu için bkz. yukarıdaki açıklama).
+                            decoration: AppTheme.clayDecoration(
+                              background: oyunBitti ? AppColors.secondary : AppColors.primary,
+                              borderColor: oyunBitti ? AppColors.secondaryDark : AppColors.primaryDark,
+                              shadowColor: oyunBitti ? AppColors.secondaryDark : AppColors.primaryDark,
+                              radius: 16,
+                            ),
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(16),
+                                onTap: () {
+                                  Navigator.of(context).pop();
+                                  if (oyunBitti) {
+                                    _oyunuBitir();
+                                  } else {
+                                    _sirayiDigerTakimaBaslat();
+                                  }
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(oyunBitti ? Icons.emoji_events : Icons.play_arrow_rounded, color: Colors.white),
+                                      const SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          oyunBitti ? l10n.gameSeeResults : l10n.gameTeamStarts(siradakiTakim),
+                                          style: AppTheme.heading(fontSize: 17),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );
       },
+    );
+  }
+
+  /// Tur sonu ekranındaki "bu turun puanı" kartı: büyük puan ve
+  /// doğru/tabu/pas sayıları, altında puanın nasıl hesaplandığı.
+  Widget _buildTurOzetiKarti(AppLocalizations l10n, int turPuani) {
+    final String puanYazisi = turPuani > 0 ? '+$turPuani' : '$turPuani';
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: AppTheme.clayDecoration(
+        background: AppColors.primarySoft,
+        borderColor: AppColors.primary,
+        shadowColor: AppColors.primary,
+        radius: 18,
+        borderWidth: 2,
+        shadowOffset: 3,
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.gameRoundPointsLabel, style: AppTheme.body(fontSize: 14, color: AppColors.primaryDark)),
+                    Text(puanYazisi, style: AppTheme.heading(fontSize: 40, color: AppColors.primary)),
+                  ],
+                ),
+              ),
+              _buildTurSayaci(l10n.gameStatCorrect, _turDogruKelimeler.length, Colors.green.shade700),
+              const SizedBox(width: 8),
+              _buildTurSayaci(l10n.gameStatTaboo, _turTabuKelimeler.length, Colors.red.shade700),
+              const SizedBox(width: 8),
+              _buildTurSayaci(l10n.gameStatPass, _turPasKelimeler.length, Colors.orange.shade800),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.gameRoundPointsHint,
+            style: AppTheme.body(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.primaryDark.withValues(alpha: 0.8)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTurSayaci(String etiket, int adet, Color renk) {
+    return Container(
+      width: 56,
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: renk.withValues(alpha: 0.5), width: 2),
+      ),
+      child: Column(
+        children: [
+          Text('$adet', style: AppTheme.heading(fontSize: 20, color: renk)),
+          Text(etiket, style: AppTheme.body(fontSize: 12, color: renk)),
+        ],
+      ),
+    );
+  }
+
+  /// Tur sonu ekranında bir takımın toplam skoru ve hedefe ilerlemesi.
+  Widget _buildTurSonuTakimSatiri(String takimAdi, int toplamSkor, bool oynayan) {
+    final l10n = AppLocalizations.of(context);
+    final int hedef = widget.bitisPuani;
+    final bool ulasti = toplamSkor >= hedef;
+    final double oran = hedef <= 0 ? 0 : (toplamSkor / hedef).clamp(0.0, 1.0);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      decoration: oynayan
+          ? AppTheme.clayDecoration(
+              background: Colors.white,
+              borderColor: AppColors.primary,
+              shadowColor: AppColors.primary,
+              radius: 16,
+              borderWidth: 2,
+              shadowOffset: 3,
+            )
+          : BoxDecoration(
+              color: Colors.grey.shade50,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.grey.shade300, width: 2),
+            ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  takimAdi,
+                  style: AppTheme.heading(fontSize: 16, color: oynayan ? AppColors.primary : Colors.grey.shade800),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Text('$toplamSkor', style: AppTheme.heading(fontSize: 24, color: oynayan ? AppColors.primary : Colors.grey.shade800)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: oran,
+              minHeight: 8,
+              backgroundColor: Colors.grey.shade200,
+              valueColor: AlwaysStoppedAnimation(ulasti ? AppColors.secondary : AppColors.primary),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            ulasti ? l10n.gameTargetReached : l10n.gamePointsLeft(hedef - toplamSkor),
+            style: AppTheme.body(fontSize: 12, color: ulasti ? AppColors.secondaryDark : Colors.grey.shade600),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildKelimeGrubu(String baslik, List<String> kelimeler, IconData ikon, MaterialColor renk) {
+    if (kelimeler.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(ikon, size: 18, color: renk.shade700),
+              const SizedBox(width: 6),
+              Text('$baslik (${kelimeler.length})', style: AppTheme.heading(fontSize: 15, color: renk.shade800)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: kelimeler.map((k) => Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: renk.shade50,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: renk.shade300, width: 1.5),
+              ),
+              child: Text(k, style: AppTheme.body(fontSize: 14, color: renk.shade800)),
+            )).toList(),
+          ),
+        ],
+      ),
     );
   }
 

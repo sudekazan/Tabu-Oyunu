@@ -102,7 +102,7 @@
   "gameNoPassBody": "Bu tur sonunda kısa bir reklam izleyerek 1 ekstra pas hakkı kazanabilirsin.",
   "gameWatchAd": "Reklamı İzle",
   "gameRoundOver": "Tur Bitti",
-  "gameRoundOverScores": "{takim} turu tamamladı. Mevcut skorlar:",
+  "gameRoundOverScores": "{takim} turunu tamamladı.",
   "@gameRoundOverScores": {
     "placeholders": {
       "takim": {
@@ -112,9 +112,60 @@
   },
   "gameCorrectWords": "Doğru Bilinenler",
   "gamePassedWords": "Pas Geçilenler",
-  "gameOtherTeamStarts": "Diğer Takım Başlasın",
-  "gameExitTitle": "Oyundan çıkılsın mı?",
+  "gameTabooWords": "Tabu Olanlar",
+  "gameRoundPointsLabel": "Bu turun puanı",
+  "gameRoundPointsHint": "Her doğru +1, her tabu −1 puan. Pas puanı etkilemez.",
+  "gameStatCorrect": "Doğru",
+  "gameStatTaboo": "Tabu",
+  "gameStatPass": "Pas",
+  "gameTotalScore": "Toplam Skor",
+  "gameTargetScore": "Hedef: {puan} puan",
+  "@gameTargetScore": {
+    "placeholders": {
+      "puan": {
+        "type": "int"
+      }
+    }
+  },
+  "gamePointsLeft": "Hedefe {puan} puan kaldı",
+  "@gamePointsLeft": {
+    "placeholders": {
+      "puan": {
+        "type": "int"
+      }
+    }
+  },
+  "gameTargetReached": "Hedefe ulaştı!",
+  "gameNoWordsThisRound": "Bu turda hiç kelime anlatılmadı.",
+  "gameNextTeamHint": "Sırada {takim} var. Telefonu yeni anlatıcıya verin.",
+  "@gameNextTeamHint": {
+    "placeholders": {
+      "takim": {
+        "type": "String"
+      }
+    }
+  },
+  "gameOverHint": "{takim} {puan} puana ulaştı, oyun bitti!",
+  "@gameOverHint": {
+    "placeholders": {
+      "takim": {
+        "type": "String"
+      },
+      "puan": {
+        "type": "int"
+      }
+    }
+  },
+  "gameTeamStarts": "{takim} Başlasın",
+  "@gameTeamStarts": {
+    "placeholders": {
+      "takim": {
+        "type": "String"
+      }
+    }
+  },
   "gameSeeResults": "Sonuçları Gör",
+  "gameExitTitle": "Oyundan çıkılsın mı?",
   "gameExitBody": "Oyun devam ediyor. Çıkarsanız mevcut tur sonlanacak.",
   "gameExit": "Çık",
   "gameTurn": "Sıra: {takim}",

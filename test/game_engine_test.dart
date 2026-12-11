@@ -39,6 +39,22 @@ void main() {
       expect(engine.takim1ToplamSkor, 0);
     });
 
+    test('tur sonu özeti için doğru, tabu ve pas kelimeleri ayrı tutulur', () {
+      final engine = _buildEngine();
+      final dogru = engine.mevcutKelime!.kelime;
+      engine.dogruCevapVer();
+      final tabu = engine.mevcutKelime!.kelime;
+      engine.tabuCezasiUygula();
+      final pas = engine.mevcutKelime!.kelime;
+      engine.pasKullan();
+      expect(engine.turDogruKelimeler, [dogru]);
+      expect(engine.turTabuKelimeler, [tabu]);
+      expect(engine.turPasKelimeler, [pas]);
+
+      engine.yeniTurAyarlariniUygula(pasHakki: 3, sirayiDegistir: true);
+      expect(engine.turTabuKelimeler, isEmpty);
+    });
+
     test('oyun, bir takımın TOPLAM skoru bitiş puanına ulaşınca biter', () {
       final engine = _buildEngine(bitisPuani: 3);
       engine.dogruCevapVer();
