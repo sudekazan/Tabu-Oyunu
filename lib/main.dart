@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'l10n/app_localizations.dart';
@@ -16,7 +17,13 @@ import 'core/premium_satin_alma_servisi.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
+  // Uygulamaya gömülü Fredoka fontunun lisansı (SIL OFL 1.1).
+  LicenseRegistry.addLicense(() async* {
+    final lisans = await rootBundle.loadString('assets/google_fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(['google_fonts'], lisans);
+  });
+
   if (!kIsWeb) {
     // Premium satın alma servisini başlat
     await PremiumSatinAlmaServisi.initialize();
