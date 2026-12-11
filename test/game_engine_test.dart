@@ -94,10 +94,12 @@ void main() {
       expect(engine.pasHakkiVarMi, isFalse);
     });
 
-    test('ekstraPasHakkiVer, pas hakkını verilen değere ayarlar', () {
+    test('ekstraPasHakkiVer, kazanılan pası hemen kullanır; sayaçta fazladan hak kalmaz', () {
       final engine = _buildEngine(baslangicPasHakki: 0);
+      final kelime = engine.mevcutKelime!.kelime;
       engine.ekstraPasHakkiVer();
-      expect(engine.kalanPasHakki, 1);
+      expect(engine.kalanPasHakki, 0);
+      expect(engine.turPasKelimeler, [kelime]);
     });
 
     test('sonrakiKelime, tüm kelimeler tükenince seti sıfırlayıp devam eder', () {

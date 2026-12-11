@@ -138,10 +138,12 @@ class GameEngine {
     _pasKelimesiEkleVeGec();
   }
 
-  /// Reklam izleyerek kazanılan ekstra pas hakkını uygular.
+  /// Reklam izleyerek kazanılan ekstra pas hakkını verir ve hemen kullanır
+  /// (oyuncu bu pas için butona zaten basmıştı). [adet] 1'den büyükse kalanı
+  /// sayaçta görünür.
   void ekstraPasHakkiVer({int adet = 1}) {
     kalanPasHakki = adet;
-    _pasKelimesiEkleVeGec();
+    pasKullan();
   }
 
   void _pasKelimesiEkleVeGec() {

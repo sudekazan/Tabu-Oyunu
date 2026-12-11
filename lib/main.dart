@@ -24,12 +24,14 @@ void main() async {
     yield LicenseEntryWithLineBreaks(['google_fonts'], lisans);
   });
 
-  if (!kIsWeb) {
-    // Premium satın alma servisini başlat
-    await PremiumSatinAlmaServisi.initialize();
-  }
-
   runApp(const TabuUygulamasi());
+
+  if (!kIsWeb) {
+    // Satın alma servisi (yarım kalmış satın almaları dinleyen akış ve
+    // ürün bilgisi) arka planda başlar; mağazaya bağlanmak yavaşsa açılış
+    // beklemez. Premium ekranı bu işlemi kendisi de çağırır.
+    unawaited(PremiumSatinAlmaServisi.initialize());
+  }
 
   if (!kIsWeb) {
     // Reklam izni formu (gerekiyorsa) ve AdMob, uygulama açıldıktan sonra

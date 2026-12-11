@@ -102,6 +102,30 @@ class KelimeDeposu {
   }
 }
 
+/// Karışık [liste]'yi, daha önceki oyunlarda gösterilmemiş kelimeler başa
+/// gelecek şekilde sıralar (her iki grup kendi içinde karışık sırasını
+/// korur). Böylece oyun sırayla ilerlerken önce görülmemiş kelimeler çıkar.
+///
+/// [kullanilanlar], [KelimeDeposu.kelimeAnahtari] ile üretilmiş anahtarlardır.
+/// Listedeki bütün kelimeler kullanılmışsa havuz baştan başlar ve
+/// `sifirlandi` true döner; çağıran kayıtlı listeyi temizlemelidir.
+({List<KelimeKarti> liste, bool sifirlandi}) gorulmemisleriOneAl(
+  List<KelimeKarti> liste,
+  Set<String> kullanilanlar,
+) {
+  final gorulmemis = <KelimeKarti>[];
+  final gorulmus = <KelimeKarti>[];
+  for (final kart in liste) {
+    if (kullanilanlar.contains(KelimeDeposu.kelimeAnahtari(kart.kelime))) {
+      gorulmus.add(kart);
+    } else {
+      gorulmemis.add(kart);
+    }
+  }
+  if (gorulmemis.isEmpty) return (liste: liste, sifirlandi: true);
+  return (liste: [...gorulmemis, ...gorulmus], sifirlandi: false);
+}
+
 // ---- Eski dış API ile uyumlu yardımcı fonksiyonlar ----
 // OyunSayfasi bu 4 fonksiyonu çağırıyordu; imzaları aynı, sadece artık
 // Future dönüyorlar (JSON asset'i ilk kullanımda diskten okunduğu için).

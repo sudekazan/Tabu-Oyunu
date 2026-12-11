@@ -195,7 +195,7 @@
    "Jason Momoa",
    "Atlantis",
    "Ocean",
-   "King",
+   "Kral",
    "Trident"
   ]
  },
@@ -675,7 +675,7 @@
    "Vurun Kahpeye",
    "Winter Sleep",
    "Deli Dumrul",
-   "Actor",
+   "Oyuncu",
    "Theater"
   ]
  },
@@ -685,8 +685,8 @@
    "Arog",
    "GORA",
    "Comedy",
-   "Director",
-   "Actor"
+   "Yönetmen",
+   "Oyuncu"
   ]
  },
  {
@@ -695,8 +695,8 @@
    "Kurtlar Vadisi",
    "Polat",
    "Memati",
-   "Actor",
-   "Series"
+   "Oyuncu",
+   "Dizi"
   ]
  },
  {
@@ -705,8 +705,8 @@
    "Diriliş Ertuğrul",
    "Ertuğrul Bey",
    "Osman Bey",
-   "Actor",
-   "Series"
+   "Oyuncu",
+   "Dizi"
   ]
  },
  {
@@ -715,7 +715,7 @@
    "Sen Çal Kapımı",
    "Hayat",
    "Love on the Mask",
-   "Actress",
+   "Oyuncu",
    "Model"
   ]
  },
@@ -724,7 +724,7 @@
   "yasakliKelimeler": [
    "Sen Çal Kapımı",
    "Serkan",
-   "Actor",
+   "Oyuncu",
    "Romantik",
    "Model"
   ]
@@ -734,7 +734,7 @@
   "yasakliKelimeler": [
    "Kuzey Yıldızı",
    "Kuzey",
-   "Actor",
+   "Oyuncu",
    "Gençlik",
    "Romantik"
   ]
@@ -744,7 +744,7 @@
   "yasakliKelimeler": [
    "Love on the Mask",
    "Nazlı",
-   "Actress",
+   "Oyuncu",
    "Doktor",
    "Romantik"
   ]
@@ -754,7 +754,7 @@
   "yasakliKelimeler": [
    "Doğduğun Ev",
    "Zeynep",
-   "Actress",
+   "Oyuncu",
    "Gençlik",
    "Romantik"
   ]
@@ -764,7 +764,7 @@
   "yasakliKelimeler": [
    "Yalı Çapkını",
    "Ferit",
-   "Actor",
+   "Oyuncu",
    "Romantik",
    "Komedi"
   ]
@@ -774,7 +774,7 @@
   "yasakliKelimeler": [
    "Aşk Mantık İntikam",
    "Ezgi",
-   "Actress",
+   "Oyuncu",
    "Romantik",
    "Aile"
   ]
@@ -784,7 +784,7 @@
   "yasakliKelimeler": [
    "İstanbullu Gelin",
    "Sultan",
-   "Actress",
+   "Oyuncu",
    "Romantik",
    "Aile"
   ]
@@ -794,8 +794,8 @@
   "yasakliKelimeler": [
    "Hayat Şarkısı",
    "Mehmet",
-   "Singer",
-   "Actor",
+   "Şarkıcı",
+   "Oyuncu",
    "Romantik"
   ]
  },
@@ -804,7 +804,7 @@
   "yasakliKelimeler": [
    "Erkenci Kuş",
    "Sanem",
-   "Actress",
+   "Oyuncu",
    "Reklam",
    "Aşk"
   ]
@@ -814,7 +814,7 @@
   "yasakliKelimeler": [
    "Sefirin Kızı",
    "Sancar",
-   "Actor",
+   "Oyuncu",
    "Diplomat",
    "Romantik"
   ]
@@ -824,7 +824,7 @@
   "yasakliKelimeler": [
    "Sefirin Kızı",
    "Melek",
-   "Actress",
+   "Oyuncu",
    "Diplomat",
    "Romantik"
   ]
@@ -834,7 +834,7 @@
   "yasakliKelimeler": [
    "İnci",
    "Hatice",
-   "Actress",
+   "Oyuncu",
    "Romantik",
    "Aile"
   ]
@@ -844,7 +844,7 @@
   "yasakliKelimeler": [
    "Çukur",
    "Vartolu",
-   "Actor",
+   "Oyuncu",
    "Koçovalı",
    "Aksiyon"
   ]
@@ -854,7 +854,7 @@
   "yasakliKelimeler": [
    "Çukur",
    "Mahmud",
-   "Actor",
+   "Oyuncu",
    "Koçovalı",
    "Aile"
   ]
@@ -864,7 +864,7 @@
   "yasakliKelimeler": [
    "Çukur",
    "İdris",
-   "Actor",
+   "Oyuncu",
    "Koçovalı",
    "Genç"
   ]
@@ -1334,7 +1334,7 @@
   "yasakliKelimeler": [
    "Aşk-ı Memnu",
    "Behlül",
-   "Actor",
+   "Oyuncu",
    "Romantik",
    "Model"
   ]
@@ -1344,7 +1344,7 @@
   "yasakliKelimeler": [
    "Aşk-ı Memnu",
    "Adnan",
-   "Actor",
+   "Oyuncu",
    "Karakter",
    "Tiyatro"
   ]
@@ -1354,7 +1354,7 @@
   "yasakliKelimeler": [
    "Aşk-ı Memnu",
    "Firdevs",
-   "Actress",
+   "Oyuncu",
    "Karakter",
    "Tiyatro"
   ]
@@ -1364,7 +1364,7 @@
   "yasakliKelimeler": [
    "Aşk-ı Memnu",
    "Peyker",
-   "Actress",
+   "Oyuncu",
    "Romantik",
    "Gençlik"
   ]
@@ -1374,7 +1374,7 @@
   "yasakliKelimeler": [
    "Arka Sokaklar",
    "Ekin",
-   "Actor",
+   "Oyuncu",
    "Gençlik",
    "Romantik"
   ]
@@ -1384,7 +1384,7 @@
   "yasakliKelimeler": [
    "Arka Sokaklar",
    "Defne",
-   "Actress",
+   "Oyuncu",
    "Gençlik",
    "Romantik"
   ]
@@ -1394,7 +1394,7 @@
   "yasakliKelimeler": [
    "Arka Sokaklar",
    "Mahmut",
-   "Actor",
+   "Oyuncu",
    "Aile",
    "Koçovalı"
   ]
@@ -1404,7 +1404,7 @@
   "yasakliKelimeler": [
    "Kurtlar Vadisi",
    "Aslan",
-   "Actor",
+   "Oyuncu",
    "Polat",
    "Memati"
   ]
@@ -1414,7 +1414,7 @@
   "yasakliKelimeler": [
    "Fatmagül",
    "Kerim",
-   "Actor",
+   "Oyuncu",
    "Romantik",
    "Gençlik"
   ]
@@ -1424,7 +1424,7 @@
   "yasakliKelimeler": [
    "Fatmagül",
    "Mustafa",
-   "Actor",
+   "Oyuncu",
    "Romantik",
    "Gençlik"
   ]
@@ -1434,7 +1434,7 @@
   "yasakliKelimeler": [
    "Fatmagül",
    "Ünlü",
-   "Actress",
+   "Oyuncu",
    "Romantik",
    "Gençlik"
   ]
@@ -1444,7 +1444,7 @@
   "yasakliKelimeler": [
    "Hanımın Çiftliği",
    "Hanım",
-   "Actress",
+   "Oyuncu",
    "Komedi",
    "Romantik"
   ]
@@ -1454,7 +1454,7 @@
   "yasakliKelimeler": [
    "Kara Sevda",
    "Kemal",
-   "Actor",
+   "Oyuncu",
    "Romantik",
    "Gençlik"
   ]
@@ -1464,7 +1464,7 @@
   "yasakliKelimeler": [
    "Kara Sevda",
    "Nihan",
-   "Actress",
+   "Oyuncu",
    "Romantik",
    "Gençlik"
   ]
@@ -1474,7 +1474,7 @@
   "yasakliKelimeler": [
    "Çalıkuşu",
    "Feride",
-   "Actress",
+   "Oyuncu",
    "Romantik",
    "Tarihi"
   ]
@@ -1484,7 +1484,7 @@
   "yasakliKelimeler": [
    "Poyraz",
    "Adı Efsane",
-   "Actor",
+   "Oyuncu",
    "Aksiyon",
    "Polis"
   ]
@@ -1494,7 +1494,7 @@
   "yasakliKelimeler": [
    "Hayat Bilgisi",
    "Yusuf",
-   "Actor",
+   "Oyuncu",
    "Gençlik",
    "Romantik"
   ]
@@ -1504,7 +1504,7 @@
   "yasakliKelimeler": [
    "Ayrılsak da Beraberiz",
    "İrem",
-   "Actress",
+   "Oyuncu",
    "Gençlik",
    "Romantik"
   ]
@@ -1514,7 +1514,7 @@
   "yasakliKelimeler": [
    "Her Sevda Bir Vefa",
    "Cemal",
-   "Actor",
+   "Oyuncu",
    "Gençlik",
    "Romantik"
   ]
@@ -1595,7 +1595,7 @@
    "Inception",
    "Dark Knight",
    "Interstellar",
-   "Director",
+   "Yönetmen",
    "Genius"
   ]
  },
@@ -1605,7 +1605,7 @@
    "Jurassic Park",
    "E.T.",
    "Schindler's List",
-   "Director",
+   "Yönetmen",
    "Blockbuster"
   ]
  },
@@ -1615,7 +1615,7 @@
    "Goodfellas",
    "Taxi Driver",
    "Casino",
-   "Director",
+   "Yönetmen",
    "Crime"
   ]
  },
@@ -1625,7 +1625,7 @@
    "Pulp Fiction",
    "Kill Bill",
    "Inglourious Basterds",
-   "Director",
+   "Yönetmen",
    "Style"
   ]
  },
@@ -1635,7 +1635,7 @@
    "Blade Runner",
    "Gladiator",
    "Alien",
-   "Director",
+   "Yönetmen",
    "Sci-Fi"
   ]
  },
@@ -1644,8 +1644,8 @@
   "yasakliKelimeler": [
    "Titanic",
    "Oscar",
-   "Actor",
-   " Revenant",
+   "Oyuncu",
+   "Revenant",
    "Inception"
   ]
  },
@@ -1655,7 +1655,7 @@
    "Training Day",
    "Malcolm X",
    "Glory",
-   "Actor",
+   "Oyuncu",
    "Academy"
   ]
  },
@@ -1664,7 +1664,7 @@
   "yasakliKelimeler": [
    "Sophie's Choice",
    "Kramer vs Kramer",
-   "Actress",
+   "Oyuncu",
    "Academy",
    "Awards"
   ]
@@ -1675,7 +1675,7 @@
    "Fight Club",
    "Once Upon a Time",
    "Moneyball",
-   "Actor",
+   "Oyuncu",
    "Charming"
   ]
  },
@@ -1685,7 +1685,7 @@
    "Black Widow",
    "Lost in Translation",
    "Lucy",
-   "Actress",
+   "Oyuncu",
    "Marvel"
   ]
  },

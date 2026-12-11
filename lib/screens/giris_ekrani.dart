@@ -47,7 +47,7 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
   @override
   void initState() {
     super.initState();
-    _loadBannerAd();
+    // Banner, plan durumu yüklenince (_loadPlanStatus içinde) istenir.
     _loadPlanStatus();
     _gizlilikSecenekleriniKontrolEt();
   }
@@ -70,29 +70,25 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
       if (mounted) {
         setState(() {
           _bannerAdLoaded = false;
+          _bannerAd?.dispose();
           _bannerAd = null;
         });
       }
       return;
     }
 
-    _bannerAd = await ReklamServisi.createBannerAd();
-    if (_bannerAd != null) {
-      _bannerAd!.load().then((_) {
-        if (mounted) {
-          setState(() {
-            _bannerAdLoaded = true;
-          });
-        }
-      });
-    } else {
-      // Reklam oluşturulamadıysa
-      if (mounted) {
-        setState(() {
-          _bannerAdLoaded = false;
-        });
-      }
+    final BannerAd? yeni = await ReklamServisi.createBannerAd();
+    if (!mounted) {
+      yeni?.dispose();
+      return;
     }
+    // Reklam gelmediyse (ör. internet yok) eldeki banner kalır.
+    if (yeni == null) return;
+    setState(() {
+      _bannerAd?.dispose();
+      _bannerAd = yeni;
+      _bannerAdLoaded = true;
+    });
   }
 
   Future<void> _loadPlanStatus() async {

@@ -35,3 +35,4 @@ flutter gen-l10n   # ARB dosyası değişince
 - 2026-11-28: Oyun başındaki tam ekran reklam kaldırıldı; tam ekran reklam yalnızca oyun sonunda çıkıyor.
 - 2026-11-28: Ses için `audioplayers` paketi eklendi; sesler `tool/ses_uret.py` ile üretiliyor (`assets/sounds/`).
 - 2026-11-28: Giriş ekranı başlığı "Kelimebaz" oldu.
+- 2026-12-11: Fredoka'ya eksik Türkçe harfler (ş Ş ğ Ğ İ) eklenip uygulamaya gömüldü (`assets/google_fonts/`, `tool/fredoka_turkce.py`).

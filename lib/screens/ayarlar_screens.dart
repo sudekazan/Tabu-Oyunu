@@ -4,22 +4,25 @@ import '../l10n/app_localizations.dart';
 import '../core/app_routes.dart';
 import 'oyun_sayfasi.dart';
 import '../core/plan_manager.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AyarlarEkrani extends StatefulWidget {
-  /// Verilmezse çeviri dosyasındaki varsayılan takım adları kullanılır.
+  /// Verilmeyen değerler için son oyunda kullanılan ayarlar, o da yoksa
+  /// varsayılanlar (çeviri dosyasındaki takım adları, 60 sn, 3 pas, 30 puan)
+  /// kullanılır.
   final String? initialTakim1Adi;
   final String? initialTakim2Adi;
-  final int initialOyunSuresi;
-  final int initialPasHakki;
-  final int initialBitisPuani;
+  final int? initialOyunSuresi;
+  final int? initialPasHakki;
+  final int? initialBitisPuani;
 
   const AyarlarEkrani({
     super.key,
     this.initialTakim1Adi,
     this.initialTakim2Adi,
-    this.initialOyunSuresi = 60,
-    this.initialPasHakki = 3,
-    this.initialBitisPuani = 30,
+    this.initialOyunSuresi,
+    this.initialPasHakki,
+    this.initialBitisPuani,
   });
 
   @override
@@ -38,6 +41,14 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
   final List<int> _sureSecenekleri = [30, 60, 90, 120];
   final List<int> _pasSecenekleri = [1, 2, 3, 5];
   final List<int> _puanSecenekleri = [20, 30, 50, 100];
+
+  // Son oyunun ayarları burada saklanır; "Yeniden Oyna" aynı ayarlarla açılır.
+  static const String _takim1Anahtari = 'ayar_takim1_adi';
+  static const String _takim2Anahtari = 'ayar_takim2_adi';
+  static const String _sureAnahtari = 'ayar_oyun_suresi';
+  static const String _pasAnahtari = 'ayar_pas_hakki';
+  static const String _puanAnahtari = 'ayar_bitis_puani';
+  static const int _takimAdiEnFazla = 20;
 
   int _adim = 1;
   PlanType _plan = PlanType.free;
@@ -65,10 +76,45 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
     super.initState();
     _takim1Controller = TextEditingController(text: widget.initialTakim1Adi);
     _takim2Controller = TextEditingController(text: widget.initialTakim2Adi);
-    _oyunSuresi = widget.initialOyunSuresi;
-    _pasHakki = widget.initialPasHakki;
-    _bitisPuani = widget.initialBitisPuani;
+    _oyunSuresi = widget.initialOyunSuresi ?? 60;
+    _pasHakki = widget.initialPasHakki ?? 3;
+    _bitisPuani = widget.initialBitisPuani ?? 30;
     _loadPlanPrefs();
+    _sonAyarlariYukle();
+  }
+
+  /// Son oyunda kullanılan takım adlarını ve ayarları geri yükler. Ekrana
+  /// parametreyle verilen değerler önceliklidir.
+  Future<void> _sonAyarlariYukle() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    int? secenek(String anahtar, List<int> secenekler) {
+      final int? deger = prefs.getInt(anahtar);
+      return deger != null && secenekler.contains(deger) ? deger : null;
+    }
+
+    final String? takim1 = prefs.getString(_takim1Anahtari);
+    final String? takim2 = prefs.getString(_takim2Anahtari);
+    setState(() {
+      if (widget.initialTakim1Adi == null && takim1 != null && takim1.trim().isNotEmpty) {
+        _takim1Controller.text = takim1;
+      }
+      if (widget.initialTakim2Adi == null && takim2 != null && takim2.trim().isNotEmpty) {
+        _takim2Controller.text = takim2;
+      }
+      if (widget.initialOyunSuresi == null) _oyunSuresi = secenek(_sureAnahtari, _sureSecenekleri) ?? _oyunSuresi;
+      if (widget.initialPasHakki == null) _pasHakki = secenek(_pasAnahtari, _pasSecenekleri) ?? _pasHakki;
+      if (widget.initialBitisPuani == null) _bitisPuani = secenek(_puanAnahtari, _puanSecenekleri) ?? _bitisPuani;
+    });
+  }
+
+  Future<void> _ayarlariKaydet(String takim1, String takim2) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_takim1Anahtari, takim1);
+    await prefs.setString(_takim2Anahtari, takim2);
+    await prefs.setInt(_sureAnahtari, _oyunSuresi);
+    await prefs.setInt(_pasAnahtari, _pasHakki);
+    await prefs.setInt(_puanAnahtari, _bitisPuani);
   }
 
   Future<void> _loadPlanPrefs() async {
@@ -136,6 +182,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
                   label: AppLocalizations.of(context).settingsTeam2Label,
                   icon: Icons.emoji_events,
                   color: AppColors.secondary,
+                  digerTakim: _takim1Controller,
                 ),
               ),
             ],
@@ -351,11 +398,14 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
 
   // Oyunu başlat
   void _oyunuBaslat() {
+    final String takim1 = _takim1Controller.text.trim();
+    final String takim2 = _takim2Controller.text.trim();
+    _ayarlariKaydet(takim1, takim2);
     Navigator.of(context).pushReplacement(
       AppRoutes.slide(
         OyunSayfasi(
-          takim1Adi: _takim1Controller.text,
-          takim2Adi: _takim2Controller.text,
+          takim1Adi: takim1,
+          takim2Adi: takim2,
           oyunSuresi: _oyunSuresi,
           pasHakki: (_unlimitedPass && _plan == PlanType.premium) ? 999999 : _pasHakki,
           bitisPuani: _bitisPuani,
@@ -379,6 +429,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
     required String label,
     required IconData icon,
     required Color color,
+    TextEditingController? digerTakim,
   }) {
     return Container(
       decoration: AppTheme.clayDecoration(
@@ -393,9 +444,15 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
         controller: controller,
         textAlign: TextAlign.center,
         textAlignVertical: TextAlignVertical.center,
+        maxLength: _takimAdiEnFazla,
+        textCapitalization: TextCapitalization.words,
         validator: (value) {
           if (value == null || value.trim().isEmpty) {
             return AppLocalizations.of(context).settingsTeamNameEmpty;
+          }
+          if (digerTakim != null &&
+              value.trim().toLowerCase() == digerTakim.text.trim().toLowerCase()) {
+            return AppLocalizations.of(context).settingsTeamNameSame;
           }
           return null;
         },
@@ -410,6 +467,7 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
             child: Icon(icon, color: color, size: _isSmall ? 20 : 24),
           ),
           floatingLabelAlignment: FloatingLabelAlignment.center,
+          counterText: '',
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(vertical: _isSmall ? 8 : 10), // daha da azalt
           labelStyle: AppTheme.body(fontSize: 14, color: color.withValues(alpha: 0.9)),

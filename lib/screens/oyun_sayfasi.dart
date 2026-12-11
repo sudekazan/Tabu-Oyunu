@@ -54,6 +54,14 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   bool _duraklatildi = false;
   bool _sesAcik = SesServisi.sesAcik;
 
+  // Tur başlamadan önceki "hazır mısınız" aşaması: kart gizli, anlatıcı
+  // telefonu alıp kendisi başlatır.
+  bool _hazirBekleniyor = true;
+  // En az bir tur başladı mı? (Çıkarken onay sormak ve buton metni için.)
+  bool _ilkTurBasladi = false;
+  // Tur/oyun sonunda reklam yüklenirken bekleme göstergesi çıkar.
+  bool _reklamYukleniyor = false;
+
   /// Tur aktif ve duraklatılmamışsa DOĞRU/PAS/TABU basılabilir.
   bool get _turSuruyor => _oyunAktif && !_duraklatildi;
 
@@ -75,12 +83,15 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   List<String> get _turTabuKelimeler => _engine.turTabuKelimeler;
   Set<int> get _kullanilanIndeksler => _engine.kullanilanIndeksler;
 
-  static const String _prefsUsedIndicesKey = 'kullanilan_indeksler';
-  // Kelime listesi plan/kategoriye göre değiştiği için "kullanılmış kelime"
-  // takibi de aynı kategoriye özel bir anahtar altında saklanmalı; aksi halde
-  // kategori değiştirildiğinde eski index'ler yeni listeye yanlış eşleniyordu.
+  // Eski sürümlerin sıra numarasıyla tuttuğu kayıt; açılışta silinir.
+  static const String _eskiIndeksAnahtari = 'kullanilan_indeksler';
+  // "Gösterilmiş kelime" takibi kategoriye özel tutulur.
+  static const String _kullanilanKelimelerAnahtari = 'kullanilan_kelimeler';
   String _kelimeKategoriKey = 'free_havuz';
-  String get _usedIndicesPrefsKey => '$_prefsUsedIndicesKey:$_kelimeKategoriKey';
+  String get _kullanilanKelimelerPrefsKey => '$_kullanilanKelimelerAnahtari:$_kelimeKategoriKey';
+
+  /// Önceki oyunlarda gösterilmiş kelimelerin anahtarları.
+  final Set<String> _oncekiKullanilanlar = {};
 
   late AnimationController _pulseController;
   late AnimationController _shakeController;
@@ -113,9 +124,6 @@ class _OyunSayfasiState extends State<OyunSayfasi>
     _kalanSure = widget.oyunSuresi;
     _oyunAktif = false;
 
-    // Yeni oyun başladığında pas hakkı reklamını sıfırla
-    ReklamServisi.pasHakkiReklamSifirla();
-    
     _pulseController = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
@@ -180,40 +188,38 @@ class _OyunSayfasiState extends State<OyunSayfasi>
       }
     }
     _kelimeKategoriKey = kategoriKey;
-    // Kullanılmış kelime indeksleri kategoriye özel olduğu için kelime listesiyle
-    // birlikte yüklenmeli; aksi halde farklı kategorilerin indeksleri karışır.
-    await _yukleKullanilanIndeksler();
+    // Önceki oyunlarda gösterilen kelimeler kelimenin kendisiyle saklanır
+    // (liste her oyunda yeniden karıştırıldığı için sıra numarası işe
+    // yaramaz). Görülmemiş kelimeler listenin başına alınır.
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.remove('$_eskiIndeksAnahtari:$kategoriKey');
+    _oncekiKullanilanlar
+      ..clear()
+      ..addAll(prefs.getStringList(_kullanilanKelimelerPrefsKey) ?? const []);
+    final sirali = gorulmemisleriOneAl(liste, _oncekiKullanilanlar);
+    if (sirali.sifirlandi) {
+      _oncekiKullanilanlar.clear();
+      await prefs.remove(_kullanilanKelimelerPrefsKey);
+    }
     if (mounted) {
       setState(() {
-        _engine.kartlariDegistir(liste);
+        _engine.kartlariDegistir(sirali.liste);
+        _engine.kullanilanIndeksler.clear();
       });
     }
   }
 
-  Future<void> _yukleKullanilanIndeksler() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final List<String>? stored = prefs.getStringList(_usedIndicesPrefsKey);
-    final Set<int> loaded = {};
-    if (stored != null) {
-      for (final String s in stored) {
-        final int? val = int.tryParse(s);
-        if (val != null) loaded.add(val);
-      }
-    }
-    if (!mounted) return;
-    setState(() {
-      _engine.kullanilanIndeksler.clear();
-      _engine.kullanilanIndeksler.addAll(loaded);
-      _engine.mevcutKelimeIndex = 0;
-    });
-  }
-
+  /// Bu oyunda gösterilen kelimeleri, önceki oyunlardan kalanlarla birlikte
+  /// kaydeder.
   Future<void> _kaydetKullanilanIndeksler() async {
+    if (widget.testKartlari != null) return;
+    final Set<String> kullanilanlar = {
+      ..._oncekiKullanilanlar,
+      for (final int i in _kullanilanIndeksler)
+        if (i < _kartlar.length) KelimeDeposu.kelimeAnahtari(_kartlar[i].kelime),
+    };
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(
-      _usedIndicesPrefsKey,
-      _kullanilanIndeksler.map((e) => e.toString()).toList(),
-    );
+    await prefs.setStringList(_kullanilanKelimelerPrefsKey, kullanilanlar.toList());
   }
   
   // Responsive tasarım için ekran boyutlarını al
@@ -373,8 +379,11 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   }
 
   void _oyunuBaslat() {
+    if (_kartlar.isEmpty || _oyunAktif) return;
     setState(() {
       _oyunAktif = true;
+      _hazirBekleniyor = false;
+      _ilkTurBasladi = true;
       _duraklatildi = false;
       _turDogruKelimeler.clear();
       _turPasKelimeler.clear();
@@ -396,7 +405,8 @@ class _OyunSayfasiState extends State<OyunSayfasi>
           HapticFeedback.lightImpact();
           SesServisi.cal(OyunSesi.tik);
         }
-      } else {
+      }
+      if (_kalanSure <= 0) {
         _turBitir();
       }
     });
@@ -422,7 +432,10 @@ class _OyunSayfasiState extends State<OyunSayfasi>
     
     // Eğer reklam izleme bekleniyorsa, önce reklamı göster
     if (_reklamIzlenmeyiBekliyor) {
+      setState(() => _reklamYukleniyor = true);
       _showOdulluReklam().then((_) {
+        if (!mounted) return;
+        setState(() => _reklamYukleniyor = false);
         _gosterTurSonuSheet();
       });
     } else {
@@ -435,12 +448,13 @@ class _OyunSayfasiState extends State<OyunSayfasi>
     setState(() {
       _oyunAktif = false;
       _duraklatildi = false;
+      _reklamYukleniyor = true;
     });
     // Toplam skorlar tur içinde anlık güncellendiği için burada ekleme yapılmıyor
 
     // Free kullanıcılar için oyun bitiminde interstitial reklam göster, sonra sonuç ekranına geç
     await ReklamServisi.tamSayfaReklamGosterVeDevamEt(() async {
-      _navigateToResult();
+      if (mounted) _navigateToResult();
     });
   }
 
@@ -656,6 +670,7 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   }
 
   void _gosterTurSonuSheet() {
+    if (!mounted) return;
     // Bitiş puanına bu turda ulaşıldıysa oyun burada, tur bittikten sonra
     // biter.
     final bool oyunBitti = _engine.oyunBittiMi;
@@ -673,7 +688,11 @@ class _OyunSayfasiState extends State<OyunSayfasi>
       enableDrag: false,
       builder: (context) {
         final l10n = AppLocalizations.of(context);
-        return ConstrainedBox(
+        // Geri tuşu bu ekranı kapatıp oyunu yarım bırakmasın; devam etmenin
+        // tek yolu alttaki buton.
+        return PopScope(
+          canPop: false,
+          child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
           child: Container(
             decoration: const BoxDecoration(
@@ -798,6 +817,7 @@ class _OyunSayfasiState extends State<OyunSayfasi>
               ),
             ),
           ),
+        ),
         );
       },
     );
@@ -970,18 +990,21 @@ class _OyunSayfasiState extends State<OyunSayfasi>
 
       // Sonraki kelimeyle başla
       _engine.sonrakiKelime();
+
+      // Tur hemen başlamaz: kart gizli bekler, sıradaki anlatıcı telefonu
+      // alınca kendisi başlatır.
+      _hazirBekleniyor = true;
     });
     _kaydetKullanilanIndeksler();
-
-    // Yeni turu başlat
-    _oyunuBaslat();
   }
 
   @override
   Widget build(BuildContext context) {
     Future<bool> _onWillPop() async {
-      // Oyun başlamadıysa: varsa geri git; yoksa ayarlara yönlendir
-      if (!_oyunAktif) {
+      // Hiç tur oynanmadıysa: varsa geri git; yoksa ayarlara yönlendir.
+      // Oyun başladıysa (turlar arasında da) skorlar kaybolmasın diye onay
+      // istenir.
+      if (!_oyunAktif && !_ilkTurBasladi) {
         if (Navigator.of(context).canPop()) return true;
         Navigator.of(context).pushReplacement(
           AppRoutes.slide(const AyarlarEkrani(), begin: AppRoutes.fromLeft),
@@ -1259,12 +1282,17 @@ class _OyunSayfasiState extends State<OyunSayfasi>
                       SizedBox(height: _isSmallScreen ? 6 : 8),
                         
                       // Ana Kelime
-                      if (_kartlar.isEmpty)
+                      if (_kartlar.isEmpty || _reklamYukleniyor)
                         const Expanded(
                           child: Center(child: CircularProgressIndicator(color: Colors.white)),
                         )
+                      else if (_hazirBekleniyor)
+                        Expanded(child: _buildHazirPaneli())
                       else if (_duraklatildi)
                         Expanded(child: _buildDuraklatmaPaneli())
+                      else if (!_oyunAktif)
+                        // Tur bitti, tur sonu ekranı açılıyor: kart gösterilmez.
+                        const Expanded(child: SizedBox.shrink())
                       else
                       Flexible(
                         fit: FlexFit.loose,
@@ -1411,22 +1439,6 @@ class _OyunSayfasiState extends State<OyunSayfasi>
           ),
         ),
       ),
-      floatingActionButton: _oyunAktif ? null : FloatingActionButton.extended(
-        onPressed: _oyunuBaslat,
-        backgroundColor: Colors.white,
-        foregroundColor: AppColors.primary,
-        shape: StadiumBorder(side: BorderSide(color: AppColors.primaryDark, width: 2.5)),
-        icon: Icon(Icons.play_arrow,
-          size: _isSmallScreen ? 20 : _isMediumScreen ? 22 : 24
-        ),
-        label: Text(
-          AppLocalizations.of(context).startGameButton,
-          style: AppTheme.heading(
-            fontSize: _isSmallScreen ? 13 : _isMediumScreen ? 14 : 15,
-            color: AppColors.primary,
-          ),
-        ),
-      ),
     ));
   }
 
@@ -1556,6 +1568,38 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   // kelimeler görünmez, sadece "Devam Et" butonu var.
   Widget _buildDuraklatmaPaneli() {
     final l = AppLocalizations.of(context);
+    return _buildBilgiPaneli(
+      ikon: Icons.pause_rounded,
+      baslik: l.gamePausedTitle,
+      aciklama: l.gamePausedBody,
+      butonAnahtari: const ValueKey('devamEtButonu'),
+      butonMetni: l.gameResume,
+      onTap: _devamEt,
+    );
+  }
+
+  /// Tur başlamadan önce: kart gizli, sıradaki takımın anlatıcısı telefonu
+  /// alıp turu kendisi başlatır.
+  Widget _buildHazirPaneli() {
+    final l = AppLocalizations.of(context);
+    return _buildBilgiPaneli(
+      ikon: Icons.record_voice_over_rounded,
+      baslik: l.gameReadyTitle(_engine.aktifTakimAdi),
+      aciklama: l.gameReadyBody,
+      butonAnahtari: const ValueKey('baslatButonu'),
+      butonMetni: _ilkTurBasladi ? l.gameStartRound : l.startGameButton,
+      onTap: _oyunuBaslat,
+    );
+  }
+
+  Widget _buildBilgiPaneli({
+    required IconData ikon,
+    required String baslik,
+    required String aciklama,
+    required Key butonAnahtari,
+    required String butonMetni,
+    required VoidCallback onTap,
+  }) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(_isSmallScreen ? 16 : 24),
@@ -1576,17 +1620,17 @@ class _OyunSayfasiState extends State<OyunSayfasi>
               color: AppColors.primary.withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.pause_rounded, color: AppColors.primary, size: _isSmallScreen ? 40 : 48),
+            child: Icon(ikon, color: AppColors.primary, size: _isSmallScreen ? 40 : 48),
           ),
           const SizedBox(height: 16),
           Text(
-            l.gamePausedTitle,
+            baslik,
             style: AppTheme.heading(fontSize: _isSmallScreen ? 22 : 26, color: AppColors.primary),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
           Text(
-            l.gamePausedBody,
+            aciklama,
             style: AppTheme.body(fontSize: 15, color: Colors.grey[700]!),
             textAlign: TextAlign.center,
           ),
@@ -1604,15 +1648,17 @@ class _OyunSayfasiState extends State<OyunSayfasi>
               child: Material(
                 color: Colors.transparent,
                 child: InkWell(
-                  key: const ValueKey('devamEtButonu'),
+                  key: butonAnahtari,
                   borderRadius: BorderRadius.circular(16),
-                  onTap: _devamEt,
+                  onTap: onTap,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Icon(Icons.play_arrow_rounded, color: Colors.white),
                       const SizedBox(width: 8),
-                      Text(l.gameResume, style: AppTheme.heading(fontSize: 17)),
+                      Flexible(
+                        child: Text(butonMetni, style: AppTheme.heading(fontSize: 17), overflow: TextOverflow.ellipsis),
+                      ),
                     ],
                   ),
                 ),

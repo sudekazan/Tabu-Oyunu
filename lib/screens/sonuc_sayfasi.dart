@@ -56,23 +56,25 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
     // Banner reklam yükle
     _loadBannerAd();
     
-    // Confetti'yi başlat
-    Future.delayed(const Duration(milliseconds: 500), () {
-      _confettiController.play();
-    });
+    // Confetti'yi başlat (beraberlikte kutlanacak bir kazanan yok)
+    if (!beraberlik) {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) _confettiController.play();
+      });
+    }
   }
 
   Future<void> _loadBannerAd() async {
-    _bannerAd = await ReklamServisi.createBannerAd();
-    if (_bannerAd != null) {
-      _bannerAd!.load().then((_) {
-        if (mounted) {
-          setState(() {
-            _bannerAdLoaded = true;
-          });
-        }
-      });
+    final BannerAd? yeni = await ReklamServisi.createBannerAd();
+    if (!mounted) {
+      yeni?.dispose();
+      return;
     }
+    if (yeni == null) return;
+    setState(() {
+      _bannerAd = yeni;
+      _bannerAdLoaded = true;
+    });
   }
 
   @override

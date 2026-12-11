@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'plan_manager.dart';
 
 /// [ReklamServisi]'nin uyması gereken arayüz. Testlerde gerçek AdMob SDK'sını
@@ -14,12 +13,10 @@ abstract class ReklamServisiBase {
   /// iznini sonradan değiştirebileceği bir giriş noktası istiyorsa true.
   Future<bool> gizlilikSecenekleriGerekliMi();
   Future<void> gizlilikSecenekleriniGoster();
+  /// Yüklenmiş bir banner döner; reklam gelmezse (ör. internet yok) null.
   Future<BannerAd?> createBannerAd();
   Future<InterstitialAd?> createTamSayfaReklam();
   Future<RewardedAd?> createOdulluReklam();
-  Future<bool> pasHakkiReklamKullanildiMi();
-  Future<void> pasHakkiReklamKullanildi();
-  Future<void> pasHakkiReklamSifirla();
   Future<void> tamSayfaReklamGosterVeDevamEt(Future<void> Function() devamEt);
   Future<bool> pasIcinOdulluReklamGoster();
 }
@@ -60,8 +57,6 @@ class AdMobReklamServisi implements ReklamServisiBase {
 
   /// Reklam bu sürede yüklenmezse oyun beklemeden devam eder.
   static const Duration _yuklemeSuresi = Duration(seconds: 8);
-
-  static const String _pasHakkiKullanildiKey = 'pas_hakki_reklam_kullanildi';
 
   Future<void>? _baslatma;
   bool _reklamIzni = false;
@@ -142,16 +137,30 @@ class AdMobReklamServisi implements ReklamServisiBase {
     }
     if (!await _reklamIstenebilir()) return null;
 
-    return BannerAd(
+    // load() yalnızca isteği başlatır; ekran banner'ı reklam gerçekten
+    // gelince göstermeli, yoksa boş/hatalı bir alan kalıyor.
+    final yuklendi = Completer<BannerAd?>();
+    final banner = BannerAd(
       adUnitId: bannerReklamId,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
+        onAdLoaded: (ad) {
+          if (!yuklendi.isCompleted) yuklendi.complete(ad as BannerAd);
+        },
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
+          if (!yuklendi.isCompleted) yuklendi.complete(null);
         },
       ),
     );
+    try {
+      await banner.load();
+    } catch (_) {
+      banner.dispose();
+      return null;
+    }
+    return yuklendi.future;
   }
 
   @override
@@ -213,24 +222,6 @@ class AdMobReklamServisi implements ReklamServisiBase {
   }
 
   @override
-  Future<bool> pasHakkiReklamKullanildiMi() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(_pasHakkiKullanildiKey) ?? false;
-  }
-
-  @override
-  Future<void> pasHakkiReklamKullanildi() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_pasHakkiKullanildiKey, true);
-  }
-
-  @override
-  Future<void> pasHakkiReklamSifirla() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_pasHakkiKullanildiKey, false);
-  }
-
-  @override
   Future<void> tamSayfaReklamGosterVeDevamEt(Future<void> Function() devamEt) async {
     final plan = await PlanManager.getPlan();
     if (plan == PlanType.premium) {
@@ -265,9 +256,6 @@ class AdMobReklamServisi implements ReklamServisiBase {
     final plan = await PlanManager.getPlan();
     if (plan == PlanType.premium) return false;
 
-    final bool kullanildi = await pasHakkiReklamKullanildiMi();
-    if (kullanildi) return false;
-
     final RewardedAd? rewardedAd = await createOdulluReklam();
     if (rewardedAd == null) return false;
 
@@ -288,7 +276,6 @@ class AdMobReklamServisi implements ReklamServisiBase {
     await rewardedAd.show(
       onUserEarnedReward: (ad, reward) {
         odulKazanildi = true;
-        pasHakkiReklamKullanildi();
       },
     );
 
@@ -314,9 +301,6 @@ class ReklamServisi {
   static Future<BannerAd?> createBannerAd() => instance.createBannerAd();
   static Future<InterstitialAd?> createTamSayfaReklam() => instance.createTamSayfaReklam();
   static Future<RewardedAd?> createOdulluReklam() => instance.createOdulluReklam();
-  static Future<bool> pasHakkiReklamKullanildiMi() => instance.pasHakkiReklamKullanildiMi();
-  static Future<void> pasHakkiReklamKullanildi() => instance.pasHakkiReklamKullanildi();
-  static Future<void> pasHakkiReklamSifirla() => instance.pasHakkiReklamSifirla();
 
   static Future<void> tamSayfaReklamGosterVeDevamEt(Future<void> Function() devamEt) =>
       instance.tamSayfaReklamGosterVeDevamEt(devamEt);

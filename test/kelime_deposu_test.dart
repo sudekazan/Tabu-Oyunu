@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tabu/data/kelime_deposu.dart';
+import 'package:tabu/data/kelime_karti.dart';
 import 'package:tabu/data/premium/kategoriler/index.dart';
 
 void main() {
@@ -33,6 +34,24 @@ void main() {
       final spor = await KelimeDeposu.premiumSpor();
       final sonuc = await karisikPremiumKategorilerinden({PremiumKategori.spor});
       expect(sonuc.length, spor.length);
+    });
+
+    test('gorulmemisleriOneAl, önceki oyunlarda çıkmamış kelimeleri başa alır', () {
+      final liste = ['Elma', 'Armut', 'Kiraz', 'İncir']
+          .map((k) => KelimeKarti(kelime: k, yasakliKelimeler: const []))
+          .toList();
+      final sonuc = gorulmemisleriOneAl(liste, {'elma', 'incir'});
+      expect(sonuc.sifirlandi, isFalse);
+      expect(sonuc.liste.map((e) => e.kelime), ['Armut', 'Kiraz', 'Elma', 'İncir']);
+    });
+
+    test('gorulmemisleriOneAl, hepsi görülmüşse havuzu sıfırlar', () {
+      final liste = ['Elma', 'Armut']
+          .map((k) => KelimeKarti(kelime: k, yasakliKelimeler: const []))
+          .toList();
+      final sonuc = gorulmemisleriOneAl(liste, {'elma', 'armut'});
+      expect(sonuc.sifirlandi, isTrue);
+      expect(sonuc.liste.length, 2);
     });
 
     test('karisikFreeKelimeler karışık ama aynı kelimeleri içerir', () async {

@@ -33,16 +33,17 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
   Future<void> _loadBannerAd() async {
     // Only load ads for non-premium users
     if (_plan != PlanType.premium) {
-      _bannerAd = await ReklamServisi.createBannerAd();
-      if (_bannerAd != null) {
-        _bannerAd!.load().then((_) {
-          if (mounted) {
-            setState(() {
-              _bannerAdLoaded = true;
-            });
-          }
-        });
+      final BannerAd? yeni = await ReklamServisi.createBannerAd();
+      if (!mounted) {
+        yeni?.dispose();
+        return;
       }
+      if (yeni == null) return;
+      setState(() {
+        _bannerAd?.dispose();
+        _bannerAd = yeni;
+        _bannerAdLoaded = true;
+      });
     } else {
       // Ensure banner is hidden for premium users
       if (mounted) {
@@ -65,13 +66,22 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
     final plan = await PlanManager.getPlan();
     final secili = await PlanCategories.getSelectedPremiumCategories();
     final freeSel = await PlanCategories.getSelectedFreeCategory();
+    final useFree = await PlanCategories.getUseFreeSelection();
     if (mounted) {
       final bool wasPremium = _plan == PlanType.premium;
       setState(() {
         _plan = plan;
-        _seciliPremiumKategoriler = secili;
-        _seciliFreeKategori = freeSel;
-        _premiumTum = plan == PlanType.premium && secili.isEmpty;
+        // Ekranda yalnızca oyunda gerçekten kullanılacak seçim işaretli
+        // görünür (oyun ekranındaki _yukleKelimeler ile aynı kural).
+        if (plan != PlanType.premium || useFree) {
+          _seciliFreeKategori = freeSel;
+          _seciliPremiumKategoriler = {};
+          _premiumTum = false;
+        } else {
+          _seciliFreeKategori = null;
+          _seciliPremiumKategoriler = secili;
+          _premiumTum = secili.isEmpty;
+        }
       });
 
       // Eğer premium durumu değiştiyse banner durumunu güncelle
@@ -84,14 +94,14 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
     }
   }
 
+  /// Premium kategoriler çoklu seçilir: dokununca eklenir ya da çıkar.
+  /// Premium seçim yapılınca ücretsiz kategori ve "Tümü" seçimi kalkar.
   Future<void> _togglePremiumKategori(PremiumKategori k) async {
     setState(() {
       _premiumTum = false;
-      _seciliPremiumKategoriler.clear();
-      _seciliPremiumKategoriler.add(k);
-      // Premium kullanıcılar için free kategorileri temizleme zorunluluğunu kaldırıyoruz
-      if (_plan != PlanType.premium) {
-        _seciliFreeKategori = null; // Free kullanıcılar için tek seçim kuralını koru
+      _seciliFreeKategori = null;
+      if (!_seciliPremiumKategoriler.remove(k)) {
+        _seciliPremiumKategoriler.add(k);
       }
     });
     await PlanCategories.setSelectedPremiumCategories(_seciliPremiumKategoriler);
@@ -105,9 +115,10 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
     );
 
     if (purchased == true) {
-      // Premium satın alındı, planı güncelle
-      setState(() => _plan = PlanType.premium);
+      // Premium satın alındı: planı kaydet ve seçimleri yeni plana göre
+      // yeniden yükle (banner da kalkar).
       await PlanManager.setPlan(PlanType.premium);
+      await _yukle();
     }
   }
 
@@ -124,14 +135,12 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
 
   // --- Seçim işlemleri (davranış öncekiyle aynı) ---
 
+  /// Ücretsiz kategoriler tek seçimlidir; seçilince premium seçimler kalkar.
   Future<void> _freeKategoriSec(FreeKategori k) async {
     setState(() {
       _seciliFreeKategori = k;
       _premiumTum = false;
-      // Premium kullanıcılar premium seçimlerini koruyabilir
-      if (_plan != PlanType.premium) {
-        _seciliPremiumKategoriler.clear();
-      }
+      _seciliPremiumKategoriler.clear();
     });
     await PlanCategories.setSelectedFreeCategory(k);
     await PlanCategories.setUseFreeSelection(true);
@@ -144,19 +153,6 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
       _premiumTum = !_premiumTum;
       if (_premiumTum) {
         _seciliPremiumKategoriler.clear();
-      }
-    });
-    await PlanCategories.setSelectedPremiumCategories(_seciliPremiumKategoriler);
-    await PlanCategories.setUseFreeSelection(false);
-  }
-
-  Future<void> _premiumCocuklarSec() async {
-    setState(() {
-      _premiumTum = false;
-      if (_seciliPremiumKategoriler.contains(PremiumKategori.cocuklar)) {
-        _seciliPremiumKategoriler.remove(PremiumKategori.cocuklar);
-      } else {
-        _seciliPremiumKategoriler.add(PremiumKategori.cocuklar);
       }
     });
     await PlanCategories.setSelectedPremiumCategories(_seciliPremiumKategoriler);
@@ -180,7 +176,7 @@ class _KategorilerSayfasiState extends State<KategorilerSayfasi> {
         icon: premiumKategoriIconlari[PremiumKategori.cocuklar]!,
         title: l10n.categoryPremiumKids,
         secili: _seciliPremiumKategoriler.contains(PremiumKategori.cocuklar),
-        onTap: _premiumCocuklarSec,
+        onTap: () => _togglePremiumKategori(PremiumKategori.cocuklar),
       ),
       ...PremiumKategori.values.where((k) => k != PremiumKategori.cocuklar).map(
             (k) => _KategoriOge(

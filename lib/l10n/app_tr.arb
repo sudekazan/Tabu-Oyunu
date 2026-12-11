@@ -225,5 +225,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "gameReadyTitle": "{takim} hazır mı?",
+  "@gameReadyTitle": {
+    "placeholders": {
+      "takim": {
+        "type": "String"
+      }
+    }
+  },
+  "gameReadyBody": "Anlatacak kişi telefonu alsın. Kart, tur başlayınca görünür.",
+  "gameStartRound": "TURU BAŞLAT",
+  "settingsTeamNameSame": "Takım adları birbirinden farklı olmalı"
 }
