@@ -307,9 +307,13 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                             textColor: AppColors.primary,
                             height: isCompact ? 48 : 56,
                             onPressed: () {
+                              // Giriş ve Kategoriler ekranlarını yığında
+                              // bırak; hepsi silinirse Ayarlar'dan geri
+                              // dönünce gidecek ekran kalmıyor, siyah ekran
+                              // çıkıyordu.
                               Navigator.of(context).pushAndRemoveUntil(
                                 AppRoutes.slide(const AyarlarEkrani(), begin: AppRoutes.fromBottom),
-                                (route) => false,
+                                ModalRoute.withName(AppRoutes.kategoriler),
                               );
                             },
                           ),
