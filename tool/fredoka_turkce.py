@@ -16,6 +16,8 @@ Kaynak font: https://github.com/google/fonts/tree/main/ofl/fredoka
 
 Çıktı: assets/google_fonts/Fredoka-{Light,Regular,Medium,SemiBold,Bold}.ttf
 google_fonts paketi bu adlardaki dosyaları bulunca internetten indirmez.
+
+Sonra ₺ işareti için tool/fredoka_lira.py çalıştırılır.
 """
 
 import os
