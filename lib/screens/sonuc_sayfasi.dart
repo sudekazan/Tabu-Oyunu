@@ -147,6 +147,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                   
                   Expanded(
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         // Kazanan Kutlaması (esnek küçük alan)
                         Flexible(
@@ -213,6 +214,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                               shadowOffset: 6,
                             ),
                             child: Column(
+                              mainAxisSize: MainAxisSize.min,
                               children: [
                                 Container(
                                   padding: EdgeInsets.all(isCompact ? 12 : 14),
@@ -235,11 +237,10 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                                     ],
                                   ),
                                 ),
-                                Expanded(
-                                   child: Padding(
+                                Flexible(
+                                   child: SingleChildScrollView(
                                     padding: EdgeInsets.all(isCompact ? 10 : 12),
                                      child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                        children: [
                                          _buildSkorKarti(
                                            widget.takim1Adi,
@@ -452,7 +453,13 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
                 children: [
                   Icon(icon, color: textColor, size: 22),
                   const SizedBox(width: 8),
-                  Text(text, style: AppTheme.heading(fontSize: 15, color: textColor)),
+                  // Dar ekranda (iPhone SE 1. nesil) "YENİDEN OYNA" sığmıyordu.
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(text, style: AppTheme.heading(fontSize: 15, color: textColor)),
+                    ),
+                  ),
                 ],
               ),
             ),
