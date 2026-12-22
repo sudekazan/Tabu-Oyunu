@@ -39,3 +39,4 @@ flutter gen-l10n   # ARB dosyası değişince
 - 2026-12-19: App Store: kategori Oyunlar › Kelime + Aile; uygulama ücretsiz, tüm ülkelerde; yaş sınırı 4+.
 - 2026-12-19: Premium (`tabu_premium_lifetime`, "Ömür Boyu Premium") fiyatı ₺149,99, temel ülke Türkiye; rakiplerin tam sürüm fiyatına göre seçildi.
 - 2026-12-20: Nunito da uygulamaya gömüldü (`assets/google_fonts/`, `tool/nunito_sabit.py`); testlerde internetten font indirme kapalı, gömülü olmayan font testleri bozar.
+- 2026-12-22: Çin anakarası satış ülkelerinden çıkarıldı (orada yayın için güvenlik değerlendirmesi, yapay zekâ içerik beyanı ve oyun lisansı gerekiyor).
