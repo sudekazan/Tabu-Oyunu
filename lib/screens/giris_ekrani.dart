@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/app_theme.dart';
 import '../core/app_routes.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import '../core/puanlama_servisi.dart';
 import '../core/reklam_servisi.dart';
 import '../core/plan_manager.dart';
 import '../l10n/app_localizations.dart';
@@ -38,6 +39,17 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
       acildi = false;
     }
     if (!acildi) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.privacyPolicyOpenError)),
+      );
+    }
+  }
+
+  /// Mağazanın yorum yazma sayfasını açar.
+  Future<void> _yorumSayfasiniAc() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await PuanlamaServisi.yorumSayfasiniAc()) {
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.privacyPolicyOpenError)),
       );
@@ -273,19 +285,29 @@ class _GirisEkraniSayfasiState extends State<GirisEkraniSayfasi> {
                             ),
                           ),
 
-                        // Gizlilik politikası (Apple, uygulama içinde de görünmesini istiyor)
+                        // Puanlama ve gizlilik politikası (Apple, politikanın
+                        // uygulama içinde de görünmesini istiyor)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 16),
-                          child: TextButton(
-                            onPressed: _gizlilikPolitikasiniAc,
-                            child: Text(
-                              l10n.privacyPolicy,
-                              style: AppTheme.body(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ).copyWith(decoration: TextDecoration.underline),
-                            ),
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            children: [
+                              for (final (metin, eylem) in [
+                                (l10n.rateUs, _yorumSayfasiniAc),
+                                (l10n.privacyPolicy, _gizlilikPolitikasiniAc),
+                              ])
+                                TextButton(
+                                  onPressed: eylem,
+                                  child: Text(
+                                    metin,
+                                    style: AppTheme.body(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white,
+                                    ).copyWith(decoration: TextDecoration.underline),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
 
