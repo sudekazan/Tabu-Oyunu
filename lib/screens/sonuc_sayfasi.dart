@@ -5,10 +5,12 @@ import '../core/app_routes.dart';
 
 import 'package:confetti/confetti.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'dart:async';
 import 'dart:math' show pi;
 
 import 'ayarlar_screens.dart';
 import 'giris_ekrani.dart';
+import '../core/puanlama_servisi.dart';
 import '../core/reklam_servisi.dart';
 
 
@@ -35,6 +37,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
 
   BannerAd? _bannerAd;
   bool _bannerAdLoaded = false;
+  Timer? _puanlamaZamanlayici;
   
   String get kazananTakim {
     if (widget.takim1Skor > widget.takim2Skor) {
@@ -55,6 +58,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
 
     // Banner reklam yükle
     _loadBannerAd();
+    _gerekirsePuanIste();
     
     // Confetti'yi başlat (beraberlikte kutlanacak bir kazanan yok)
     if (!beraberlik) {
@@ -62,6 +66,18 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
         if (mounted) _confettiController.play();
       });
     }
+  }
+
+  /// Oyuncular önce sonucu ve konfetiyi görsün diye puan isteği biraz bekler;
+  /// bu arada ekrandan çıkılırsa sorulmaz.
+  Future<void> _gerekirsePuanIste() async {
+    final bool zamani = await PuanlamaServisi.oyunBitti();
+    if (!zamani || !mounted) return;
+    _puanlamaZamanlayici = Timer(const Duration(seconds: 3), () {
+      if (mounted && (ModalRoute.of(context)?.isCurrent ?? true)) {
+        PuanlamaServisi.puanIste();
+      }
+    });
   }
 
   Future<void> _loadBannerAd() async {
@@ -79,6 +95,7 @@ class _SonucSayfasiState extends State<SonucSayfasi> {
 
   @override
   void dispose() {
+    _puanlamaZamanlayici?.cancel();
     _bannerAd?.dispose();
     _confettiController.dispose();
 

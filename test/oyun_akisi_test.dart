@@ -86,4 +86,51 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
   });
+
+  Future<void> pasaBas(WidgetTester tester, {int kez = 1}) async {
+    for (int i = 0; i < kez; i++) {
+      await tester.tap(find.ancestor(of: find.text('PAS'), matching: find.byType(InkWell)));
+      await tester.pump();
+    }
+  }
+
+  VoidCallback? pasEylemi(WidgetTester tester) => tester
+      .widget<InkWell>(find.ancestor(of: find.text('PAS'), matching: find.byType(InkWell)))
+      .onTap;
+
+  testWidgets("Premium'da pas hakkı bitince düğme pasif PAS olur, PAS +1 çıkmaz", (tester) async {
+    SharedPreferences.setMockInitialValues({'plan_type': 'premium'});
+    await oyunEkraniniAc(tester);
+    await tester.tap(find.text('OYUNU BAŞLAT'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(pasEylemi(tester), isNotNull);
+
+    await pasaBas(tester, kez: 3);
+    expect(find.text('Pas: 0'), findsOneWidget);
+    expect(find.text('PAS +1'), findsNothing);
+    expect(pasEylemi(tester), isNull);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Ücretsizde PAS +1 bir kez sunulur, kullanılınca pasif PAS olur', (tester) async {
+    await oyunEkraniniAc(tester);
+    await tester.tap(find.text('OYUNU BAŞLAT'));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await pasaBas(tester, kez: 3);
+    expect(find.text('PAS +1'), findsOneWidget);
+
+    await tester.tap(find.ancestor(of: find.text('PAS +1'), matching: find.byType(InkWell)));
+    await tester.pump(const Duration(milliseconds: 500));
+    final BuildContext baglam = tester.element(find.byType(OyunSayfasi));
+    await tester.tap(find.text(AppLocalizations.of(baglam).gameWatchAd));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('PAS +1'), findsNothing);
+    expect(pasEylemi(tester), isNull);
+
+    await tester.pumpWidget(const SizedBox());
+  });
 }

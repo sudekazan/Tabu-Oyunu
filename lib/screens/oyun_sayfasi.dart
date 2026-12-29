@@ -241,6 +241,15 @@ class _OyunSayfasiState extends State<OyunSayfasi>
   
   // Reklam izleme durumu için değişken
   bool _reklamIzlenmeyiBekliyor = false;
+
+  /// Reklamla ekstra pas ("PAS +1") yalnızca ücretsiz kullanıcıya, turda bir
+  /// kez sunulur. Premium'da seçilen pas sınırı kesindir.
+  bool get _ekstraPasSunulur =>
+      !_isPremiumUser && _kalanPasHakki <= 0 && !_reklamIzlenmeyiBekliyor;
+
+  /// Bu turda artık hiç pas geçilemez; düğme pasif "PAS" olarak görünür.
+  bool get _pasBitti =>
+      _reklamIzlenmeyiBekliyor || (_kalanPasHakki <= 0 && !_ekstraPasSunulur);
   
   // Plan kontrolü yap
   Future<void> _checkPlan() async {
@@ -1404,19 +1413,19 @@ class _OyunSayfasiState extends State<OyunSayfasi>
                       child: Column(
                         children: [
                           _buildClayActionButton(
-                            text: (_kalanPasHakki > 0 && !_reklamIzlenmeyiBekliyor) ? AppLocalizations.of(context).gamePass : AppLocalizations.of(context).gamePassPlusOne,
-                            icon: _kalanPasHakki > 0 ? Icons.skip_next : Icons.play_circle,
-                            background: (_kalanPasHakki > 0 && !_reklamIzlenmeyiBekliyor)
-                              ? const Color(0xFFFFA726)
-                              : _reklamIzlenmeyiBekliyor
+                            text: _ekstraPasSunulur ? AppLocalizations.of(context).gamePassPlusOne : AppLocalizations.of(context).gamePass,
+                            icon: _ekstraPasSunulur ? Icons.play_circle : Icons.skip_next,
+                            background: _ekstraPasSunulur
+                              ? const Color(0xFF4CAF50)
+                              : _pasBitti
                                 ? Colors.grey.shade300
-                                : const Color(0xFF4CAF50),
-                            borderColor: (_kalanPasHakki > 0 && !_reklamIzlenmeyiBekliyor)
-                              ? const Color(0xFFF57C00)
-                              : _reklamIzlenmeyiBekliyor
+                                : const Color(0xFFFFA726),
+                            borderColor: _ekstraPasSunulur
+                              ? const Color(0xFF2E7D32)
+                              : _pasBitti
                                 ? Colors.grey.shade500
-                                : const Color(0xFF2E7D32),
-                            onPressed: (_turSuruyor && !_reklamIzlenmeyiBekliyor) ? _pas : null,
+                                : const Color(0xFFF57C00),
+                            onPressed: (_turSuruyor && !_pasBitti) ? _pas : null,
                           ),
                         ],
                       ),
