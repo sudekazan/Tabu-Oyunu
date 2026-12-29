@@ -2,20 +2,13 @@
 
 Kelimebaz, iki takımın yasaklı kelimeleri söylemeden kelime anlatmaya çalıştığı Türkçe bir parti oyunudur.
 
-**Durum:** iPhone sürümü yayında: [App Store'da Kelimebaz](https://apps.apple.com/tr/app/kelimebaz-tabu-oyunu/id6835619150). Android sürümü henüz yayınlanmadı.
+**Durum:** iPhone sürümü yayında: [App Store'da Kelimebaz](https://apps.apple.com/tr/app/kelimebaz-tabu-oyunu/id6835619150). Android sürümü henüz yayınlanmadı. Oyun ücretsiz ve reklamlı; tek seferlik Premium reklamları kaldırır, sekiz kategori ve sınırsız pas seçeneği ekler.
 
 <p>
-  <img src="store_listing/tr/screenshots/iphone_6.9/1_oyun.png" width="220" alt="Oyun ekranı: anlatılacak kelime ve beş yasaklı kelime">
-  <img src="store_listing/tr/screenshots/iphone_6.9/2_kategoriler.png" width="220" alt="Kategori seçme ekranı">
-  <img src="store_listing/tr/screenshots/iphone_6.9/4_oyun_sonu.png" width="220" alt="Oyun sonu ekranı">
+  <img src="store_listing/tr/screenshots/iphone_6.9/1_oyun.png" width="140" alt="Oyun ekranı: anlatılacak kelime ve beş yasaklı kelime">
+  <img src="store_listing/tr/screenshots/iphone_6.9/2_kategoriler.png" width="140" alt="Kategori seçme ekranı">
+  <img src="store_listing/tr/screenshots/iphone_6.9/4_oyun_sonu.png" width="140" alt="Oyun sonu ekranı">
 </p>
-
-## Nasıl oynanır?
-
-- Takımlar sırayla oynar. Kartı yalnızca anlatan kişi görür.
-- Bilinen kelime 1 puan kazandırır, söylenen yasaklı kelime 1 puan sildirir.
-- Tur süresi, pas hakkı ve bitiş puanı oyundan önce seçilir.
-- Ücretsiz sürümde iki kategori ve reklam var. Tek seferlik Premium, reklamları kaldırır, sekiz kategori daha ve sınırsız pas seçeneği ekler.
 
 ## Mimari
 
@@ -35,33 +28,26 @@ Uygulama Flutter ile yazıldı. Kendi sunucusu yok, kelimeler uygulamanın için
 
 ## Üç zor karar
 
-1. **Oyun kurallarını ekrandan ayırmak.** Puan, pas ve sıra kuralları önceden ekran kodunun içindeydi ve tek başına test edilemiyordu. Şimdi `GameEngine` içinde duruyor; reklam ve pencere açmak ekranın işi olarak kaldı.
-2. **Görülen kelimeleri sıra numarasıyla değil, kelimenin kendisiyle saklamak.** Liste her oyunda yeniden karıştırıldığı için sıra numarası bir sonraki oyunda başka bir kelimeyi gösterir. Kelimeyi saklayınca önce görülmemiş kartlar çıkar.
+1. **Oyun kurallarını ekrandan ayırmak.** Puan, pas ve sıra kuralları önceden ekran kodunun içindeydi ve tek başına test edilemiyordu. Şimdi `GameEngine` içinde ve testli.
+2. **Görülen kelimeleri sıra numarasıyla değil, kelimenin kendisiyle saklamak.** Liste her oyunda karıştırıldığı için sıra numarası sonraki oyunda başka bir kelimeyi gösterirdi.
 3. **Reklam yüzünden oyunu bekletmemek.** Araya giren tam ekran reklam yalnızca oyun sonunda çıkar. Reklam 8 saniyede yüklenmezse oyun reklamsız devam eder.
 
-## Kurulum
+## Kurulum ve testler
 
-Dart 3.8.1 veya üstünü içeren bir Flutter sürümü gerekir.
+Dart 3.8.1 veya üstünü içeren bir Flutter sürümü gerekir. Geliştirme sırasında Google'ın test reklamları gösterilir.
 
 ```bash
 flutter pub get
 flutter run
-```
-
-Geliştirme sırasında Google'ın test reklamları gösterilir.
-
-## Testler
-
-```bash
 flutter test
 ```
 
-Testler oyun kurallarını, kelime verisini (tekrar eden ya da kendi yasaklı listesinde geçen kelimeler gibi), oyun akışını, duraklatmayı ve reklam hesabını denetler. Android reklam hesabı testi, Android yayınına kadar atlanır.
+Testler oyun kurallarını, kelime verisini, oyun akışını, duraklatmayı ve reklam hesabını denetler. Android reklam hesabı testi, Android yayınına kadar atlanır.
 
 ## Bilinen sınırlar
 
-- Oyun ekranı (`oyun_sayfasi.dart`) hâlâ çok büyük; süre, kelime yükleme ve reklam akışı aynı dosyada.
-- Testler her değişiklikte otomatik çalışmıyor, elle başlatılıyor.
+- `oyun_sayfasi.dart` çok büyük; süre, kelime yükleme ve reklam akışı aynı dosyada.
+- Testler otomatik çalışmıyor, elle başlatılıyor.
 - Android reklam kimlikleri yayından önce yenilenecek.
 - Arayüz ve kelimeler yalnızca Türkçe.
 - Premium bilgisi cihazda saklanır; yeni cihazda satın almayı geri yüklemek gerekir.
@@ -69,7 +55,5 @@ Testler oyun kurallarını, kelime verisini (tekrar eden ya da kendi yasaklı li
 ## Yapay zekâ kullanımı
 
 Bu projenin kodu Claude Code yardımıyla yazıldı. Claude'un ortak yazar olduğu commit'ler, git geçmişinde `Co-Authored-By` satırıyla görülebilir.
-
----
 
 [Gizlilik politikası](https://sudekazan.github.io/Tabu-Oyunu/privacy.html) · [Destek](https://sudekazan.github.io/Tabu-Oyunu/support.html)
