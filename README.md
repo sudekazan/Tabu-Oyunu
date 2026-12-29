@@ -42,12 +42,11 @@ flutter run
 flutter test
 ```
 
-Testler oyun kurallarını, kelime verisini, oyun akışını, duraklatmayı ve reklam hesabını denetler. Android reklam hesabı testi, Android yayınına kadar atlanır.
+Testler oyun kurallarını, kelime verisini, oyun akışını, duraklatmayı ve reklam hesabını denetler. Android reklam hesabı testi, Android yayınına kadar atlanır. GitHub Actions, testleri her PR'da ve `main` dalında otomatik çalıştırır.
 
 ## Bilinen sınırlar
 
 - `oyun_sayfasi.dart` çok büyük; süre, kelime yükleme ve reklam akışı aynı dosyada.
-- Testler otomatik çalışmıyor, elle başlatılıyor.
 - Android reklam kimlikleri yayından önce yenilenecek.
 - Arayüz ve kelimeler yalnızca Türkçe.
 - Premium bilgisi cihazda saklanır; yeni cihazda satın almayı geri yüklemek gerekir.
