@@ -14,9 +14,11 @@ Kelimebaz, iki takımın yasaklı kelimeleri söylemeden kelime anlatmaya çalı
 
 ```mermaid
 flowchart TD
-    E["Ekranlar<br/>lib/screens"] --> M["Oyun kuralları<br/>GameEngine"]
-    E --> K["Kelimeler<br/>KelimeDeposu"]
-    E --> R["Reklam<br/>ReklamServisi"]
+    E["Ekranlar<br/>lib/screens"] --> D["Oyun akışı<br/>OyunDenetleyicisi"]
+    D --> M["Oyun kuralları<br/>GameEngine"]
+    D --> K["Kelimeler<br/>KelimeSecici, KelimeDeposu"]
+    D --> R["Reklam<br/>ReklamServisi"]
+    E --> R
     E --> S["Satın alma<br/>PremiumSatinAlmaServisi"]
     K --> J[("assets/data/*.json")]
     R --> P["Plan bilgisi<br/>PlanManager"]
@@ -46,7 +48,6 @@ Testler oyun kurallarını, kelime verisini, oyun akışını, duraklatmayı ve 
 
 ## Bilinen sınırlar
 
-- `oyun_sayfasi.dart` çok büyük; süre, kelime yükleme ve reklam akışı aynı dosyada.
 - Android reklam kimlikleri yayından önce yenilenecek.
 - Arayüz ve kelimeler yalnızca Türkçe.
 - Premium bilgisi cihazda saklanır; yeni cihazda satın almayı geri yüklemek gerekir.
