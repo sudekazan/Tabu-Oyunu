@@ -56,7 +56,7 @@ static const String _odulluReklamId = 'ca-app-pub-2127302088980655/9298970512'; 
 ```xml
 <!-- iOS App ID'yi ekleyin -->
 <key>GADApplicationIdentifier</key>
-<string>ca-app-pub-2127302088980655~YOUR_IOS_APP_ID</string>
+<string>ca-app-pub-7331912696640483~7091056217</string>
 ```
 
 ### 4. Test Cihazları Ekleme
@@ -115,4 +115,5 @@ Sorun yaşarsanız:
 
 **Durum**: ✅ Reklam birimleri oluşturuldu, kod güncellendi
 **Sonraki adım**: Android ve iOS App ID'lerini ekleyin
-**Publisher ID**: `ca-app-pub-2127302088980655`
+**Publisher ID**: `ca-app-pub-7331912696640483`
+**Android yayınından önce**: Android kimlikleri hâlâ eski hesapta (`2127…`). Yeni hesapta Android uygulaması ve üç reklam birimi oluşturulup `reklam_servisi.dart` ile `AndroidManifest.xml` güncellenecek, `test/reklam_hesabi_test.dart` içindeki `skip` kaldırılacak.
