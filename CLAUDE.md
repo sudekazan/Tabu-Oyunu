@@ -8,6 +8,7 @@ Arkadaşlarla oynanan kelime tahmin oyunu: 2–8 oyuncu, kategoriler, süreli tu
 
 # Yapı
 - Oyun mantığı: `lib/core/game_engine.dart`. Saf Dart, testli.
+- Oyun akışı (süre, kelime seçimi, reklam, ses): `lib/core/oyun_denetleyicisi.dart`; yardımcıları `lib/core/tur_sayaci.dart`, `lib/data/kelime_secici.dart`. `lib/screens/oyun_sayfasi.dart` yalnızca çizer, parçaları `lib/screens/oyun/` içinde.
 - Kelimeler: `assets/data/*.json` (`free_*`, `premium_*`, `ana_havuz.json`); yükleme `lib/data/kelime_deposu.dart`.
 - Reklam: `lib/core/reklam_servisi.dart`. Satın alma: `lib/core/premium_satin_alma_servisi.dart`.
 - Ekranlar: `lib/screens/`. Yollar ve tema: `lib/core/app_routes.dart`, `app_theme.dart`.
