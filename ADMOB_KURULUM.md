@@ -18,21 +18,21 @@ Bu rehber, Tabu oyunu uygulamanıza AdMob reklamlarını nasıl entegre edeceği
 2. Reklam türü: **Banner**
 3. Reklam birimi adı: "Tabu Banner"
 4. **Android ID**: `ca-app-pub-2127302088980655/9402912295` ✅
-5. **iOS ID**: `ca-app-pub-2127302088980655/6326975209` ✅
+5. **iOS ID**: `ca-app-pub-7331912696640483/2207917705` ✅
 
 #### Tam Sayfa Reklam
 1. "Reklam birimleri" > "Yeni reklam birimi"
 2. Reklam türü: **Geçiş (Interstitial)**
 3. Reklam birimi adı: "Tabu Interstitial"
 4. **Android ID**: `ca-app-pub-2127302088980655/6385581301` ✅
-5. **iOS ID**: `ca-app-pub-2127302088980655/7104052011` ✅
+5. **iOS ID**: `ca-app-pub-7331912696640483/3614845633` ✅
 
 #### Ödüllü Reklam
 1. "Reklam birimleri" > "Yeni reklam birimi"
 2. Reklam türü: **Ödüllü**
 3. Reklam birimi adı: "Tabu Rewarded"
 4. **Android ID**: `ca-app-pub-2127302088980655/9298970512` ✅
-5. **iOS ID**: `ca-app-pub-2127302088980655/5264071324` ✅
+5. **iOS ID**: `ca-app-pub-7331912696640483/3768411385` ✅
 
 ### 3. Kod Güncellemeleri ✅
 
@@ -56,7 +56,7 @@ static const String _odulluReklamId = 'ca-app-pub-2127302088980655/9298970512'; 
 ```xml
 <!-- iOS App ID'yi ekleyin -->
 <key>GADApplicationIdentifier</key>
-<string>ca-app-pub-2127302088980655~YOUR_IOS_APP_ID</string>
+<string>ca-app-pub-7331912696640483~7091056217</string>
 ```
 
 ### 4. Test Cihazları Ekleme
@@ -115,4 +115,5 @@ Sorun yaşarsanız:
 
 **Durum**: ✅ Reklam birimleri oluşturuldu, kod güncellendi
 **Sonraki adım**: Android ve iOS App ID'lerini ekleyin
-**Publisher ID**: `ca-app-pub-2127302088980655`
+**Publisher ID**: `ca-app-pub-7331912696640483`
+**Android yayınından önce**: Android kimlikleri hâlâ eski hesapta (`2127…`). Yeni hesapta Android uygulaması ve üç reklam birimi oluşturulup `reklam_servisi.dart` ile `AndroidManifest.xml` güncellenecek, `test/reklam_hesabi_test.dart` içindeki `skip` kaldırılacak.

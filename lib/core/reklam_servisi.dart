@@ -37,9 +37,9 @@ class AdMobReklamServisi implements ReklamServisiBase {
   static const String _bannerAndroid = 'ca-app-pub-2127302088980655/9402912295';
   static const String _tamSayfaAndroid = 'ca-app-pub-2127302088980655/6385581301';
   static const String _odulluAndroid = 'ca-app-pub-2127302088980655/9298970512';
-  static const String _bannerIos = 'ca-app-pub-2127302088980655/6326975209';
-  static const String _tamSayfaIos = 'ca-app-pub-2127302088980655/7104052011';
-  static const String _odulluIos = 'ca-app-pub-2127302088980655/5264071324';
+  static const String _bannerIos = 'ca-app-pub-7331912696640483/2207917705';
+  static const String _tamSayfaIos = 'ca-app-pub-7331912696640483/3614845633';
+  static const String _odulluIos = 'ca-app-pub-7331912696640483/3768411385';
 
   /// Debug derlemede test reklamları, release derlemede gerçek reklamlar.
   static bool get _testReklamlari => kDebugMode;

@@ -40,3 +40,4 @@ flutter gen-l10n   # ARB dosyası değişince
 - 2026-12-19: Premium (`tabu_premium_lifetime`, "Ömür Boyu Premium") fiyatı ₺149,99, temel ülke Türkiye; rakiplerin tam sürüm fiyatına göre seçildi.
 - 2026-12-20: Nunito da uygulamaya gömüldü (`assets/google_fonts/`, `tool/nunito_sabit.py`); testlerde internetten font indirme kapalı, gömülü olmayan font testleri bozar.
 - 2026-12-22: Çin anakarası satış ülkelerinden çıkarıldı (orada yayın için güvenlik değerlendirmesi, yapay zekâ içerik beyanı ve oyun lisansı gerekiyor).
+- 2026-12-29: Doğru AdMob hesabı `pub-7331912696640483`; iPhone buna geçti. Android şimdilik yayınlanmıyor ve kimlikleri eski hesapta (`2127…`): Android yayınından önce yeni hesapta 4 kimlik oluşturulup `reklam_servisi.dart` ve `AndroidManifest.xml` güncellenecek, `test/reklam_hesabi_test.dart` içindeki `skip` kaldırılacak.
