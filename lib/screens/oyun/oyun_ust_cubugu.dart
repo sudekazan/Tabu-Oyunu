@@ -119,6 +119,8 @@ class _SkorKarti extends StatelessWidget {
         children: [
           Text(
             takimAdi,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: AppTheme.body(
               fontSize: olcu.sec(10, 11, 12),
               fontWeight: FontWeight.w700,

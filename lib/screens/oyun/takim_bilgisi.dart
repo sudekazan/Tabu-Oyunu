@@ -29,6 +29,8 @@ class TakimBilgisi extends StatelessWidget {
           Expanded(
             child: Text(
               l10n.gameTurn(motor.aktifTakimAdi),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: AppTheme.heading(fontSize: olcu.sec(14, 16, 17), color: AppColors.primary),
             ),
           ),

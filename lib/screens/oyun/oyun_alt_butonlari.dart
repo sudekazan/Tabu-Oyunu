@@ -103,16 +103,20 @@ class _AksiyonButonu extends StatelessWidget {
             borderRadius: BorderRadius.circular(radius),
             onTap: onTap,
             child: Center(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(ikon, color: Colors.white, size: olcu.sec(20, 22, 24)),
-                  SizedBox(width: olcu.sec(6, 7, 8)),
-                  Text(
-                    metin,
-                    style: AppTheme.heading(fontSize: olcu.sec(14, 15, 16), letterSpacing: 0.5),
-                  ),
-                ],
+              // Büyük yazı ayarında ve dar ekranda düğmeden taşmasın.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(ikon, color: Colors.white, size: olcu.sec(20, 22, 24)),
+                    SizedBox(width: olcu.sec(6, 7, 8)),
+                    Text(
+                      metin,
+                      style: AppTheme.heading(fontSize: olcu.sec(14, 15, 16), letterSpacing: 0.5),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
