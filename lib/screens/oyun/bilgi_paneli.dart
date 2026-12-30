@@ -59,25 +59,15 @@ class BilgiPaneli extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
+          // Kısa ekranda ya da uzun takım adında yazılar küçülür; düğme hep
+          // görünür kalır.
+          Flexible(
+            child: LayoutBuilder(
+              builder: (context, constraints) => FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(width: constraints.maxWidth, child: _yazilar(olcu)),
+              ),
             ),
-            child: Icon(ikon, color: AppColors.primary, size: olcu.sec(40, 48, 48)),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            baslik,
-            style: AppTheme.heading(fontSize: olcu.sec(22, 26, 26), color: AppColors.primary),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            aciklama,
-            style: AppTheme.body(fontSize: 15, color: Colors.grey[700]!),
-            textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
           Container(
@@ -113,6 +103,34 @@ class BilgiPaneli extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _yazilar(OyunOlculeri olcu) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.12),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(ikon, color: AppColors.primary, size: olcu.sec(40, 48, 48)),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          baslik,
+          style: AppTheme.heading(fontSize: olcu.sec(22, 26, 26), color: AppColors.primary),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          aciklama,
+          style: AppTheme.body(fontSize: 15, color: Colors.grey[700]!),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
   }
 }
